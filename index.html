@@ -347,6 +347,7 @@ html,body{max-width:100%;overflow-x:clip!important}
 .issue-submit:disabled{opacity:.55;cursor:wait}
 .issue-status{min-height:18px;margin:0;color:#a64e32;font-size:12px}
 .issue-status.success{color:#276247}
+altcha-widget{display:block;max-width:100%;--altcha-color-base:#20372c;--altcha-color-border:#c9c3b4;}
 .issue-privacy{margin:0;color:#8b9188;font-size:10px}
 .issue-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:560px){.issue-dialog{padding:24px 18px}.issue-fields{grid-template-columns:1fr}.issue-actions button{flex:1}}
@@ -403,14 +404,14 @@ html,body{max-width:100%;overflow-x:clip!important}
   <label id="issueBitrateWrap"><span data-t="issueBitrate">Bitrate (optional)</span><input id="issueBitrateInput" name="bitrate" maxlength="12" placeholder="128 kbps"></label>
   <label><span data-t="issueDetails">Additional details</span><textarea id="issueDetailsInput" name="details" rows="3" maxlength="1200" data-ph="issueDetailsHint" placeholder="Describe the station or issue…"></textarea></label>
   <label class="issue-trap" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
-  <div id="hcaptchaBox" class="h-captcha"></div>
+  <altcha-widget id="altchaWidget" name="altcha" type="checkbox" language="en" theme="light" challenge="https://ygifibsoyknneonuufba.supabase.co/functions/v1/submit-station-report?action=challenge"></altcha-widget>
   <p class="issue-status" id="issueStatus" role="status" aria-live="polite"></p>
   <div class="issue-actions"><button class="issue-cancel" type="button" data-close-issue data-t="issueCancel">Cancel</button><button class="issue-submit" type="submit" data-t="issueSubmit">Send request</button></div>
   <p class="issue-privacy">No GitHub account required. Do not include personal or sensitive information.</p>
  </form>
 </div>
 <audio id="audio" preload="none" crossorigin="anonymous"></audio>
-<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/altcha-org/altcha/dist/main/altcha.min.js"></script>
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id),audio=$("audio"),STORE={lang:"atr-lang",fav:"atr-favourites",recent:"atr-recent"};
@@ -431,9 +432,7 @@ function getFiltered(){let q=$("search").value.trim().toLocaleLowerCase(),c=$("c
 function render(){const list=getFiltered();$("resultCount").textContent=list.length+" / "+stations.length+" "+t("frequencies");$("stationGrid").innerHTML=list.length?list.map(s=>{const active=current&&current.id===s.id;return '<article class="station '+(active?"active":"")+'"><div class="station-mark">'+esc((s.country||"FM").slice(0,2))+'</div><div class="station-main"><div class="station-name">'+esc(s.displayName||s.name)+'</div><div class="station-meta">'+esc(s.genre||"—")+' · '+esc(countryName(s.country))+' · '+esc(s.bitrate||"—")+' KBPS</div></div><div class="station-actions"><button class="icon-btn play-mini" data-action="play" data-id="'+s.id+'" title="'+t("play")+'">▶</button><button class="icon-btn '+(favorites.has(s.id)?"selected":"")+'" data-action="fav" data-id="'+s.id+'" title="Favourite">'+(favorites.has(s.id)?"★":"☆")+'</button><button class="station-report" type="button" data-report-station="'+s.id+'" title="'+t("reportStation")+'">!</button></div></article>'}).join(""):'<div class="empty">'+t("noStations")+'</div>';$("favoriteTotal").textContent=favorites.size}
 
 const ISSUE_API_URL="https://ygifibsoyknneonuufba.supabase.co/functions/v1/submit-station-report";
-const HCAPTCHA_SITEKEY="REPLACE_WITH_HCAPTCHA_SITEKEY";
-let hcaptchaWidgetId=null;
-function renderFeedbackCaptcha(){if(!window.hcaptcha||hcaptchaWidgetId!==null)return;const box=$("hcaptchaBox");if(box&&HCAPTCHA_SITEKEY&&!HCAPTCHA_SITEKEY.startsWith("REPLACE_"))hcaptchaWidgetId=window.hcaptcha.render(box,{sitekey:HCAPTCHA_SITEKEY});}
+function resetFeedbackCaptcha(){const old=$("altchaWidget");if(!old)return;const widget=document.createElement("altcha-widget");widget.id="altchaWidget";widget.setAttribute("name","altcha");widget.setAttribute("type","checkbox");widget.setAttribute("language",lang);widget.setAttribute("theme","light");widget.setAttribute("challenge",ISSUE_API_URL+"?action=challenge");old.replaceWith(widget);}
 const issueModal=$("issueModal"),issueForm=$("issueForm");
 function openIssueForm(type,station){
  issueForm.reset();$("issueType").value=type;
@@ -448,7 +447,7 @@ function openIssueForm(type,station){
  $("issueNameInput").required=true;$("issueUrlInput").required=true;
  $("issueStatus").textContent="";$("issueStatus").className="issue-status";
  issueModal.hidden=false;document.body.style.overflow="hidden";
- setTimeout(()=>{$("issueNameInput").focus();renderFeedbackCaptcha();},250);
+ resetFeedbackCaptcha();setTimeout(()=>$("issueNameInput").focus(),250);
 }
 function closeIssueForm(){issueModal.hidden=true;document.body.style.overflow=""}
 document.querySelectorAll("[data-open-issue]").forEach(b=>b.addEventListener("click",()=>openIssueForm(b.dataset.openIssue)));
@@ -461,16 +460,16 @@ issueForm.addEventListener("submit",async e=>{
  if(data.website)return;
  if(!data.stationName.trim()||!data.stationUrl.trim()){ $("issueStatus").textContent=t("issueRequired");return}
  if(!/^https?:\\/\\//i.test(data.stationUrl.trim())){$("issueStatus").textContent=lang==="ru"?"Укажи публичный URL с http:// или https://.":"Enter a public HTTP or HTTPS URL.";return}
- if(!window.hcaptcha||hcaptchaWidgetId===null||!window.hcaptcha.getResponse(hcaptchaWidgetId)){$("issueStatus").textContent=lang==="ru"?"Подтверди CAPTCHA перед отправкой.":"Complete the CAPTCHA before submitting.";return}
+ if(!data.altcha){$("issueStatus").textContent=lang==="ru"?"Подтверди проверку ALTCHA перед отправкой.":"Complete the ALTCHA check before submitting.";return}
  if(!ISSUE_API_URL||ISSUE_API_URL.includes("__SUPABASE")){$("issueStatus").textContent=t("issueNotConfigured");return}
  const submit=issueForm.querySelector(".issue-submit");submit.disabled=true;submit.textContent=t("issueSending");
  try{
-  const response=await fetch(ISSUE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:data.type,stationName:data.stationName.trim(),stationUrl:data.stationUrl.trim(),country:data.country.trim(),genre:data.genre.trim(),bitrate:data.bitrate.trim(),details:data.details.trim(),website:data.website,captchaToken:window.hcaptcha.getResponse(hcaptchaWidgetId)})});
+  const response=await fetch(ISSUE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:data.type,stationName:data.stationName.trim(),stationUrl:data.stationUrl.trim(),country:data.country.trim(),genre:data.genre.trim(),bitrate:data.bitrate.trim(),details:data.details.trim(),website:data.website,altcha:data.altcha})});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||"Request failed");
-  $("issueStatus").textContent=t("issueSuccess");$("issueStatus").classList.add("success");issueForm.reset();if(window.hcaptcha&&hcaptchaWidgetId!==null)window.hcaptcha.reset(hcaptchaWidgetId);
+  $("issueStatus").textContent=t("issueSuccess");$("issueStatus").classList.add("success");issueForm.reset();resetFeedbackCaptcha();
   setTimeout(closeIssueForm,1800);
- }catch(err){$("issueStatus").textContent=t("issueError")+" "+(err.message||"");if(window.hcaptcha&&hcaptchaWidgetId!==null)window.hcaptcha.reset(hcaptchaWidgetId);}
+ }catch(err){$("issueStatus").textContent=t("issueError")+" "+(err.message||"");resetFeedbackCaptcha();}
  finally{submit.disabled=false;submit.textContent=t("issueSubmit")}
 });
 function refreshDeck(){if(!current){$("nowPlaying").textContent=t("chooseStation");$("frequency").innerHTML="--.- <small>FM</small>";$("trackTitle").textContent=t("deckTitle");$("trackSub").textContent=t("deckSub");$("bitrate").textContent="-- KBPS";return}$("nowPlaying").textContent=current.displayName||current.name;$("frequency").innerHTML=String((Number(current.id)+88.1).toFixed(1))+' <small>FM</small>';$("trackTitle").textContent=current.displayName||current.name;$("trackSub").textContent=[current.genre,countryName(current.country)].filter(Boolean).join(" · ");$("bitrate").textContent=(current.bitrate||"--")+" KBPS"}
