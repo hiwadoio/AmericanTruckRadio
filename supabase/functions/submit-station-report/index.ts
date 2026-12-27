@@ -1,5 +1,5 @@
 import { createChallenge, verifySolution } from "npm:altcha-lib@2.10.0";
-import { deriveKey } from "npm:altcha-lib@2.10.0/algorithms/pbkdf2";
+import { deriveKey } from "npm:altcha-lib@2.10.0/algorithms/web/pbkdf2";
 // Supabase Edge Function: submit-station-report
 // Required secrets: GITHUB_TOKEN, ALTCHA_SECRET, RATE_LIMIT_PEPPER.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are supplied by Supabase.
