@@ -411,7 +411,7 @@ altcha-widget{display:block;max-width:100%;--altcha-color-base:#20372c;--altcha-
  </form>
 </div>
 <audio id="audio" preload="none" crossorigin="anonymous"></audio>
-<script type="module" src="https://cdn.jsdelivr.net/gh/altcha-org/altcha/dist/main/altcha.min.js"></script>
+<script type="module" src="https://unpkg.com/altcha@3/dist/main/altcha.min.js"></script>
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id),audio=$("audio"),STORE={lang:"atr-lang",fav:"atr-favourites",recent:"atr-recent"};
@@ -459,7 +459,7 @@ issueForm.addEventListener("submit",async e=>{
  const data=Object.fromEntries(new FormData(issueForm).entries());
  if(data.website)return;
  if(!data.stationName.trim()||!data.stationUrl.trim()){ $("issueStatus").textContent=t("issueRequired");return}
- if(!/^https?:\\/\\//i.test(data.stationUrl.trim())){$("issueStatus").textContent=lang==="ru"?"Укажи публичный URL с http:// или https://.":"Enter a public HTTP or HTTPS URL.";return}
+ if(!/^https?:\/\//i.test(data.stationUrl.trim())){$("issueStatus").textContent=lang==="ru"?"Укажи публичный URL с http:// или https://.":"Enter a public HTTP or HTTPS URL.";return}
  if(!data.altcha){$("issueStatus").textContent=lang==="ru"?"Подтверди проверку ALTCHA перед отправкой.":"Complete the ALTCHA check before submitting.";return}
  if(!ISSUE_API_URL||ISSUE_API_URL.includes("__SUPABASE")){$("issueStatus").textContent=t("issueNotConfigured");return}
  const submit=issueForm.querySelector(".issue-submit");submit.disabled=true;submit.textContent=t("issueSending");
