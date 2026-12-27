@@ -400,29 +400,30 @@ altcha-widget{
  --altcha-border-radius:3px!important;
  --altcha-max-width:100%!important;
 }
-/* Header actions use exactly the same visual language as the Stations link */
+/* Header contribution buttons: exact match to the Stations nav item */
 .mainnav button.nav-request,.mainnav button.nav-report{
  appearance:none!important;-webkit-appearance:none!important;
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- position:relative!important;margin:0!important;padding:9px 9px!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- background:transparent!important;color:#58645b!important;
- font:800 9px/1.2 "Manrope",sans-serif!important;
- letter-spacing:.11em!important;text-transform:uppercase!important;
+ position:relative!important;margin:0!important;
+ padding:10px 11px!important;
+ border:0!important;border-radius:3px!important;box-shadow:none!important;
+ background:#e2ddcf!important;color:#234637!important;
+ font:800 10px/1.2 "Manrope",sans-serif!important;
+ letter-spacing:.12em!important;text-transform:uppercase!important;
  white-space:nowrap!important;cursor:pointer!important;
- transition:color .18s,background .18s,transform .18s!important;
-}
-.mainnav button.nav-request:hover,.mainnav button.nav-report:hover{
- background:#ddd8ca!important;color:#1b2a22!important;
+ transition:color .2s ease,background .2s ease,transform .2s ease!important;
 }
 .mainnav button.nav-request::after,.mainnav button.nav-report::after{
- content:""!important;position:absolute!important;left:9px!important;right:9px!important;
- bottom:5px!important;height:1px!important;background:var(--orange)!important;
- transform:scaleX(0)!important;transform-origin:left!important;
- transition:transform .18s!important;
+ content:""!important;position:absolute!important;
+ left:10px!important;right:10px!important;bottom:3px!important;
+ height:2px!important;background:#dc7139!important;
+ transform:scaleX(1)!important;opacity:1!important;
+}
+.mainnav button.nav-request:hover,.mainnav button.nav-report:hover{
+ background:#d8d2c2!important;color:#17372f!important;
 }
 .mainnav button.nav-request:hover::after,.mainnav button.nav-report:hover::after{
- transform:scaleX(1)!important;
+ background:#c95f30!important;
 }
 @media(max-width:1100px){
  .mainnav button.nav-request,.mainnav button.nav-report{font-size:8px!important;padding:8px 6px!important}
