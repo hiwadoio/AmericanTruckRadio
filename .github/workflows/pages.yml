@@ -28,7 +28,11 @@ jobs:
             const fs = require('fs');
             const files = [
               'index.html',
-              'stations.json'
+              'stations.json',
+              'styles.css',
+              'app.js',
+              'site-content.js',
+              'favicon.svg'
             ];
             for (const file of files) {
               const response = await github.rest.repos.getContent({
