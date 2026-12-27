@@ -586,6 +586,30 @@ altcha-widget{
 .station-actions .station-report:hover{background:#f2e3dc!important;border-color:#dfb9a8!important;color:#b45e43!important;transform:translateY(-1px)!important}
 @media(max-width:580px){.brand-title{font-size:15px!important}.brand-sub{font-size:6px!important;letter-spacing:.12em!important}.station{grid-template-columns:38px minmax(0,1fr) 32px!important;gap:8px!important;padding:9px!important}.station-mark{width:36px!important;height:36px!important;font-size:12px!important}.station-actions .icon-btn,.station-actions .station-report{width:28px!important;height:26px!important;min-width:28px!important}}
 
+
+/* Stable, understated station cards; masthead typography echoes the hero */
+.brand{gap:0!important;min-width:0!important}
+.brand-icon{display:none!important}
+.brand-copy{gap:5px!important}
+.brand-title{font:800 clamp(19px,1.7vw,24px)/.95 "Oswald","Barlow Condensed",sans-serif!important;letter-spacing:.015em!important;text-transform:uppercase!important;color:#26382e!important}
+.brand-title span{color:var(--orange)!important;font-weight:800!important}
+.brand-sub{display:flex!important;align-items:center!important;gap:8px!important;font:600 8px/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#778276!important}
+.brand-sub:before{content:"";display:block;width:22px;height:2px;flex:0 0 22px;background:var(--orange)}
+.station{grid-template-columns:40px minmax(0,1fr) 32px!important;gap:10px!important;padding:10px 11px!important;border:1px solid #d4d0c4!important;border-radius:3px!important;background:#f2eee4!important;box-shadow:none!important;transform:none!important;transition:background .16s,border-color .16s!important}
+.station:hover{background:#f7f4eb!important;border-color:#bbb9ab!important;box-shadow:none!important;transform:none!important}
+.station.active{background:#e9ede5!important;border-color:#9da99a!important;box-shadow:inset 2px 0 var(--orange)!important}
+.station-mark{width:38px!important;height:38px!important;border-radius:2px!important;background:#e4e6dc!important;color:#647365!important;font:500 12px "IBM Plex Mono",monospace!important}
+.station-name{font-size:11px!important;font-weight:700!important;color:#29382f!important}
+.station-meta{margin-top:3px!important;font-size:8px!important;color:#83887d!important}
+.station-actions{gap:3px!important;align-items:center!important}
+.station-actions .icon-btn,.station-actions .station-report{width:28px!important;height:26px!important;min-width:28px!important;border:1px solid transparent!important;border-radius:3px!important;background:transparent!important;color:#85877b!important;box-shadow:none!important;transform:none!important;transition:background .14s,color .14s,border-color .14s!important}
+.station-actions .play-mini{background:#e8dfd0!important;border-color:#e8dfd0!important;color:#b96840!important}
+.station-actions .play-mini:hover{background:#d87540!important;border-color:#d87540!important;color:#fff!important}
+.station-actions .icon-btn:not(.play-mini):hover,.station-actions .icon-btn.selected{background:#eee5d2!important;border-color:#e2d4b5!important;color:#a47736!important}
+.station-actions .station-report{color:#9a8879!important;font-size:11px!important}
+.station-actions .station-report:hover{background:#f0e4de!important;border-color:#e6d0c5!important;color:#b45e43!important}
+@media(max-width:580px){.brand-title{font-size:18px!important}.brand-sub{font-size:6px!important;letter-spacing:.15em!important}.brand-sub:before{width:16px;flex-basis:16px}.station{grid-template-columns:36px minmax(0,1fr) 30px!important;gap:8px!important;padding:9px!important}.station-mark{width:34px!important;height:34px!important;font-size:11px!important}.station-actions .icon-btn,.station-actions .station-report{width:26px!important;min-width:26px!important;height:25px!important}}
+
 </style>
 </head>
 <body><div class="shell">
