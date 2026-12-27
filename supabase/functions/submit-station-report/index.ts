@@ -1,5 +1,7 @@
+import { createChallenge, verifySolution } from "npm:altcha-lib@2.9.0";
+import { deriveKey } from "npm:altcha-lib@2.9.0/algorithms/web/pbkdf2";
 // Supabase Edge Function: submit-station-report
-// Required secrets: GITHUB_TOKEN, HCAPTCHA_SECRET, RATE_LIMIT_PEPPER.
+// Required secrets: GITHUB_TOKEN, ALTCHA_SECRET, RATE_LIMIT_PEPPER.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are supplied by Supabase.
 const ORIGIN = "https://hiwadoio.github.io";
 const OWNER = "hiwadoio";
@@ -44,6 +46,26 @@ async function verifyHCaptcha(token: string, secret: string, ip: string) {
   const result = await response.json();
   return result.success === true;
 }
+async function verifyAltcha(payload: string, secret: string) {
+  try {
+    if (!payload || payload.length > 8000) return { verified: false, signature: "" };
+    const binary = atob(payload);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    const decoded = JSON.parse(new TextDecoder().decode(bytes));
+    if (!decoded?.challenge || !decoded?.solution || typeof decoded.challenge.signature !== "string") {
+      return { verified: false, signature: "" };
+    }
+    const result = await verifySolution({
+      challenge: decoded.challenge,
+      solution: decoded.solution,
+      deriveKey,
+      hmacSignatureSecret: secret,
+    });
+    return { verified: result.verified === true, signature: decoded.challenge.signature };
+  } catch {
+    return { verified: false, signature: "" };
+  }
+}
 async function githubRequest(path: string, token: string, init: RequestInit = {}) {
   return await fetch("https://api.github.com" + path, {
     ...init,
@@ -73,8 +95,34 @@ async function ensureLabel(name: string, color: string, description: string, tok
 }
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const origin = req.headers.get("origin");
+  if (origin && origin !== ORIGIN) return json(403, { error: "Origin not allowed" });
+  const url = new URL(req.url);
+  if (url.searchParams.get("action") === "challenge") {
+    if (req.method !== "GET") return json(405, { error: "Method not allowed" });
+    const secret = Deno.env.get("ALTCHA_SECRET");
+    if (!secret) return json(503, { error: "ALTCHA is not configured" });
+    try {
+      const random = crypto.getRandomValues(new Uint32Array(1))[0];
+      const challenge = await createChallenge({
+        algorithm: "PBKDF2/SHA-256",
+        cost: 5000,
+        counter: 5000 + (random % 5000),
+        deriveKey,
+        expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+        hmacSignatureSecret: secret,
+      });
+      return new Response(JSON.stringify(challenge), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    } catch (error) {
+      console.error("ALTCHA challenge generation failed", error);
+      return json(503, { error: "Could not create verification challenge" });
+    }
+  }
   if (req.method !== "POST") return json(405, { error: "Method not allowed" });
-  if (req.headers.get("origin") !== ORIGIN) return json(403, { error: "Origin not allowed" });
+  if (origin !== ORIGIN) return json(403, { error: "Origin not allowed" });
   try {
     const contentLength = Number(req.headers.get("content-length") || 0);
     if (contentLength > 12_000) return json(413, { error: "Submission is too large" });
@@ -87,24 +135,37 @@ Deno.serve(async (req: Request) => {
     const genre = clean(body.genre, 80);
     const bitrate = clean(body.bitrate, 20);
     const details = clean(body.details, 1200);
-    const captchaToken = clean(body.captchaToken, 5000);
+    const altchaPayload = clean(body.altcha, 8000);
     if (!["request", "broken"].includes(type)) return json(400, { error: "Invalid request type" });
     if (stationName.length < 2 || !stationUrl) return json(400, { error: "Station name and URL are required" });
     const parsedUrl = validPublicHttpUrl(stationUrl);
     if (!parsedUrl) return json(400, { error: "Enter a valid public HTTP or HTTPS station URL" });
 
     const githubToken = Deno.env.get("GITHUB_TOKEN");
-    const captchaSecret = Deno.env.get("HCAPTCHA_SECRET");
+    const altchaSecret = Deno.env.get("ALTCHA_SECRET");
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     const pepper = Deno.env.get("RATE_LIMIT_PEPPER");
-    if (!githubToken || !captchaSecret || !supabaseUrl || !serviceKey || !pepper) {
+    if (!githubToken || !altchaSecret || !supabaseUrl || !serviceKey || !pepper) {
       console.error("Missing required server secrets");
       return json(503, { error: "Submission service is not fully configured" });
     }
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
-    if (!captchaToken || !(await verifyHCaptcha(captchaToken, captchaSecret, ip))) {
-      return json(400, { error: "CAPTCHA verification failed. Please try again." });
+    const captcha = await verifyAltcha(altchaPayload, altchaSecret);
+    if (!captcha.verified) {
+      return json(400, { error: "ALTCHA verification failed. Please try again." });
+    }
+    const consumeResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/atr_consume_altcha_challenge`, {
+      method: "POST",
+      headers: { "apikey": serviceKey, "Authorization": `Bearer ${serviceKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_signature: captcha.signature }),
+    });
+    if (!consumeResponse.ok) {
+      console.error("ALTCHA replay protection failed", consumeResponse.status, await consumeResponse.text());
+      return json(503, { error: "Verification protection is temporarily unavailable" });
+    }
+    if (await consumeResponse.json() !== true) {
+      return json(400, { error: "This verification has already been used. Please try again." });
     }
 
     const fingerprint = await sha256((ip || "unknown") + ":" + pepper);
