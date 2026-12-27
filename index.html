@@ -562,6 +562,30 @@ altcha-widget{
  .brand-sub{font-size:6px!important}
 }
 
+
+/* Quiet brand and polished station cards */
+.brand{gap:0!important;min-width:0!important}
+.brand-icon{display:none!important}
+.brand-copy{gap:5px!important}
+.brand-title{font-family:"Manrope",sans-serif!important;font-size:clamp(17px,1.45vw,20px)!important;line-height:1.05!important;font-weight:650!important;letter-spacing:.045em!important}
+.brand-title span{font-weight:650!important}
+.brand-sub{font-family:"IBM Plex Mono",monospace!important;font-size:7px!important;font-weight:500!important;letter-spacing:.15em!important;color:#788176!important}
+.station{grid-template-columns:44px minmax(0,1fr) 34px!important;gap:11px!important;padding:11px 12px!important;border:1px solid #d2cdbf!important;border-radius:7px!important;background:linear-gradient(145deg,#f7f3e9 0%,#eee9dc 100%)!important;box-shadow:0 1px 2px #18231e08!important;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s!important}
+.station:hover{background:#fffdf6!important;border-color:#b8b4a5!important;box-shadow:0 4px 12px #18231e10!important;transform:translateY(-2px)!important}
+.station.active{background:#e9eee5!important;border-color:#91a18f!important;box-shadow:inset 3px 0 #d87540,0 2px 7px #18231e0a!important}
+.station-mark{width:42px!important;height:42px!important;border-radius:5px!important;background:#e2e5d9!important;color:#526457!important;font:600 14px "IBM Plex Mono",monospace!important;letter-spacing:-.04em!important}
+.station-name{font-size:11px!important;font-weight:700!important;color:#26372d!important}
+.station-meta{font-size:8px!important;color:#81877b!important;letter-spacing:.015em}
+.station-actions{gap:4px!important;align-items:center!important}
+.station-actions .icon-btn,.station-actions .station-report{width:30px!important;height:27px!important;min-width:30px!important;display:grid!important;place-items:center!important;border:1px solid #d9d4c7!important;border-radius:5px!important;background:#f5f1e7!important;color:#748073!important;box-shadow:none!important;font:500 14px/1 "Manrope",sans-serif!important;transition:background .16s,border-color .16s,color .16s,transform .16s!important}
+.station-actions .play-mini{background:#d87540!important;border-color:#d87540!important;color:#fffdf6!important;font-size:10px!important}
+.station-actions .play-mini:hover{background:#c96534!important;border-color:#c96534!important;transform:translateY(-1px)!important}
+.station-actions .icon-btn:not(.play-mini){color:#8b7955!important}
+.station-actions .icon-btn:not(.play-mini):hover,.station-actions .icon-btn.selected{background:#f0e6ce!important;border-color:#ddc28c!important;color:#a66b27!important;transform:translateY(-1px)!important}
+.station-actions .station-report{background:#f5f1e7!important;color:#9a8b7c!important;font-size:11px!important;font-weight:600!important}
+.station-actions .station-report:hover{background:#f2e3dc!important;border-color:#dfb9a8!important;color:#b45e43!important;transform:translateY(-1px)!important}
+@media(max-width:580px){.brand-title{font-size:15px!important}.brand-sub{font-size:6px!important;letter-spacing:.12em!important}.station{grid-template-columns:38px minmax(0,1fr) 32px!important;gap:8px!important;padding:9px!important}.station-mark{width:36px!important;height:36px!important;font-size:12px!important}.station-actions .icon-btn,.station-actions .station-report{width:28px!important;height:26px!important;min-width:28px!important}}
+
 </style>
 </head>
 <body><div class="shell">
