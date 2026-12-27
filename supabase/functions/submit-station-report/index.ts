@@ -1,5 +1,5 @@
-import { createChallenge, verifySolution } from "npm:altcha-lib@2.9.0";
-import { deriveKey } from "npm:altcha-lib@2.9.0/algorithms/web/pbkdf2";
+import { createChallenge, verifySolution } from "npm:altcha-lib@2.10.0";
+import { deriveKey } from "npm:altcha-lib@2.10.0/algorithms/pbkdf2";
 // Supabase Edge Function: submit-station-report
 // Required secrets: GITHUB_TOKEN, ALTCHA_SECRET, RATE_LIMIT_PEPPER.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are supplied by Supabase.
@@ -9,7 +9,7 @@ const REPO = "AmericanTruckRadio";
 const corsHeaders = {
   "Access-Control-Allow-Origin": ORIGIN,
   "Access-Control-Allow-Headers": "content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Vary": "Origin",
 };
 const json = (status: number, payload: Record<string, unknown>) =>
@@ -33,18 +33,6 @@ function validPublicHttpUrl(value: string): URL | null {
         /^192\.168\./.test(host) || /^169\.254\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host)) return null;
     return url;
   } catch { return null; }
-}
-async function verifyHCaptcha(token: string, secret: string, ip: string) {
-  const form = new URLSearchParams({ secret, response: token });
-  if (ip) form.set("remoteip", ip);
-  const response = await fetch("https://api.hcaptcha.com/siteverify", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: form,
-  });
-  if (!response.ok) return false;
-  const result = await response.json();
-  return result.success === true;
 }
 async function verifyAltcha(payload: string, secret: string) {
   try {
