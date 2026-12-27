@@ -1,4 +1,4 @@
-# American Radio — ATS
+# American Truck Radio
 
 **146 Internet Radio Stations for American Truck Simulator**
 
@@ -26,7 +26,7 @@ American Radio is a collection of 146 internet radio stations from the United St
 
 ---
 
-# American Radio — ATS
+# American Truck Radio
 
 **146 интернет-радиостанций для American Truck Simulator**
 
@@ -52,9 +52,3 @@ American Radio — это подборка из 146 интернет-радио�
 - Доступность станций, адреса потоков и битрейт могут изменяться без предварительного уведомления.
 - Некоторые станции могут быть временно недоступны.
 
----
-
-**American Radio — ATS**  
-*Enjoy the music and happy trucking!*
-
-**Приятной музыки и ровных дорог!*
