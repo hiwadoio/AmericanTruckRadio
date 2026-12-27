@@ -1,6 +1,6 @@
 // Supabase Edge Function: submit-station-report
-// Secrets: GITHUB_TOKEN, HCAPTCHA_SECRET, RATE_LIMIT_PEPPER,
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+// Required secrets: GITHUB_TOKEN, HCAPTCHA_SECRET, RATE_LIMIT_PEPPER.
+// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are supplied by Supabase.
 const ORIGIN = "https://hiwadoio.github.io";
 const OWNER = "hiwadoio";
 const REPO = "AmericanTruckRadio";
@@ -18,20 +18,17 @@ const json = (status: number, payload: Record<string, unknown>) =>
 const clean = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 const sha256 = async (value: string) => {
-  const bytes = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 };
 function validPublicHttpUrl(value: string): URL | null {
   try {
     const url = new URL(value);
-    if (!["http:", "https:"].includes(url.protocol)) return null;
-    if (url.username || url.password) return null;
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return null;
     const host = url.hostname.toLowerCase();
-    if (!host || host === "localhost" || host.endsWith(".localhost") ||
-        host.endsWith(".local") || host === "0.0.0.0" || host === "::1" ||
-        /^127\./.test(host) || /^10\./.test(host) || /^192\.168\./.test(host) ||
-        /^169\.254\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host)) return null;
+    if (!host || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
+        host === "0.0.0.0" || host === "::1" || /^127\./.test(host) || /^10\./.test(host) ||
+        /^192\.168\./.test(host) || /^169\.254\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host)) return null;
     return url;
   } catch { return null; }
 }
@@ -95,29 +92,26 @@ Deno.serve(async (req: Request) => {
     if (stationName.length < 2 || !stationUrl) return json(400, { error: "Station name and URL are required" });
     const parsedUrl = validPublicHttpUrl(stationUrl);
     if (!parsedUrl) return json(400, { error: "Enter a valid public HTTP or HTTPS station URL" });
+
     const githubToken = Deno.env.get("GITHUB_TOKEN");
-    const hcaptchaSecret = Deno.env.get("HCAPTCHA_SECRET");
+    const captchaSecret = Deno.env.get("HCAPTCHA_SECRET");
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     const pepper = Deno.env.get("RATE_LIMIT_PEPPER");
-    if (!githubToken || !hcaptchaSecret || !supabaseUrl || !serviceKey || !pepper) {
-      console.error("Missing one or more required server secrets");
+    if (!githubToken || !captchaSecret || !supabaseUrl || !serviceKey || !pepper) {
+      console.error("Missing required server secrets");
       return json(503, { error: "Submission service is not fully configured" });
     }
-    const forwarded = req.headers.get("x-forwarded-for") || "";
-    const ip = forwarded.split(",")[0].trim();
-    if (!captchaToken || !(await verifyHCaptcha(captchaToken, hcaptchaSecret, ip))) {
+    const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+    if (!captchaToken || !(await verifyHCaptcha(captchaToken, captchaSecret, ip))) {
       return json(400, { error: "CAPTCHA verification failed. Please try again." });
     }
+
     const fingerprint = await sha256((ip || "unknown") + ":" + pepper);
     const stationKey = await sha256(type + ":" + parsedUrl.toString().toLowerCase() + ":" + stationName.toLowerCase());
     const rateResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/atr_check_station_submission`, {
       method: "POST",
-      headers: {
-        "apikey": serviceKey,
-        "Authorization": `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-      },
+      headers: { "apikey": serviceKey, "Authorization": `Bearer ${serviceKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ p_fingerprint: fingerprint, p_station_key: stationKey }),
     });
     if (!rateResponse.ok) {
@@ -127,21 +121,22 @@ Deno.serve(async (req: Request) => {
     const rate = await rateResponse.json();
     if (rate === "rate_limited") return json(429, { error: "Too many submissions. Please try again later." });
     if (rate === "duplicate") return json(409, { error: "A similar report was already submitted recently." });
+    if (rate !== "allowed") return json(503, { error: "Submission protection rejected the request" });
+
     const isBroken = type === "broken";
-    const prefix = isBroken ? "Broken station: " : "Station request: ";
-    const title = prefix + stationName;
     const labels = isBroken
       ? ["broken-station", "community-submission"]
       : ["station-request", "community-submission"];
-    const labelSpecs = [
+    const specs: [string, string, string][] = [
       [labels[0], isBroken ? "d73a4a" : "1d76db", isBroken ? "Reports about stations that may not work." : "Suggestions for new radio stations."],
       [labels[1], "e4e669", "Submitted through the public website form."],
     ];
-    for (const [name, color, description] of labelSpecs) {
+    for (const [name, color, description] of specs) {
       if (!(await ensureLabel(name, color, description, githubToken))) {
         return json(502, { error: "Could not prepare GitHub issue labels" });
       }
     }
+    const title = (isBroken ? "Broken station: " : "Station request: ") + stationName;
     const lines = [
       isBroken ? "## Broken station report" : "## Station request", "",
       `- **Station:** ${stationName}`,
