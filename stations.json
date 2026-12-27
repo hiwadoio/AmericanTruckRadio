@@ -1,0 +1,1462 @@
+[
+  {
+    "id": 0,
+    "url": "https://listen.181fm.com/181-70s_128k.mp3",
+    "name": "181.FM — Super 70s [USA]",
+    "displayName": "181.FM — Super 70s",
+    "genre": "70s, Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 1,
+    "url": "https://listen.181fm.com/181-awesome80s_128k.mp3",
+    "name": "181.FM — Awesome 80s [USA]",
+    "displayName": "181.FM — Awesome 80s",
+    "genre": "80s, Pop, Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 2,
+    "url": "https://listen.181fm.com/181-lite80s_128k.mp3",
+    "name": "181.FM — Lite 80s [USA]",
+    "displayName": "181.FM — Lite 80s",
+    "genre": "80s, Soft Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 3,
+    "url": "https://listen.181fm.com/181-lite90s_128k.mp3",
+    "name": "181.FM — Lite 90s [USA]",
+    "displayName": "181.FM — Lite 90s",
+    "genre": "90s, Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 4,
+    "url": "https://listen.181fm.com/181-star90s_128k.mp3",
+    "name": "181.FM — Star 90s [USA]",
+    "displayName": "181.FM — Star 90s",
+    "genre": "90s, Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 5,
+    "url": "https://listen.181fm.com/181-thepoint_128k.mp3",
+    "name": "181.FM — The Point [USA]",
+    "displayName": "181.FM — The Point",
+    "genre": "Adult Alternative",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 6,
+    "url": "https://listen.181fm.com/181-office_128k.mp3",
+    "name": "181.FM — The Office [USA]",
+    "displayName": "181.FM — The Office",
+    "genre": "Adult Contemporary",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 7,
+    "url": "https://listen.181fm.com/181-smoothac_128k.mp3",
+    "name": "181.FM — Smooth AC [USA]",
+    "displayName": "181.FM — Smooth AC",
+    "genre": "Adult Contemporary",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 8,
+    "url": "https://listen.181fm.com/181-buzz_128k.mp3",
+    "name": "181.FM — The Buzz [USA]",
+    "displayName": "181.FM — The Buzz",
+    "genre": "Alternative Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 9,
+    "url": "https://listen.181fm.com/181-90salt_128k.mp3",
+    "name": "181.FM — 90s Alternative [USA]",
+    "displayName": "181.FM — 90s Alternative",
+    "genre": "Alternative, 90s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 10,
+    "url": "https://streams.kut.org/4428_192.mp3?aw_0_1st.playerid=kutx-free",
+    "name": "KUTX 98.9 FM — Austin, Texas [USA]",
+    "displayName": "KUTX 98.9 FM — Austin, Texas",
+    "genre": "Alternative, Indie, Eclectic",
+    "language": "EN",
+    "bitrate": "192",
+    "country": "USA"
+  },
+  {
+    "id": 11,
+    "url": "http://stream-tx1.radioparadise.com/mp3-128",
+    "name": "Radio Paradise - Main Mix [USA]",
+    "displayName": "Radio Paradise - Main Mix",
+    "genre": "Alternative, Rock, Eclectic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 12,
+    "url": "https://streams.kut.org/4429_192.mp3?aw_0_1st.playerid=amx-free",
+    "name": "AMX — Austin Music Experience, Texas [USA]",
+    "displayName": "AMX — Austin Music Experience, Texas",
+    "genre": "Austin Music, Rock, Indie",
+    "language": "EN",
+    "bitrate": "192",
+    "country": "USA"
+  },
+  {
+    "id": 13,
+    "url": "https://listen.181fm.com/181-frontporch_128k.mp3",
+    "name": "181.FM — Front Porch [USA]",
+    "displayName": "181.FM — Front Porch",
+    "genre": "Bluegrass",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 14,
+    "url": "https://listen.181fm.com/181-blues_128k.mp3",
+    "name": "181.FM — True Blues [USA]",
+    "displayName": "181.FM — True Blues",
+    "genre": "Blues",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 15,
+    "url": "https://listen.181fm.com/181-chilled_128k.mp3",
+    "name": "181.FM — Chilled Out [USA]",
+    "displayName": "181.FM — Chilled Out",
+    "genre": "Chillout, Downtempo",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 16,
+    "url": "https://listen.181fm.com/181-classicbuzz_128k.mp3",
+    "name": "181.FM — Classic Buzz [USA]",
+    "displayName": "181.FM — Classic Buzz",
+    "genre": "Classic Alternative",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 17,
+    "url": "https://listen.181fm.com/181-beatles_128k.mp3",
+    "name": "181.FM — Beatles [USA]",
+    "displayName": "181.FM — Beatles",
+    "genre": "Classic Pop, Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 18,
+    "url": "https://listen.181fm.com/181-classicrnb_128k.mp3",
+    "name": "181.FM — Classic R&B [USA]",
+    "displayName": "181.FM — Classic R&B",
+    "genre": "Classic R&B",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 19,
+    "url": "https://listen.181fm.com/181-eagle_128k.mp3",
+    "name": "181.FM — The Eagle [USA]",
+    "displayName": "181.FM — The Eagle",
+    "genre": "Classic Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 20,
+    "url": "https://listen.181fm.com/181-classical_128k.mp3",
+    "name": "181.FM — Classical Music [USA]",
+    "displayName": "181.FM — Classical Music",
+    "genre": "Classical",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 21,
+    "url": "https://wrti-live.streamguys1.com/classical-mp3",
+    "name": "WRTI — Classical [USA]",
+    "displayName": "WRTI — Classical",
+    "genre": "Classical",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 22,
+    "url": "https://listen.181fm.com/181-classicalguitar_128k.mp3",
+    "name": "181.FM — Classical Guitar [USA]",
+    "displayName": "181.FM — Classical Guitar",
+    "genre": "Classical, Guitar",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 23,
+    "url": "https://listen.181fm.com/181-kickincountry_128k.mp3",
+    "name": "181.FM — Kickin Country [USA]",
+    "displayName": "181.FM — Kickin Country",
+    "genre": "Country",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 24,
+    "url": "https://listen.181fm.com/181-realcountry_128k.mp3",
+    "name": "181.FM — Real Country [USA]",
+    "displayName": "181.FM — Real Country",
+    "genre": "Country",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 25,
+    "url": "https://listen.181fm.com/181-highway_128k.mp3",
+    "name": "181.FM — Highway 181 [USA]",
+    "displayName": "181.FM — Highway 181",
+    "genre": "Country",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 26,
+    "url": "https://listen.181fm.com/181-80scountry_128k.mp3",
+    "name": "181.FM — 80s Country [USA]",
+    "displayName": "181.FM — 80s Country",
+    "genre": "Country, 80s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 27,
+    "url": "https://listen.181fm.com/181-90scountry_128k.mp3",
+    "name": "181.FM — 90s Country [USA]",
+    "displayName": "181.FM — 90s Country",
+    "genre": "Country, 90s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 28,
+    "url": "https://stream01048.westreamradio.com/wsm-am-mp3",
+    "name": "WSM 650 AM — Nashville, Tennessee [USA]",
+    "displayName": "WSM 650 AM — Nashville, Tennessee",
+    "genre": "Country, Bluegrass, Americana",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 29,
+    "url": "https://listen.181fm.com/181-90sdance_128k.mp3",
+    "name": "181.FM — 90s Dance [USA]",
+    "displayName": "181.FM — 90s Dance",
+    "genre": "Dance, 90s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 30,
+    "url": "https://listen.181fm.com/181-energy98_128k.mp3",
+    "name": "181.FM — Energy 98 [USA]",
+    "displayName": "181.FM — Energy 98",
+    "genre": "Dance, Electronic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 31,
+    "url": "https://listen.181fm.com/181-classicenergy_128k.mp3",
+    "name": "181.FM — Classic Energy [USA]",
+    "displayName": "181.FM — Classic Energy",
+    "genre": "Dance, Electronic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 32,
+    "url": "https://listen.181fm.com/181-energy93_128k.mp3",
+    "name": "181.FM — Energy 93 [USA]",
+    "displayName": "181.FM — Energy 93",
+    "genre": "Dance, Electronic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 33,
+    "url": "https://listen.181fm.com/181-vibe_128k.mp3",
+    "name": "181.FM — The Vibe of Vegas [USA]",
+    "displayName": "181.FM — The Vibe of Vegas",
+    "genre": "Dance, Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 34,
+    "url": "https://listen.181fm.com/181-party_128k.mp3",
+    "name": "181.FM — Party 181 [USA]",
+    "displayName": "181.FM — Party 181",
+    "genre": "Dance, Urban",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 35,
+    "url": "https://listen.181fm.com/181-hardrock_128k.mp3",
+    "name": "181.FM — The Rock [USA]",
+    "displayName": "181.FM — The Rock",
+    "genre": "Hard Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 36,
+    "url": "https://listen.181fm.com/181-hairband_128k.mp3",
+    "name": "181.FM — 80s Hairband [USA]",
+    "displayName": "181.FM — 80s Hairband",
+    "genre": "Hard Rock, 80s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 37,
+    "url": "https://listen.181fm.com/181-oldschool_128k.mp3",
+    "name": "181.FM — Old School Hip-Hop R&B [USA]",
+    "displayName": "181.FM — Old School Hip-Hop R&B",
+    "genre": "Hip-Hop, R&B",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 38,
+    "url": "https://listen.181fm.com/181-beat_128k.mp3",
+    "name": "181.FM — The Beat [USA]",
+    "displayName": "181.FM — The Beat",
+    "genre": "Hip-Hop, R&B",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 39,
+    "url": "https://listen.181fm.com/181-jazzmix_128k.mp3",
+    "name": "181.FM — Jazz Mix [USA]",
+    "displayName": "181.FM — Jazz Mix",
+    "genre": "Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 40,
+    "url": "https://ais-sa8.cdnstream1.com/3629_128.mp3",
+    "name": "WBGO 88.3 FM — Newark, New Jersey [USA]",
+    "displayName": "WBGO 88.3 FM — Newark, New Jersey",
+    "genre": "Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 41,
+    "url": "https://knkx-live-a.edge.audiocdn.com/6285_128k",
+    "name": "Jazz24 — Seattle, Washington [USA]",
+    "displayName": "Jazz24 — Seattle, Washington",
+    "genre": "Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 42,
+    "url": "https://wrti-live.streamguys1.com/jazz-mp3",
+    "name": "WRTI — Jazz [USA]",
+    "displayName": "WRTI — Jazz",
+    "genre": "Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 43,
+    "url": "https://listen.181fm.com/181-bebop_128k.mp3",
+    "name": "181.FM — BeBop Jazz [USA]",
+    "displayName": "181.FM — BeBop Jazz",
+    "genre": "Jazz, Bebop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 44,
+    "url": "https://www.wwoz.org/listen/hi",
+    "name": "WWOZ 90.7 FM — New Orleans, Louisiana [USA]",
+    "displayName": "WWOZ 90.7 FM — New Orleans, Louisiana",
+    "genre": "Jazz, Blues, New Orleans",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 45,
+    "url": "https://ais-sa8.cdnstream1.com/3630_128.mp3",
+    "name": "WBGO TOO — Jazz HD2, New Jersey [USA]",
+    "displayName": "WBGO TOO — Jazz HD2, New Jersey",
+    "genre": "Jazz, Contemporary",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 46,
+    "url": "https://listen.181fm.com/181-fusionjazz_128k.mp3",
+    "name": "181.FM — Fusion Jazz [USA]",
+    "displayName": "181.FM — Fusion Jazz",
+    "genre": "Jazz, Fusion",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 47,
+    "url": "https://listen.181fm.com/181-vocals_128k.mp3",
+    "name": "181.FM — Vocal Jazz [USA]",
+    "displayName": "181.FM — Vocal Jazz",
+    "genre": "Jazz, Vocal",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 48,
+    "url": "https://listen.181fm.com/181-heart_128k.mp3",
+    "name": "181.FM — The Heart [USA]",
+    "displayName": "181.FM — The Heart",
+    "genre": "Love Songs, Soft Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 49,
+    "url": "https://streams.kut.org/4426_128.mp3?aw_0_1st.playerid=kut-free",
+    "name": "KUT 90.5 FM — Austin, Texas [USA]",
+    "displayName": "KUT 90.5 FM — Austin, Texas",
+    "genre": "News, Talk, NPR",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 50,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KUOWFM_HIGH_MP3.mp3",
+    "name": "KUOW 94.9 FM — Seattle, Washington [USA]",
+    "displayName": "KUOW 94.9 FM — Seattle, Washington",
+    "genre": "News, Talk, Public Radio",
+    "language": "EN",
+    "bitrate": "96",
+    "country": "USA"
+  },
+  {
+    "id": 51,
+    "url": "https://wtmd-ice.streamguys1.com/wypr-1-mp3",
+    "name": "WYPR 88.1 FM — Baltimore, Maryland [USA]",
+    "displayName": "WYPR 88.1 FM — Baltimore, Maryland",
+    "genre": "News, Talk, Public Radio",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 52,
+    "url": "https://listen.181fm.com/181-greatoldies_128k.mp3",
+    "name": "181.FM — Classic Hits [USA]",
+    "displayName": "181.FM — Classic Hits",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 53,
+    "url": "https://listen.181fm.com/181-goodtime_128k.mp3",
+    "name": "181.FM — Good Time Oldies [USA]",
+    "displayName": "181.FM — Good Time Oldies",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 54,
+    "url": "https://listen.181fm.com/181-themix_128k.mp3",
+    "name": "181.FM — The Mix [USA]",
+    "displayName": "181.FM — The Mix",
+    "genre": "Pop, Variety",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 55,
+    "url": "https://listen.181fm.com/181-rnb_128k.mp3",
+    "name": "181.FM — True R&B [USA]",
+    "displayName": "181.FM — True R&B",
+    "genre": "R&B",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 56,
+    "url": "https://listen.181fm.com/181-80sliternb_128k.mp3",
+    "name": "181.FM — 80s Lite R&B [USA]",
+    "displayName": "181.FM — 80s Lite R&B",
+    "genre": "R&B, 80s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 57,
+    "url": "https://listen.181fm.com/181-80srnb_128k.mp3",
+    "name": "181.FM — 80s R&B [USA]",
+    "displayName": "181.FM — 80s R&B",
+    "genre": "R&B, 80s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 58,
+    "url": "https://listen.181fm.com/181-90sliternb_128k.mp3",
+    "name": "181.FM — 90s Lite R&B [USA]",
+    "displayName": "181.FM — 90s Lite R&B",
+    "genre": "R&B, 90s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 59,
+    "url": "https://listen.181fm.com/181-90srnb_128k.mp3",
+    "name": "181.FM — 90s R&B [USA]",
+    "displayName": "181.FM — 90s R&B",
+    "genre": "R&B, 90s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 60,
+    "url": "https://listen.181fm.com/181-rock_128k.mp3",
+    "name": "181.FM — Rock 181 [USA]",
+    "displayName": "181.FM — Rock 181",
+    "genre": "Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 61,
+    "url": "https://listen.181fm.com/181-rock40_128k.mp3",
+    "name": "181.FM — Rock 40 [USA]",
+    "displayName": "181.FM — Rock 40",
+    "genre": "Rock, Rock and Roll",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 62,
+    "url": "https://listen.181fm.com/181-mellow_128k.mp3",
+    "name": "181.FM — Mellow Gold [USA]",
+    "displayName": "181.FM — Mellow Gold",
+    "genre": "Soft Rock, Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 63,
+    "url": "https://listen.181fm.com/181-soul_128k.mp3",
+    "name": "181.FM — Soul [USA]",
+    "displayName": "181.FM — Soul",
+    "genre": "Soul, R&B",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 64,
+    "url": "https://listen.181fm.com/181-technoclub_128k.mp3",
+    "name": "181.FM — Techno Club [USA]",
+    "displayName": "181.FM — Techno Club",
+    "genre": "Techno, Electronic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 65,
+    "url": "https://streams.kut.org/4430_192.mp3?aw_0_1st.playerid=tmx-free",
+    "name": "TMX — Texas Music Experience [USA]",
+    "displayName": "TMX — Texas Music Experience",
+    "genre": "Texas Music, Country, Americana",
+    "language": "EN",
+    "bitrate": "192",
+    "country": "USA"
+  },
+  {
+    "id": 66,
+    "url": "https://listen.181fm.com/181-power_128k.mp3",
+    "name": "181.FM — Power 181 [USA]",
+    "displayName": "181.FM — Power 181",
+    "genre": "Top 40, Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 67,
+    "url": "https://listen.181fm.com/181-thebox_128k.mp3",
+    "name": "181.FM — The Box [USA]",
+    "displayName": "181.FM — The Box",
+    "genre": "Urban, Hip-Hop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 68,
+    "url": "https://listen.181fm.com/181-yachtrock_128k.mp3",
+    "name": "181.FM — Yacht Rock [USA]",
+    "displayName": "181.FM — Yacht Rock",
+    "genre": "Yacht Rock, Soft Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 69,
+    "url": "http://stream.laut.fm/simliveradio",
+    "name": "SimLiveRadio — Simulation Radio [Germany]",
+    "displayName": "SimLiveRadio — Simulation Radio",
+    "genre": "Simulation Radio",
+    "language": "DE",
+    "bitrate": "128",
+    "country": "Germany"
+  },
+  {
+    "id": 70,
+    "url": "http://stream.laut.fm/simulator1",
+    "name": "simulatorONE — Simulation Radio [Germany]",
+    "displayName": "simulatorONE — Simulation Radio",
+    "genre": "Simulation Radio",
+    "language": "DE",
+    "bitrate": "128",
+    "country": "Germany"
+  },
+  {
+    "id": 71,
+    "url": "http://stream.laut.fm/techliveradio",
+    "name": "TechLiveRadio — Pop [Germany]",
+    "displayName": "TechLiveRadio — Pop",
+    "genre": "Pop",
+    "language": "DE",
+    "bitrate": "128",
+    "country": "Germany"
+  },
+  {
+    "id": 72,
+    "url": "https://stream.laut.fm/54-funk-soul-dance",
+    "name": "AllFunkRadio — Funk, Soul & Jazz [USA]",
+    "displayName": "AllFunkRadio — Funk, Soul & Jazz",
+    "genre": "Funk, Soul, Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 73,
+    "url": "https://stream.houstonpublicmedia.org/news-mp3",
+    "name": "Houston Public Media — News 88.7 FM [USA]",
+    "displayName": "Houston Public Media — News 88.7 FM",
+    "genre": "News",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 74,
+    "url": "http://stream1.radiodismuke.com:8078/;stream.mp3",
+    "name": "Radio Dismuke — 1920s–1930s Jazz [USA]",
+    "displayName": "Radio Dismuke — 1920s–1930s Jazz",
+    "genre": "1920s–1930s Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 75,
+    "url": "https://oreo.truckstopradio.co.uk/radio/8000/radio.mp3",
+    "name": "TruckStopRadio — Trucking & Country [UK]",
+    "displayName": "TruckStopRadio — Trucking & Country",
+    "genre": "Country, Trucking",
+    "language": "EN",
+    "bitrate": "320",
+    "country": "UK"
+  },
+  {
+    "id": 76,
+    "url": "https://utulsa.streamguys1.com/KWGSHD1-MP3",
+    "name": "KWGS HD1 — Public Radio, Tulsa, Oklahoma [USA]",
+    "displayName": "KWGS HD1 — Public Radio, Tulsa, Oklahoma",
+    "genre": "News, Talk, Public Radio",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 77,
+    "url": "https://26423.live.streamtheworld.com/WRKFFM.mp3",
+    "name": "WRKF 89.3 FM — Baton Rouge, Louisiana [USA]",
+    "displayName": "WRKF 89.3 FM — Baton Rouge, Louisiana",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 78,
+    "url": "http://216.245.218.194:8123/stream",
+    "name": "Silky Jamz — R&B & Soul [USA]",
+    "displayName": "Silky Jamz — R&B & Soul",
+    "genre": "R&B",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 79,
+    "url": "http://hemnos.cdnstream.com/1427_64?cb=367841.mp3",
+    "name": "WTIX-FM — Classic Hits, New Orleans [USA]",
+    "displayName": "WTIX-FM — Classic Hits, New Orleans",
+    "genre": "Rock, R&B, Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 80,
+    "url": "https://wwoz-sc.streamguys1.com/wwoz-hi.mp3",
+    "name": "WWOZ 90.7 FM [USA]",
+    "displayName": "WWOZ 90.7 FM",
+    "genre": "Blues, Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 81,
+    "url": "https://streaming.live365.com/a93362",
+    "name": "Metal Underground Radio — Metal & Hard Rock [USA]",
+    "displayName": "Metal Underground Radio — Metal & Hard Rock",
+    "genre": "Heavy Metal, Hard Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 82,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NV1.mp3?dist=onlineradiobox",
+    "name": "Native Voice One — KWRR 89.5 FM [USA]",
+    "displayName": "Native Voice One — KWRR 89.5 FM",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 83,
+    "url": "http://peridot.streamguys.com:6010/live",
+    "name": "Jackson Hole Community Radio — Wyoming [USA]",
+    "displayName": "Jackson Hole Community Radio — Wyoming",
+    "genre": "News, Indie",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 84,
+    "url": "https://ecast.myautodj.com:1380/listen.mp3",
+    "name": "Radio BipTunia — Electronic [USA]",
+    "displayName": "Radio BipTunia — Electronic",
+    "genre": "Electronic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 85,
+    "url": "https://s6.reliastream.com/proxy/radiofr1?mp=/stream",
+    "name": "Deep Oldies — Classic Oldies [USA]",
+    "displayName": "Deep Oldies — Classic Oldies",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 86,
+    "url": "https://npr-ice.streamguys1.com/live.mp3",
+    "name": "NPR News — 89.1 FM [USA]",
+    "displayName": "NPR News — 89.1 FM",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 87,
+    "url": "https://streaming.live365.com/a82250",
+    "name": "Big Hits 100 — Variety Hits [USA]",
+    "displayName": "Big Hits 100 — Variety Hits",
+    "genre": "Variety",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 88,
+    "url": "http://216.163.19.29:8080/stream.mp3",
+    "name": "KFLO 102.9 FM [USA]",
+    "displayName": "KFLO 102.9 FM",
+    "genre": "Hits, Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 89,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KOKYFM.mp3?dist=onlineradiobox",
+    "name": "102.1 KOKY [USA]",
+    "displayName": "102.1 KOKY",
+    "genre": "Adult Contemporary",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 90,
+    "url": "https://ais-sa8.cdnstream1.com/1415_64",
+    "name": "101.7 Kiss FM [USA]",
+    "displayName": "101.7 Kiss FM",
+    "genre": "Adult Contemporary",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 91,
+    "url": "https://streams.kcrw.com/kcrw_mp3",
+    "name": "KCRW 89.9 FM — Santa Monica, California [USA]",
+    "displayName": "KCRW 89.9 FM — Santa Monica, California",
+    "genre": "Pop, News",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 92,
+    "url": "https://ais-sa5.cdnstream1.com/b68000_128mp3",
+    "name": "That 70s Channel [USA]",
+    "displayName": "That 70s Channel",
+    "genre": "Disco, 70s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 93,
+    "url": "https://jking.cdnstream1.com/b22139_128mp3",
+    "name": "101 Smooth Jazz [USA]",
+    "displayName": "101 Smooth Jazz",
+    "genre": "Jazz, Easy Listening",
+    "language": "EN",
+    "bitrate": "192",
+    "country": "USA"
+  },
+  {
+    "id": 94,
+    "url": "https://vsstreaming.com/8012/stream",
+    "name": "KePadre Radio — Latin Jazz [USA]",
+    "displayName": "KePadre Radio — Latin Jazz",
+    "genre": "Latin Jazz",
+    "language": "ES",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 95,
+    "url": "http://hydra.cdnstream.com/1521_128",
+    "name": "Hard Rock Heaven [USA]",
+    "displayName": "Hard Rock Heaven",
+    "genre": "Heavy Metal, Hard Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 96,
+    "url": "http://stereosalvaje.primcast.com:4326/;",
+    "name": "Stereo Salvaje — Regional Mexican [Mexico]",
+    "displayName": "Stereo Salvaje — Regional Mexican",
+    "genre": "Regional Mexican",
+    "language": "ES",
+    "bitrate": "128",
+    "country": "Mexico"
+  },
+  {
+    "id": 97,
+    "url": "https://stream1.cprnetwork.org/cpr1_lo",
+    "name": "Colorado Public Radio — News [USA]",
+    "displayName": "Colorado Public Radio — News",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "64",
+    "country": "USA"
+  },
+  {
+    "id": 98,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KAJXFM.mp3",
+    "name": "Aspen Public Radio — Colorado [USA]",
+    "displayName": "Aspen Public Radio — Colorado",
+    "genre": "News, Talk, Pop",
+    "language": "EN",
+    "bitrate": "32",
+    "country": "USA"
+  },
+  {
+    "id": 99,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KBUTFM.mp3?dist=onlineradiobox",
+    "name": "KBUT [USA]",
+    "displayName": "KBUT",
+    "genre": "News, Talk, Entertainment",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 100,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WCPTAM_SC?dist=onlineradiobox",
+    "name": "WCPT 820 AM — Chicago, Illinois [USA]",
+    "displayName": "WCPT 820 AM — Chicago, Illinois",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 101,
+    "url": "https://cromwell-ice.streamguys1.com/WWGOFM",
+    "name": "92.1 The Axe [USA]",
+    "displayName": "92.1 The Axe",
+    "genre": "Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 102,
+    "url": "https://cromwell-ice.streamguys1.com/WCBHFM",
+    "name": "104.3 The Party [USA]",
+    "displayName": "104.3 The Party",
+    "genre": "Top 40",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 103,
+    "url": "https://ais-sa2.cdnstream1.com/2281_128.mp3",
+    "name": "America's Greatest 80s Hits [USA]",
+    "displayName": "America's Greatest 80s Hits",
+    "genre": "80s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 104,
+    "url": "https://stream.streamaudio.de:8000/teststream2",
+    "name": "Chaos Radio — Punk Rock [USA]",
+    "displayName": "Chaos Radio — Punk Rock",
+    "genre": "Punk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 105,
+    "url": "https://ice5.securenetsystems.net/KMAAM?playSessionID=34775B90-B922-4657-99FB7D147F658CB2",
+    "name": "KMA 960 AM — Shenandoah, Iowa [USA]",
+    "displayName": "KMA 960 AM — Shenandoah, Iowa",
+    "genre": "News, Talk, Sport",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 106,
+    "url": "https://news-stream.iowapublicradio.org/News.mp3",
+    "name": "Iowa Public Radio — News [USA]",
+    "displayName": "Iowa Public Radio — News",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 107,
+    "url": "https://classical-stream.iowapublicradio.org/Classical.mp3",
+    "name": "Iowa Public Radio — Classical [USA]",
+    "displayName": "Iowa Public Radio — Classical",
+    "genre": "Classical",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 108,
+    "url": "https://studioone-stream.iowapublicradio.org/StudioOne.mp3",
+    "name": "Iowa Public Radio — Studio One [USA]",
+    "displayName": "Iowa Public Radio — Studio One",
+    "genre": "Indie, Alternative",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 109,
+    "url": "https://tuneintoradio1.com/radio/8050/radio.mp3",
+    "name": "Retro Country 890 [USA]",
+    "displayName": "Retro Country 890",
+    "genre": "Country, Retro",
+    "language": "EN",
+    "bitrate": "64",
+    "country": "USA"
+  },
+  {
+    "id": 110,
+    "url": "https://stream.kcck.org/jazz883kcck",
+    "name": "KCCK 88.3 FM — Cedar Rapids, Iowa [USA]",
+    "displayName": "KCCK 88.3 FM — Cedar Rapids, Iowa",
+    "genre": "Jazz, Classic Jazz",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 111,
+    "url": "https://tuneintoradio1.com/listen/caya_radio/radio.mp3",
+    "name": "CAYA Radio — Indie & Alternative [USA]",
+    "displayName": "CAYA Radio — Indie & Alternative",
+    "genre": "Indie, Alternative",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 112,
+    "url": "https://www.tuneintoradio1.com/radio/8030/radio.mp3",
+    "name": "107.5 — Rock, Grunge & Punk [USA]",
+    "displayName": "107.5 — Rock, Grunge & Punk",
+    "genre": "Rock, Grunge, Punk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 113,
+    "url": "https://ais-sa5.cdnstream1.com/b30572_128mp3",
+    "name": "RadioStorm — Adult Contemporary [USA]",
+    "displayName": "RadioStorm — Adult Contemporary",
+    "genre": "Adult Contemporary",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 114,
+    "url": "https://14843.live.streamtheworld.com/KANZFM_HPPR.mp3",
+    "name": "High Plains Public Radio — Kansas [USA]",
+    "displayName": "High Plains Public Radio — Kansas",
+    "genre": "Blues, Jazz, Folk",
+    "language": "EN",
+    "bitrate": "64",
+    "country": "USA"
+  },
+  {
+    "id": 115,
+    "url": "https://26303.live.streamtheworld.com/WSIPFM.mp3",
+    "name": "New Country 98.9 [USA]",
+    "displayName": "New Country 98.9",
+    "genre": "Country, Top 40",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 116,
+    "url": "https://patmos.cdnstream.com/proxy/artfmin1/?mp=/stream",
+    "name": "ARTxFM [USA]",
+    "displayName": "ARTxFM",
+    "genre": "Electronic, Hip Hop, Punk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 117,
+    "url": "https://kwmu1-ice.streamguys1.com/kwmu1?uuid=t6z0ikcdt",
+    "name": "St. Louis Public Radio — Missouri [USA]",
+    "displayName": "St. Louis Public Radio — Missouri",
+    "genre": "News, Talk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 118,
+    "url": "http://s5.voscast.com:7194/;",
+    "name": "KPRS — HOT 103 JAMZ! [USA]",
+    "displayName": "KPRS — HOT 103 JAMZ!",
+    "genre": "Hip-Hop, R&B, Urban",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 119,
+    "url": "https://desertmountainbroadcasting.streamguys1.com/KRZN",
+    "name": "The Zone 96.3 [USA]",
+    "displayName": "The Zone 96.3",
+    "genre": "Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 120,
+    "url": "https://live.kgltradio.com/256",
+    "name": "KGLT 91.9 FM — Alternative Public Radio, Montana [USA]",
+    "displayName": "KGLT 91.9 FM — Alternative Public Radio, Montana",
+    "genre": "Rock, Pop, Talk, Indie",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 121,
+    "url": "http://65.100.74.57:7001/krwsfm",
+    "name": "KRWS-FM [USA]",
+    "displayName": "KRWS-FM",
+    "genre": "Rock, Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 122,
+    "url": "https://desertmountainbroadcasting.streamguys1.com/KYYA",
+    "name": "98.1 K-Bear [USA]",
+    "displayName": "98.1 K-Bear",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 123,
+    "url": "https://desertmountainbroadcasting.streamguys1.com/KOBB-FM",
+    "name": "93.7 The River [USA]",
+    "displayName": "93.7 The River",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 124,
+    "url": "https://desertmountainbroadcasting.streamguys1.com/KPLN",
+    "name": "Planet 106.7 [USA]",
+    "displayName": "Planet 106.7",
+    "genre": "Adult Contemporary, Pop",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 125,
+    "url": "https://desertmountainbroadcasting.streamguys1.com/KRKX",
+    "name": "94.1 K-SKY [USA]",
+    "displayName": "94.1 K-SKY",
+    "genre": "Country",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 126,
+    "url": "https://dc2.serverse.com:8052/stream",
+    "name": "All Star Polka Show [USA]",
+    "displayName": "All Star Polka Show",
+    "genre": "Polka",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 127,
+    "url": "http://us4.internet-radio.com:8030/stream",
+    "name": "KZUM 89.3 FM — Lincoln, Nebraska [USA]",
+    "displayName": "KZUM 89.3 FM — Lincoln, Nebraska",
+    "genre": "Variety",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 128,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KNENFM.mp3?dist=onlineradiobox",
+    "name": "The NEW 94 Rock — Nebraska [USA]",
+    "displayName": "The NEW 94 Rock — Nebraska",
+    "genre": "Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 129,
+    "url": "https://s8.yesstreaming.net:17004/krnu",
+    "name": "KRNU 90.3 FM — Lincoln, Nebraska [USA]",
+    "displayName": "KRNU 90.3 FM — Lincoln, Nebraska",
+    "genre": "Indie Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 130,
+    "url": "http://relay.181.fm:8074/",
+    "name": "Vibe of Vegas [USA]",
+    "displayName": "Vibe of Vegas",
+    "genre": "Dance, Electronic",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 131,
+    "url": "https://streaming.live365.com/a80809",
+    "name": "Souldies Radio [USA]",
+    "displayName": "Souldies Radio",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 132,
+    "url": "https://cast3.torontocast.com:1415/stream",
+    "name": "Hot 97.7 (The Flashback Channel) [Canada]",
+    "displayName": "Hot 97.7 (The Flashback Channel)",
+    "genre": "80s, 90s, 00s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "Canada"
+  },
+  {
+    "id": 133,
+    "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/KOMPFM_SC?dist=onlineradiobox",
+    "name": "KOMP 92.3 [USA]",
+    "displayName": "KOMP 92.3",
+    "genre": "Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 134,
+    "url": "https://streaming.live365.com/a64425",
+    "name": "Throwback 80s [USA]",
+    "displayName": "Throwback 80s",
+    "genre": "80s, Metal",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 135,
+    "url": "https://ais-sa3.cdnstream1.com/4492_192.mp3",
+    "name": "That 90s Channel [USA]",
+    "displayName": "That 90s Channel",
+    "genre": "90s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 136,
+    "url": "https://streaming.live365.com/a63504",
+    "name": "Angel Fire Radio [USA]",
+    "displayName": "Angel Fire Radio",
+    "genre": "00s",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 137,
+    "url": "https://streaming.live365.com/a59291",
+    "name": "107 The Zone — Top 40 [USA]",
+    "displayName": "107 The Zone — Top 40",
+    "genre": "Top 40",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 138,
+    "url": "http://s7.voscast.com:8568/;",
+    "name": "Radio La Bronca — Spanish-Language Hits [USA]",
+    "displayName": "Radio La Bronca — Spanish-Language Hits",
+    "genre": "Spanish-Language Hits",
+    "language": "ES",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 139,
+    "url": "https://allclassical.streamguys1.com/ac128kmp3",
+    "name": "All Classical Radio — Portland, Oregon [USA]",
+    "displayName": "All Classical Radio — Portland, Oregon",
+    "genre": "Classical",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 140,
+    "url": "https://18323.live.streamtheworld.com/WMOTFM.mp3",
+    "name": "WMOT 89.5 FM — Roots Radio, Tennessee [USA]",
+    "displayName": "WMOT 89.5 FM — Roots Radio, Tennessee",
+    "genre": "Americana, Roots, Country",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 141,
+    "url": "https://streaming.live365.com/a24346",
+    "name": "Moab Rocks Radio [USA]",
+    "displayName": "Moab Rocks Radio",
+    "genre": "Rock",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 142,
+    "url": "http://205.134.192.90:680/;",
+    "name": "KBRD 680 AM — Lacey, Washington [USA]",
+    "displayName": "KBRD 680 AM — Lacey, Washington",
+    "genre": "Oldies",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 143,
+    "url": "https://streaming.live365.com/a99781",
+    "name": "The Edge — Indie, Grunge & Punk [USA]",
+    "displayName": "The Edge — Indie, Grunge & Punk",
+    "genre": "Indie, Grunge, Punk",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 144,
+    "url": "https://bigrradio.cdnstream1.com/5182_128?listenerid=ea4ef9d7-dc2d-496b-9f18-5bbd5ca7923a&amp;cb=974096.mp3",
+    "name": "Big R Radio — Variety Hits [USA]",
+    "displayName": "Big R Radio — Variety Hits",
+    "genre": "Variety",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  },
+  {
+    "id": 145,
+    "url": "https://streaming.live365.com/a48930",
+    "name": "2000 FM — 2000s Hits [USA]",
+    "displayName": "2000 FM — 2000s Hits",
+    "genre": "Variety",
+    "language": "EN",
+    "bitrate": "128",
+    "country": "USA"
+  }
+]
