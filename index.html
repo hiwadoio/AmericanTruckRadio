@@ -925,6 +925,35 @@ altcha-widget{
 .coming-soon-item span:last-child{color:#969789!important;font:7px "IBM Plex Mono",monospace!important;letter-spacing:.07em!important;text-transform:uppercase!important}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats .stat{min-height:65px!important}.stats .stat strong{font-size:24px!important}}
 
+
+
+/* Refined country flag tiles, compact stats and redesigned Steam CTA */
+.station-mark{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;overflow:hidden!important;background:#f3efe4!important;border:1px solid #d9d3c5!important;border-radius:7px!important}
+.country-flag{display:block;width:31px;height:21px;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #18231e20}
+.country-flag svg{display:block;width:100%;height:100%}
+.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;padding:0!important;border:0!important;border-top:1px solid #cfcabb!important;border-bottom:1px solid #cfcabb!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.stats .stat{min-height:65px!important;padding:11px 16px!important;border:0!important;border-right:1px solid #d8d2c4!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.stats .stat:last-child{border-right:0!important}
+.stats .stat strong{font-size:25px!important;font-weight:600!important;letter-spacing:-.045em!important}
+.stats .stat span{margin-top:5px!important;font-size:8px!important;letter-spacing:.09em!important}
+.coming-soon{padding:18px!important;background:#f4f0e5!important;border:1px solid #d4cebf!important;border-radius:9px!important;box-shadow:none!important}
+.coming-soon-head{padding-bottom:10px!important;border-bottom:1px solid #dfd9cb!important;margin-bottom:11px!important}
+.coming-soon .side-title{font-size:21px!important;letter-spacing:.015em!important}
+.coming-soon-tag{font-size:8px!important;padding:4px 6px!important;border:1px solid #dfc9b7!important;border-radius:3px!important;background:#f7ece2!important}
+.coming-soon p{font-size:11px!important;line-height:1.65!important}
+.coming-soon-list{gap:0!important;margin-top:13px!important}
+.coming-soon-item{padding:10px 0!important;font-size:10px!important}
+.coming-soon-item span:last-child{font-size:8px!important}
+.mainnav>a.nav-workshop{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-height:38px!important;padding:8px 15px!important;border:1px solid #315d80!important;border-radius:4px!important;
+ background:#1b2838!important;color:#f4f7fa!important;box-shadow:none!important;
+ font:700 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.025em!important;text-transform:none!important;
+}
+.mainnav>a.nav-workshop .steam-mark{width:19px!important;height:19px!important;flex:0 0 19px!important}
+.mainnav>a.nav-workshop:hover{background:#254765!important;border-color:#47789d!important;color:#fff!important;box-shadow:0 2px 7px #17283a24!important;transform:none!important}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats .stat:nth-child(2){border-right:0!important}.stats .stat:nth-child(-n+2){border-bottom:1px solid #d8d2c4!important}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -1011,7 +1040,17 @@ function setLang(value){lang=value;document.documentElement.lang=lang;document.q
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 function populateFilters(){const c=$("country").value,g=$("genre").value;const countries=[...new Set(stations.map(s=>s.country).filter(Boolean))].sort(),genres=[...new Set(stations.flatMap(s=>String(s.genre||"").split(",").map(x=>x.trim()).filter(Boolean)))].sort();$("country").innerHTML='<option value="">'+t("countryAll")+'</option>'+countries.map(x=>'<option value="'+esc(x)+'">'+esc(countryName(x))+'</option>').join("");$("genre").innerHTML='<option value="">'+t("genreAll")+'</option>'+genres.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");$("sort").options[0].text=t("sortDefault");$("sort").options[1].text=t("sortAZ");$("sort").options[2].text=t("sortCountry");$("country").value=countries.includes(c)?c:"";$("genre").value=genres.includes(g)?g:""}
 function getFiltered(){let q=$("search").value.trim().toLocaleLowerCase(),c=$("country").value,g=$("genre").value;let list=stations.filter(s=>(!c||s.country===c)&&(!g||String(s.genre||"").split(",").map(x=>x.trim()).includes(g))&&(!q||[s.name,s.displayName,s.genre,s.country,s.language].join(" ").toLocaleLowerCase().includes(q)));if(view==="favorites")list=list.filter(s=>favorites.has(s.id));if(view==="recent")list=list.filter(s=>recent.includes(s.id)).sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));if($("sort").value==="az")list.sort((a,b)=>(a.displayName||a.name).localeCompare(b.displayName||b.name));if($("sort").value==="country")list.sort((a,b)=>(a.country||"").localeCompare(b.country||""));return list}
-function render(){const list=getFiltered();$("resultCount").textContent=list.length+" / "+stations.length+" "+t("frequencies");$("stationGrid").innerHTML=list.length?list.map(s=>{const active=current&&current.id===s.id;return '<article class="station '+(active?"active":"")+'"><div class="station-mark" aria-label="'+esc(countryName(s.country))+'">'+({USA:"🇺🇸",UK:"🇬🇧",Germany:"🇩🇪",Canada:"🇨🇦",Mexico:"🇲🇽"}[s.country]||"🌐")+'</div><div class="station-main"><div class="station-name">'+esc(s.displayName||s.name)+'</div><div class="station-meta">'+esc(s.genre||"—")+' · '+esc(countryName(s.country))+' · '+esc(s.bitrate||"—")+' KBPS</div></div><div class="station-actions"><button class="icon-btn play-mini" data-action="play" data-id="'+s.id+'" title="'+t("play")+'">▶</button><button class="icon-btn '+(favorites.has(s.id)?"selected":"")+'" data-action="fav" data-id="'+s.id+'" title="Favourite">'+(favorites.has(s.id)?"★":"☆")+'</button><button class="station-report" type="button" data-report-station="'+s.id+'" title="'+t("reportStation")+'">!</button></div></article>'}).join(""):'<div class="empty">'+t("noStations")+'</div>';$("favoriteTotal").textContent=favorites.size}
+function countryFlag(country){
+ const flags={
+  USA:'<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><path d="M0 0h60v3.08H0zm0 6.15h60v3.08H0zm0 6.16h60v3.07H0zm0 6.15h60v3.08H0zm0 6.15h60v3.08H0zm0 6.16h60v3.07H0zm0 6.15h60V40H0z"/></g><path fill="#3c3b6e" d="M0 0h27v21.5H0z"/><g fill="#fff" font-size="5"><text x="3" y="7">★ ★ ★</text><text x="3" y="13"> ★ ★ </text><text x="3" y="19">★ ★ ★</text></g></svg>',
+  UK:'<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="9"/><path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>',
+  Germany:'<svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#111" d="M0 0h60v13.33H0z"/><path fill="#d00" d="M0 13.33h60v13.34H0z"/><path fill="#ffce00" d="M0 26.67h60V40H0z"/></svg>',
+  Canada:'<svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#fff" d="M0 0h60v40H0z"/><path fill="#d80621" d="M0 0h15v40H0zm45 0h15v40H45z"/><path fill="#d80621" d="m30 7 3 7 5-2-2 6 5 3-8 1 1 10-4-3-4 3 1-10-8-1 5-3-2-6 5 2z"/></svg>',
+  Mexico:'<svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#006847" d="M0 0h20v40H0z"/><path fill="#fff" d="M20 0h20v40H20z"/><path fill="#ce1126" d="M40 0h20v40H40z"/><circle cx="30" cy="21" r="3" fill="#8c6b3f"/></svg>'
+ };
+ return '<span class="country-flag">'+(flags[country]||'<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#e3e1d8"/><circle cx="30" cy="20" r="11" fill="none" stroke="#899084" stroke-width="2"/><path d="M19 20h22M30 9c6 7 6 15 0 22M30 9c-6 7-6 15 0 22" fill="none" stroke="#899084" stroke-width="1.5"/></svg>')+'</span>';
+}
+function render(){const list=getFiltered();$("resultCount").textContent=list.length+" / "+stations.length+" "+t("frequencies");$("stationGrid").innerHTML=list.length?list.map(s=>{const active=current&&current.id===s.id;return '<article class="station '+(active?"active":"")+'"><div class="station-mark" aria-label="'+esc(countryName(s.country))+'">'+countryFlag(s.country)+'</div><div class="station-main"><div class="station-name">'+esc(s.displayName||s.name)+'</div><div class="station-meta">'+esc(s.genre||"—")+' · '+esc(countryName(s.country))+' · '+esc(s.bitrate||"—")+' KBPS</div></div><div class="station-actions"><button class="icon-btn play-mini" data-action="play" data-id="'+s.id+'" title="'+t("play")+'">▶</button><button class="icon-btn '+(favorites.has(s.id)?"selected":"")+'" data-action="fav" data-id="'+s.id+'" title="Favourite">'+(favorites.has(s.id)?"★":"☆")+'</button><button class="station-report" type="button" data-report-station="'+s.id+'" title="'+t("reportStation")+'">!</button></div></article>'}).join(""):'<div class="empty">'+t("noStations")+'</div>';$("favoriteTotal").textContent=favorites.size}
 
 const ISSUE_API_URL="https://ygifibsoyknneonuufba.supabase.co/functions/v1/submit-station-report";
 function resetFeedbackCaptcha(){const old=$("altchaWidget");if(!old)return;const widget=document.createElement("altcha-widget");widget.id="altchaWidget";widget.setAttribute("name","altcha");widget.setAttribute("type","checkbox");widget.setAttribute("language",lang);widget.setAttribute("theme","light");widget.setAttribute("challenge",ISSUE_API_URL+"?action=challenge");old.replaceWith(widget);}
