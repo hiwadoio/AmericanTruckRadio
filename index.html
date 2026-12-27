@@ -651,6 +651,104 @@ altcha-widget{
  .station-actions .icon-btn,.station-actions .station-report{width:22px!important;min-width:22px!important;height:21px!important}
 }
 
+
+/* VK-inspired station rows, floating horizontal actions and restrained header */
+.station{
+ grid-template-columns:38px minmax(0,1fr) auto!important;
+ gap:11px!important;
+ padding:9px 11px!important;
+ min-height:56px!important;
+ border:1px solid #d7d2c5!important;
+ border-radius:9px!important;
+ background:#f6f2e8!important;
+ box-shadow:0 1px 2px #18231e08!important;
+ transform:none!important;
+ transition:background .16s,border-color .16s,box-shadow .16s!important;
+}
+.station:hover{
+ background:#fffdf7!important;
+ border-color:#c5c0b2!important;
+ box-shadow:0 2px 7px #18231e0d!important;
+ transform:none!important;
+}
+.station.active{
+ background:#edf0e8!important;
+ border-color:#aab6a6!important;
+ box-shadow:inset 2px 0 var(--orange)!important;
+}
+.station-mark{
+ width:36px!important;height:36px!important;
+ border-radius:6px!important;
+ font-size:13px!important;
+}
+.station-main{min-width:0!important}
+.station-name{font-size:11px!important;line-height:1.3!important}
+.station-meta{font-size:8px!important;margin-top:2px!important}
+.station-actions{
+ display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:flex-end!important;
+ gap:6px!important;white-space:nowrap!important;
+}
+.station-actions .icon-btn,.station-actions .station-report{
+ display:grid!important;place-items:center!important;
+ width:29px!important;height:29px!important;min-width:29px!important;
+ padding:0!important;border:1px solid #e0dccf!important;
+ border-radius:50%!important;
+ background:#fffdf7!important;color:#7b847a!important;
+ box-shadow:0 2px 5px #1b2a2012!important;
+ font:500 13px/1 "Manrope",sans-serif!important;
+ transform:none!important;
+ transition:background .16s,border-color .16s,color .16s,box-shadow .16s!important;
+}
+.station-actions .play-mini{
+ background:var(--orange)!important;border-color:var(--orange)!important;
+ color:#fff!important;box-shadow:0 2px 6px #d8754033!important;
+}
+.station-actions .play-mini:hover{
+ background:#cc6534!important;border-color:#cc6534!important;
+ box-shadow:0 3px 8px #d8754040!important;
+}
+.station-actions .icon-btn:not(.play-mini){color:#9a8558!important}
+.station-actions .icon-btn:not(.play-mini):hover,
+.station-actions .icon-btn.selected{
+ background:#f3ead7!important;border-color:#e5d4b1!important;
+ color:#a47736!important;box-shadow:0 2px 7px #a4773618!important;
+}
+.station-actions .station-report{color:#9a887d!important;font-size:12px!important}
+.station-actions .station-report:hover{
+ background:#f4e9e3!important;border-color:#e6cfc3!important;
+ color:#b45e43!important;
+}
+/* No underline on the Stations header link */
+.mainnav a[href="#directory"]{
+ text-decoration:none!important;border:0!important;
+ box-shadow:none!important;
+}
+.mainnav a[href="#directory"]:before,
+.mainnav a[href="#directory"]:after{content:none!important;display:none!important}
+/* Workshop button follows the site's cream-and-pine visual language */
+.mainnav a.nav-workshop{
+ display:inline-flex!important;align-items:center!important;gap:8px!important;
+ padding:9px 13px!important;border:1px solid #b8b6a8!important;
+ border-radius:4px!important;
+ background:#31473b!important;color:#f4f0e5!important;
+ box-shadow:none!important;
+ font:700 9px/1.2 "Manrope",sans-serif!important;
+ letter-spacing:.1em!important;text-transform:uppercase!important;
+ transition:background .16s,border-color .16s,color .16s!important;
+}
+.mainnav a.nav-workshop:hover{
+ background:#263a30!important;border-color:#263a30!important;
+ color:#f2bd73!important;transform:none!important;box-shadow:none!important;
+}
+.mainnav a.nav-workshop:before,.mainnav a.nav-workshop:after{display:none!important}
+@media(max-width:580px){
+ .station{grid-template-columns:33px minmax(0,1fr) auto!important;gap:8px!important;padding:8px 9px!important;min-height:51px!important}
+ .station-mark{width:32px!important;height:32px!important;font-size:12px!important}
+ .station-actions{gap:4px!important}
+ .station-actions .icon-btn,.station-actions .station-report{width:26px!important;height:26px!important;min-width:26px!important;font-size:12px!important}
+}
+
 </style>
 </head>
 <body><div class="shell">
