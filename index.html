@@ -386,7 +386,47 @@ altcha-widget{
 .issue-submit:disabled{opacity:.55;cursor:wait}
 .issue-status{min-height:18px;margin:0;color:#a64e32;font-size:12px}
 .issue-status.success{color:#276247}
-altcha-widget{display:block;max-width:100%;--altcha-color-base:#20372c;--altcha-color-border:#c9c3b4;}
+/* Final override: keep ALTCHA in the form's light palette */
+altcha-widget{
+ display:block;max-width:100%;color-scheme:light;
+ --altcha-color-base:#f8f5ec!important;
+ --altcha-color-base-content:#20372c!important;
+ --altcha-color-text:#20372c!important;
+ --altcha-border-color:#c9c3b4!important;
+ --altcha-color-border:#c9c3b4!important;
+ --altcha-color-border-focus:#b66a3b!important;
+ --altcha-color-primary:#b66a3b!important;
+ --altcha-color-success:#276247!important;
+ --altcha-border-radius:3px!important;
+ --altcha-max-width:100%!important;
+}
+/* Header actions use exactly the same visual language as the Stations link */
+.mainnav button.nav-request,.mainnav button.nav-report{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;margin:0!important;padding:9px 9px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:transparent!important;color:#58645b!important;
+ font:800 9px/1.2 "Manrope",sans-serif!important;
+ letter-spacing:.11em!important;text-transform:uppercase!important;
+ white-space:nowrap!important;cursor:pointer!important;
+ transition:color .18s,background .18s,transform .18s!important;
+}
+.mainnav button.nav-request:hover,.mainnav button.nav-report:hover{
+ background:#ddd8ca!important;color:#1b2a22!important;
+}
+.mainnav button.nav-request::after,.mainnav button.nav-report::after{
+ content:""!important;position:absolute!important;left:9px!important;right:9px!important;
+ bottom:5px!important;height:1px!important;background:var(--orange)!important;
+ transform:scaleX(0)!important;transform-origin:left!important;
+ transition:transform .18s!important;
+}
+.mainnav button.nav-request:hover::after,.mainnav button.nav-report:hover::after{
+ transform:scaleX(1)!important;
+}
+@media(max-width:1100px){
+ .mainnav button.nav-request,.mainnav button.nav-report{font-size:8px!important;padding:8px 6px!important}
+}
 .issue-privacy{margin:0;color:#8b9188;font-size:10px}
 .issue-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:560px){.issue-dialog{padding:24px 18px}.issue-fields{grid-template-columns:1fr}.issue-actions button{flex:1}}
