@@ -610,6 +610,47 @@ altcha-widget{
 .station-actions .station-report:hover{background:#f0e4de!important;border-color:#e6d0c5!important;color:#b45e43!important}
 @media(max-width:580px){.brand-title{font-size:18px!important}.brand-sub{font-size:6px!important;letter-spacing:.15em!important}.brand-sub:before{width:16px;flex-basis:16px}.station{grid-template-columns:36px minmax(0,1fr) 30px!important;gap:8px!important;padding:9px!important}.station-mark{width:34px!important;height:34px!important;font-size:11px!important}.station-actions .icon-btn,.station-actions .station-report{width:26px!important;min-width:26px!important;height:25px!important}}
 
+
+/* Refreshed wordmark typography and denser station list */
+.brand-title{
+ font:700 clamp(20px,1.65vw,23px)/.98 "Barlow Condensed",sans-serif!important;
+ letter-spacing:.025em!important;
+}
+.brand-title span{font-weight:700!important}
+.brand-sub{
+ font:600 8px/1.25 "Manrope",sans-serif!important;
+ letter-spacing:.13em!important;
+}
+.brand-sub:before{width:18px!important;flex-basis:18px!important;height:1px!important}
+.station{
+ grid-template-columns:32px minmax(0,1fr) 27px!important;
+ gap:8px!important;
+ padding:7px 9px!important;
+ min-height:46px!important;
+ border-radius:2px!important;
+}
+.station-mark{
+ width:30px!important;height:30px!important;
+ font-size:13px!important;
+}
+.station-name{font-size:10px!important;line-height:1.25!important;font-weight:700!important}
+.station-meta{font-size:7px!important;line-height:1.25!important;margin-top:2px!important}
+.station-actions{gap:2px!important}
+.station-actions .icon-btn,.station-actions .station-report{
+ width:24px!important;min-width:24px!important;height:22px!important;
+ font-size:11px!important;border-radius:2px!important;
+}
+@media(max-width:580px){
+ .brand-title{font-size:18px!important}
+ .brand-sub{font-size:6px!important}
+ .brand-sub:before{width:14px!important;flex-basis:14px!important}
+ .station{grid-template-columns:29px minmax(0,1fr) 25px!important;gap:7px!important;padding:6px 8px!important;min-height:42px!important}
+ .station-mark{width:27px!important;height:27px!important;font-size:12px!important}
+ .station-name{font-size:10px!important}
+ .station-meta{font-size:7px!important}
+ .station-actions .icon-btn,.station-actions .station-report{width:22px!important;min-width:22px!important;height:21px!important}
+}
+
 </style>
 </head>
 <body><div class="shell">
