@@ -26,19 +26,25 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const paths = ['index.html', 'stations.json'];
-            for (const path of paths) {
+            const path = require('path');
+            const files = [
+              'index.html',
+              'stations.json',
+              'assets/american-radio-preview.webp'
+            ];
+            for (const file of files) {
               const response = await github.rest.repos.getContent({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                path,
+                path: file,
                 ref: context.ref.replace('refs/heads/', '')
               });
               if (Array.isArray(response.data) || !response.data.content) {
-                throw new Error(`Expected a file at ${path}`);
+                throw new Error(`Expected a file at ${file}`);
               }
-              fs.writeFileSync(path, Buffer.from(response.data.content, 'base64'));
-              core.info(`Downloaded ${path}`);
+              fs.mkdirSync(path.dirname(file), { recursive: true });
+              fs.writeFileSync(file, Buffer.from(response.data.content, 'base64'));
+              core.info(`Downloaded ${file}`);
             }
 
       - name: Configure Pages
@@ -52,5 +58,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-# Trigger a clean Pages deployment in a fresh workflow run.
