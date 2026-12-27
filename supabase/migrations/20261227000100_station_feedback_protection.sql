@@ -45,3 +45,36 @@ end;
 $$;
 revoke all on function public.atr_check_station_submission(text, text) from public, anon, authenticated;
 grant execute on function public.atr_check_station_submission(text, text) to service_role;
+
+
+-- One-time consumption of ALTCHA challenge signatures to prevent replay.
+create table if not exists public.atr_used_altcha_challenges (
+  signature text primary key,
+  expires_at timestamptz not null
+);
+alter table public.atr_used_altcha_challenges enable row level security;
+revoke all on public.atr_used_altcha_challenges from anon, authenticated;
+grant all on public.atr_used_altcha_challenges to service_role;
+
+create or replace function public.atr_consume_altcha_challenge(p_signature text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  inserted_count integer;
+begin
+  if p_signature is null or p_signature !~ '^[0-9a-f]{64}$' then
+    return false;
+  end if;
+  delete from public.atr_used_altcha_challenges where expires_at < now();
+  insert into public.atr_used_altcha_challenges (signature, expires_at)
+    values (p_signature, now() + interval '10 minutes')
+    on conflict (signature) do nothing;
+  get diagnostics inserted_count = row_count;
+  return inserted_count = 1;
+end;
+$$;
+revoke all on function public.atr_consume_altcha_challenge(text) from public, anon, authenticated;
+grant execute on function public.atr_consume_altcha_challenge(text) to service_role;
