@@ -1,15 +1,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),audio=$("audio"),STORE={lang:"atr-lang",fav:"atr-favourites",recent:"atr-recent"};
 
-// Editable release and "Coming to the Dial" content.
-// Update these values when preparing a new mod release.
-const SITE_CONTENT={
- version:"v1.0.0",
- coming:{
-  en:{tag:"IN THE WORKS",description:"New stations are being reviewed for the next update. Streams will be tested before they join the mod.",items:[{title:"New country stations",status:"Under review"},{title:"More rock & country",status:"Under review"},{title:"Community requests",status:"Checking streams"}]},
-  ru:{tag:"В РАБОТЕ",description:"Новые станции готовятся к следующему обновлению. Перед добавлением в мод проверяем доступность и качество потоков.",items:[{title:"Новые станции из разных стран",status:"На рассмотрении"},{title:"Больше рок- и кантри-станций",status:"На рассмотрении"},{title:"Заявки сообщества",status:"Проверка потоков"}]}
- }
-};
+const SITE_CONTENT = window.SITE_CONTENT || { version: "v1.0.0", coming: {} };
 
 const text={
 en:{navStations:"Stations",navPlayer:"Radio deck",navRequest:"Request a station ↗",navReport:"Report a broken station ↗",reportStation:"Report",issueTitleRequest:"Request a station",issueTitleBroken:"Report a broken station",issueName:"Station name",issueUrl:"Station website or stream URL",issueCountry:"Country",issueGenre:"Genre",issueBitrate:"Bitrate (optional)",issueDetails:"Additional details",issueDetailsHint:"Describe the station or what happens when you try to listen…",issueSubmit:"Send request",issueCancel:"Cancel",issueSending:"Sending…",issueSuccess:"Thank you! Your report has been sent.",issueError:"Could not send your report. Please try again later.",issueNotConfigured:"The submission form is not connected yet. Please check back soon.",issueRequired:"Please fill in the required fields.",navWorld:"The game world",navWorkshop:"Workshop ↗",live:"ON AIR · 24/7",eyebrow:"RADIO FOR THE LONG HAUL",heroTitle:'THE ROAD<br>IS <span>YOURS.</span>',heroText:"Your cab. Your route. Your soundtrack. Tune into 146 hand-picked internet radio stations and let the miles roll by.",browse:"EXPLORE THE STATIONS ↓",downloadSii:"DOWNLOAD LIVE_STREAMS.SII ↓",getMod:"GET THE ATS MOD ↗",routeText:"COAST TO COAST RADIO",introEyebrow:"YOUR HIGHWAY COMPANION",introTitle:'FIND THE SOUND<br>OF <span>THE OPEN ROAD.</span>',introText:"From classic rock and country to electronic, jazz and local broadcasts — discover a station for every stretch of asphalt. Built for ATS drivers, ready for your browser.",statStations:"RADIO STATIONS",statCountries:"COUNTRIES",statBroadcast:"BROADCAST",statFavorites:"YOUR FAVOURITES",comingTitle:"COMING TO THE DIAL",comingTag:"IN THE WORKS",comingText:"New stations are being reviewed for the next update. Streams will be tested before they join the mod.",comingItemOne:"New country stations",comingItemTwo:"More rock & country",comingItemThree:"Community requests",comingStatus:"Under review",directoryLabel:"THE FREQUENCY GUIDE / 001—146",directoryTitle:"CHOOSE YOUR STATION",directorySub:"Search the dial. Find your sound. Get back on the road.",search:"Search station, genre or country…",countryAll:"All countries",genreAll:"All genres",sortDefault:"Default order",sortAZ:"Name A–Z",sortCountry:"Country",tabAll:"ALL STATIONS",tabFavorites:"★ FAVOURITES",tabRecent:"RECENTLY PLAYED",tabRandom:"↻ RANDOM PICK",loading:"Tuning the dial…",onAir:"ON AIR",screenLabel:"DIGITAL TUNER",chooseStation:"SELECT A STATION",deckTitle:"THE OPEN ROAD",deckSub:"Your next mile starts here.",volume:"VOLUME",copyLink:"COPY STREAM URL",share:"SHARE",sleepClear:"SLEEP OFF",ready:"Radio ready. Choose a station to tune in.",sleepTitle:"SLEEP TIMER",sleepText:"Set a countdown and let the radio switch off when your shift is over.",startTimer:"START TIMER",galleryEyebrow:"A VIEW FROM THE DRIVER'S SEAT",galleryTitle:"AMERICAN TRUCK RADIO — THE AMERICAN HIGHWAY",galleryText:"Real in-game scenes from American Truck Simulator.",workshopEyebrow:"BRING THE RADIO INTO YOUR TRUCK",workshopTitle:"AMERICAN TRUCK RADIO MOD",workshopText:"Add the station collection to American Truck Simulator and take your favourite broadcasts on every delivery. Visit the Workshop page for details and installation.",workshopButton:"VIEW MOD ON STEAM ↗",workshopNote:"STEAM WORKSHOP · AMERICAN TRUCK SIMULATOR",footer:"DRIVE SAFE. KEEP THE MUSIC PLAYING.",disclaimer:"Independent fan project. Not affiliated with SCS Software or Valve. Radio streams are provided by third parties; availability and content are not guaranteed.",frequencies:"stations",noStations:"No stations found. Try another search or filter.",play:"Play",pause:"Pause",stop:"Stop",mute:"Mute",unmute:"Unmute",connecting:"Connecting to the station…",playing:"Now playing live.",playError:"This stream could not be played. It may be offline or blocked by the broadcaster.",stopped:"Playback stopped.",chooseFirst:"Choose a station first.",copied:"Stream URL copied.",copyFail:"Could not copy the stream URL.",shared:"Share link copied.",sleepStarted:"Radio will stop in",sleepDone:"Sleep timer finished. Radio stopped.",sleepOff:"Sleep timer cancelled.",noCurrent:"No station selected.",randomEmpty:"No stations available.",countryNames:{USA:"United States",UK:"United Kingdom",Germany:"Germany",Canada:"Canada",Mexico:"Mexico"}},
@@ -21,7 +13,32 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const countryName=c=>text[lang].countryNames[c]||c||"—";
-function applySiteContent(){const c=SITE_CONTENT.coming[lang]||SITE_CONTENT.coming.en;$("modVersionValue").textContent=SITE_CONTENT.version;const box=document.querySelector(".coming-soon");if(!box)return;box.querySelector(".coming-soon-tag").textContent=c.tag;box.querySelector("p").textContent=c.description;box.querySelector(".coming-soon-list").innerHTML=c.items.map(item=>'<div class="coming-soon-item"><span>'+esc(item.title)+'</span><span>'+esc(item.status)+'</span></div>').join("")}
+function applySiteContent(){
+ const content=SITE_CONTENT.coming?.[lang]||SITE_CONTENT.coming?.en;
+ const version=document.getElementById("modVersionValue");
+ if(version)version.textContent=SITE_CONTENT.version||"";
+ const box=document.querySelector(".coming-soon");
+ if(!box||!content)return;
+ const tag=box.querySelector(".coming-soon-tag");
+ const description=box.querySelector("p");
+ const list=box.querySelector(".coming-soon-list");
+ if(tag)tag.textContent=content.tag||"";
+ if(description)description.textContent=content.description||"";
+ if(list){
+  const fragment=document.createDocumentFragment();
+  (Array.isArray(content.items)?content.items:[]).forEach(item=>{
+   const row=document.createElement("div");
+   row.className="coming-soon-item";
+   const title=document.createElement("span");
+   const status=document.createElement("span");
+   title.textContent=item.title||"";
+   status.textContent=item.status||"";
+   row.append(title,status);
+   fragment.append(row);
+  });
+  list.replaceChildren(fragment);
+ }
+}
 function setLang(value){lang=value;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));document.querySelectorAll("[data-thtml]").forEach(el=>el.innerHTML=t(el.dataset.thtml));document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));$("search").setAttribute("aria-label",t("search"));applySiteContent();populateFilters();render();refreshDeck();try{localStorage.setItem(STORE.lang,lang)}catch{}}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 function populateFilters(){const c=$("country").value,g=$("genre").value;const countries=[...new Set(stations.map(s=>s.country).filter(Boolean))].sort(),genres=[...new Set(stations.flatMap(s=>String(s.genre||"").split(",").map(x=>x.trim()).filter(Boolean)))].sort();$("country").innerHTML='<option value="">'+t("countryAll")+'</option>'+countries.map(x=>'<option value="'+esc(x)+'">'+esc(countryName(x))+'</option>').join("");$("genre").innerHTML='<option value="">'+t("genreAll")+'</option>'+genres.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");$("sort").options[0].text=t("sortDefault");$("sort").options[1].text=t("sortAZ");$("sort").options[2].text=t("sortCountry");$("country").value=countries.includes(c)?c:"";$("genre").value=genres.includes(g)?g:""}
