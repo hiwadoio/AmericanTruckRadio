@@ -970,6 +970,36 @@ altcha-widget{
 .mainnav a.nav-workshop:hover{background:linear-gradient(180deg,#fff 0%,#e9edf0 100%)!important;border-color:#9caab5!important;color:#172b3b!important;box-shadow:0 2px 6px #182a3824,inset 0 1px 0 #fff!important;transform:none!important}
 .station-meta{font-size:10px!important}
 
+
+
+/* Persistent radio deck, compact masthead and clear Steam treatment */
+.brand{gap:9px!important;min-width:0!important}
+.brand-icon{width:36px!important;height:36px!important;flex-basis:36px!important}
+.brand-icon svg{width:25px!important;height:25px!important}
+.brand-copy{gap:3px!important}
+.brand-title{font-size:23px!important;letter-spacing:.025em!important;line-height:.96!important}
+.brand-sub{font-size:7px!important;letter-spacing:.14em!important}
+.mainnav a.nav-workshop{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ padding:8px 13px!important;min-height:34px!important;border:1px solid #c5cbd0!important;border-radius:4px!important;
+ background-color:#edf0f2!important;
+ background-image:linear-gradient(180deg,#fafbfc 0%,#e6e9ec 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231b2838' d='M12 2a10 10 0 0 0-9.95 9.02l5.37 2.22a3.15 3.15 0 0 1 1.8-.56l2.39-3.47a4.15 4.15 0 1 1 2.43 2.38l-3.4 2.43a3.17 3.17 0 0 1-6.26.83l-3.8-1.57A10 10 0 1 0 12 2Zm4.05 5.2a2.35 2.35 0 1 0 .01 4.7 2.35 2.35 0 0 0-.01-4.7ZM8.9 14.1a1.65 1.65 0 1 0 .01 3.3 1.65 1.65 0 0 0-.01-3.3Z'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:center, right -4px center!important;background-size:100% 100%,44px 44px!important;
+ color:#31404c!important;box-shadow:0 1px 1px #182a3812,inset 0 1px 0 #fff!important;
+ font-size:9px!important;font-weight:650!important;letter-spacing:.025em!important;
+}
+.mainnav a.nav-workshop .steam-mark{width:17px!important;height:17px!important;flex:0 0 17px!important;color:#263746!important}
+.mainnav a.nav-workshop:after{content:none!important}
+.mainnav a.nav-workshop:hover{background-color:#f7f8f9!important;background-image:linear-gradient(180deg,#fff 0%,#edf0f2 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231b2838' d='M12 2a10 10 0 0 0-9.95 9.02l5.37 2.22a3.15 3.15 0 0 1 1.8-.56l2.39-3.47a4.15 4.15 0 1 1 2.43 2.38l-3.4 2.43a3.17 3.17 0 0 1-6.26.83l-3.8-1.57A10 10 0 1 0 12 2Zm4.05 5.2a2.35 2.35 0 1 0 .01 4.7 2.35 2.35 0 0 0-.01-4.7ZM8.9 14.1a1.65 1.65 0 1 0 .01 3.3 1.65 1.65 0 0 0-.01-3.3Z'/%3E%3C/svg%3E")!important;border-color:#aeb9c1!important;box-shadow:0 2px 4px #182a3818,inset 0 1px 0 #fff!important;transform:none!important}
+.radio-card{position:sticky!important;top:14px!important;z-index:15!important}
+.transport button{font-size:0!important}
+.transport button svg{width:21px!important;height:21px!important}
+#play svg{width:23px!important;height:23px!important}
+#mute svg{width:20px!important;height:20px!important}
+#stop svg{width:16px!important;height:16px!important}
+@media(max-width:850px){.radio-card{position:relative!important;top:auto!important}}
+@media(max-width:600px){.brand-title{font-size:20px!important}.brand-sub{font-size:6px!important;letter-spacing:.12em!important}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -1128,7 +1158,7 @@ $("sleepStart").addEventListener("click",()=>{cancelSleep();const mins=Number($(
 $("sleepClear").addEventListener("click",()=>{cancelSleep();$("timerStatus").textContent=t("sleepOff")});
 audio.addEventListener("playing",()=>{$("status").textContent=t("playing");updatePlayState()});audio.addEventListener("pause",updatePlayState);audio.addEventListener("ended",updatePlayState);audio.addEventListener("error",()=>{$("status").textContent=t("playError");updatePlayState()});
 $("wave").innerHTML=Array.from({length:46},(_,i)=>'<i style="--h:'+((i*13)%40+9)+'px"></i>').join("");
-favorites=new Set(read(STORE.fav,[]));recent=read(STORE.recent,[]);$("volume").value=".8";audio.volume=.8;const totalCountries=new Set(stations.map(s=>s.country).filter(Boolean));$("countryTotal").textContent=totalCountries.size;
+favorites=new Set(read(STORE.fav,[]));recent=read(STORE.recent,[]);$("volume").value=".8";audio.volume=.8;updatePlayState();const totalCountries=new Set(stations.map(s=>s.country).filter(Boolean));$("countryTotal").textContent=totalCountries.size;
 fetch("./stations.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw new Error("Invalid data");stations=data;$("stationTotal").textContent=data.length;$("countryTotal").textContent=new Set(data.map(s=>s.country).filter(Boolean)).size;populateFilters();render()}).catch(()=>{$("stationGrid").innerHTML='<div class="empty">Unable to load stations.json. Reload the page.</div>'});
 let saved="en";try{saved=localStorage.getItem(STORE.lang)||"en"}catch{}setLang(saved==="ru"?"ru":"en");
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea")||e.altKey||e.ctrlKey||e.metaKey)return;if(e.code==="Space"){e.preventDefault();$("play").click()}if(e.key.toLowerCase()==="f"&&current){favorites.has(current.id)?favorites.delete(current.id):favorites.add(current.id);save(STORE.fav,[...favorites]);render()}});
