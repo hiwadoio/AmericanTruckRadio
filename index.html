@@ -1174,6 +1174,21 @@ altcha-widget{
 .brand-title span{color:#d96f3b!important;font-weight:700!important;letter-spacing:.015em!important;text-shadow:1px 1px 0 #d96f3b22!important}
 @media(max-width:580px){.mod-version{padding:4px 6px!important;gap:5px!important}.mod-version strong{font-size:9px!important}.brand-title{font-size:20px!important;gap:4px!important}}
 
+
+/* Restore the previous compact MOD VERSION badge treatment */
+.mod-version{
+ display:inline-flex!important;align-items:center!important;gap:5px!important;
+ padding:5px 8px!important;margin-left:4px!important;
+ border:1px solid #b9b3a5!important;border-radius:5px!important;
+ background:rgba(255,255,255,.28)!important;box-shadow:none!important;
+ font:600 8px/1 "IBM Plex Mono",monospace!important;
+ letter-spacing:.08em!important;white-space:nowrap!important;
+}
+.mod-version strong{
+ color:#e8793d!important;font:800 10px/1 "Manrope",sans-serif!important;
+ letter-spacing:.02em!important;
+}
+
 </style>
 </head>
 <body><div class="shell">
@@ -1264,7 +1279,8 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const countryName=c=>text[lang].countryNames[c]||c||"—";
-function applySiteContent(){const c=SITE_CONTENT.coming[lang]||SITE_CONTENT.coming.en;$("modVersionValue").textContent=SITE_CONTENT.version;const box=document.querySelector(".coming-soon");if(!box)return;box.querySelector(".coming-soon-tag").textContent=c.tag;box.querySelector("p").textContent=c.description;box.querySelectorAll(".coming-soon-item").forEach((el,i)=>{el.children[0].textContent=c.items[i]||"";el.children[1].textContent=c.statuses[i]||""})}\nfunction setLang(value){lang=value;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));document.querySelectorAll("[data-thtml]").forEach(el=>el.innerHTML=t(el.dataset.thtml));document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));$("search").setAttribute("aria-label",t("search"));applySiteContent();populateFilters();render();refreshDeck();try{localStorage.setItem(STORE.lang,lang)}catch{}}
+function applySiteContent(){const c=SITE_CONTENT.coming[lang]||SITE_CONTENT.coming.en;$("modVersionValue").textContent=SITE_CONTENT.version;const box=document.querySelector(".coming-soon");if(!box)return;box.querySelector(".coming-soon-tag").textContent=c.tag;box.querySelector("p").textContent=c.description;box.querySelectorAll(".coming-soon-item").forEach((el,i)=>{el.children[0].textContent=c.items[i]||"";el.children[1].textContent=c.statuses[i]||""})}
+function setLang(value){lang=value;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));document.querySelectorAll("[data-thtml]").forEach(el=>el.innerHTML=t(el.dataset.thtml));document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));$("search").setAttribute("aria-label",t("search"));applySiteContent();populateFilters();render();refreshDeck();try{localStorage.setItem(STORE.lang,lang)}catch{}}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 function populateFilters(){const c=$("country").value,g=$("genre").value;const countries=[...new Set(stations.map(s=>s.country).filter(Boolean))].sort(),genres=[...new Set(stations.flatMap(s=>String(s.genre||"").split(",").map(x=>x.trim()).filter(Boolean)))].sort();$("country").innerHTML='<option value="">'+t("countryAll")+'</option>'+countries.map(x=>'<option value="'+esc(x)+'">'+esc(countryName(x))+'</option>').join("");$("genre").innerHTML='<option value="">'+t("genreAll")+'</option>'+genres.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");$("sort").options[0].text=t("sortDefault");$("sort").options[1].text=t("sortAZ");$("sort").options[2].text=t("sortCountry");$("country").value=countries.includes(c)?c:"";$("genre").value=genres.includes(g)?g:""}
 function getFiltered(){let q=$("search").value.trim().toLocaleLowerCase(),c=$("country").value,g=$("genre").value;let list=stations.filter(s=>(!c||s.country===c)&&(!g||String(s.genre||"").split(",").map(x=>x.trim()).includes(g))&&(!q||[s.name,s.displayName,s.genre,s.country,s.language].join(" ").toLocaleLowerCase().includes(q)));if(view==="favorites")list=list.filter(s=>favorites.has(s.id));if(view==="recent")list=list.filter(s=>recent.includes(s.id)).sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));if($("sort").value==="az")list.sort((a,b)=>(a.displayName||a.name).localeCompare(b.displayName||b.name));if($("sort").value==="country")list.sort((a,b)=>(a.country||"").localeCompare(b.country||""));return list}
