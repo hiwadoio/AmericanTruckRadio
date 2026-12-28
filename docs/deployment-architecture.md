@@ -46,3 +46,5 @@ Scheduled health checks download their source archive through the GitHub API and
 Help and Contacts translations are versioned together with the site content in Git.
 
 The admin stylesheet bundle is built from ordered source modules and checked in CI.
+
+Go validates editable page translations and contact URLs before generating the Pages artifact.
