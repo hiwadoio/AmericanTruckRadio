@@ -717,3 +717,57 @@ input[type=checkbox],input[type=radio]{accent-color:var(--atr-orange);width:16px
   .dash>.global-savebar{grid-column:2;grid-row:2;align-self:start;}
   .dash>.section{grid-column:2;grid-row:3;align-self:start;}
 }
+
+
+/* ATR ADMIN — restrained typography, sharper surfaces, corrected dashboard tracks */
+@media (min-width: 721px) {
+  .dash {
+    grid-template-rows: auto auto minmax(0, auto) !important;
+    row-gap: 14px !important;
+  }
+  .dash > .tabs {
+    grid-column: 1 !important;
+    grid-row: 2 / 4 !important;
+    align-self: start !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 118px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .dash > .global-savebar {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: start !important;
+  }
+  .dash > .section {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    align-self: start !important;
+  }
+}
+/* More restrained, sharper visual language */
+body { font-size: 15px; line-height: 1.6; }
+.section, .panel, .surface-card, .metric-card, .admin-item, .station-card,
+.station-form, .audit-item, .locale-editor, .content-panel, .content-heading,
+.menu-item-card, .seo-card, .global-savebar, .content-savebar, .station-savebar {
+  border-radius: 2px !important;
+}
+.btn, .tab, input, select, textarea, .field input, .field textarea,
+.station-tools input, .station-tools select {
+  border-radius: 2px !important;
+}
+.field label { font-size: 11px; }
+.field input, .field textarea, .station-tools input, .station-tools select,
+.content-item input, .content-locale input, .content-locale textarea {
+  font-size: 14px;
+}
+.tab { font-size: 11px; letter-spacing: .035em; }
+.section h2 { letter-spacing: 0; }
+.section .sub, .global-savebar small, .content-savebar small, .station-savebar small {
+  font-size: 11px;
+}
+.metric-card span, .section-kicker, .eyebrow { font-size: 10px; }
+.admin-item strong, .station-card strong { font-size: 13px; }
+.station-meta, .station-url, .audit-item time, .audit-item small { font-size: 10px; }
+.content-nav-button b { font-size: 12px; }
+.content-nav-button small { font-size: 9px; }
