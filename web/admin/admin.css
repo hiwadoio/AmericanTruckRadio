@@ -771,3 +771,5 @@ body { font-size: 15px; line-height: 1.6; }
 .station-meta, .station-url, .audit-item time, .audit-item small { font-size: 10px; }
 .content-nav-button b { font-size: 12px; }
 .content-nav-button small { font-size: 9px; }
+
+/* Deployment trigger: complete refined admin layout bundle. */
