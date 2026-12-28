@@ -76,7 +76,7 @@ textarea:focus-visible {
 .page-translation-field{min-width:0;padding:13px;margin:0;background:var(--atr-surface-raised);border:1px solid var(--atr-line-soft);border-radius:6px}
 .page-translation-field textarea{min-height:76px;resize:vertical;font:12px/1.5 Manrope,sans-serif}
 .page-translation-field label{display:block;overflow-wrap:anywhere}
-.page-links-card{padding:18px 20px!important;margin-top:18px}
+.page-links-card{padding:18px 20px;margin-top:18px}
 .page-links-card .seo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .page-links-card .field{min-width:0}
 @media(max-width:850px){.page-translations-editor{grid-template-columns:1fr}}
