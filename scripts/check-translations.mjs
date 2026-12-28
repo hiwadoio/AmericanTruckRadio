@@ -33,7 +33,8 @@ for(const namespace of ["help","contacts"])for(const language of ["en","ru"]){
  for(const key of dict)if(typeof page[key]!=="string"||!page[key].trim())errors.push(`site-content missing pages.${namespace}.${language}.${key}`);
 }
 const links=siteContent.contactLinks??{};
-if(!/^[^\\s@]+@[^\\s@]+.[^\\s@]+$/.test(links.email??""))errors.push("site-content contactLinks.email is invalid");
+const email=String(links.email??"").trim();
+if(email.split("@").length!==2||!email.split("@")[0]||!email.split("@")[1].includes(".")||email.includes(" "))errors.push("site-content contactLinks.email is invalid");
 for(const key of ["steam","github","telegram"])if(links[key])try{const url=new URL(links[key]);if(url.protocol!=="https:")errors.push(`site-content contactLinks.${key} must use HTTPS`)}catch{errors.push(`site-content contactLinks.${key} is invalid`)}
 const pages=[["homepage","cmd/sitegen/templates/index.html"],["help","cmd/sitegen/templates/help.html"],["contacts","cmd/sitegen/templates/contacts.html"],["issue form","cmd/sitegen/templates/issue-form.html"]];
 for(const [label,path] of pages){
