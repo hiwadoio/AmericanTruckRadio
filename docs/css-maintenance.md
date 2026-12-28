@@ -41,7 +41,7 @@ The refinement stylesheet contains 31 numbered historical design sections that s
 
 ## Header wordmark cleanup
 
-The shared header is intentionally wordmark-only: the decorative `.brand-icon` and `.brand-sub` elements are hidden by the final public refinement rules. Their historical sizing, color, pseudo-element, and breakpoint declarations were removed from the public stylesheets because they cannot affect the rendered layout while those elements remain hidden. The markup is retained for compatibility; active `.brand` and `.brand-title` rules, navigation, locale controls, and the Workshop link are unchanged.
+The shared header is intentionally wordmark-only: the decorative `.brand-icon` and `.brand-sub` elements are hidden by the final public refinement rules. Their historical sizing, color, pseudo-element, and breakpoint declarations were removed from the public stylesheets because they cannot affect the rendered layout while those elements remain hidden. This cleanup removed 55 obsolete brand-icon/subtitle rules (including their breakpoint variants) and 5.6 KB of inactive CSS. The markup is retained for compatibility; active `.brand` and `.brand-title` rules, navigation, locale controls, and the Workshop link are unchanged.
 
 ## Current refactoring boundary
 
