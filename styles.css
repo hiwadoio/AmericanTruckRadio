@@ -1185,3 +1185,45 @@ altcha-widget{
  .brand-title{font-size:20.25px!important}
  .mainnav a.nav-workshop{padding:8px 9px!important;font-size:8px!important}
 }
+
+
+/* Help and contact pages */
+.mainnav a.nav-info{padding:9px 10px;font-size:9px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#56645a;border:1px solid transparent;border-radius:4px;white-space:nowrap}
+.mainnav a.nav-info:hover{background:#ddd8ca;border-color:#c5c0b1;color:var(--ink)}
+.info-page{padding:54px 0 70px;min-height:calc(100vh - 180px)}
+.info-hero{padding:36px clamp(22px,5vw,64px);background:var(--ink);color:var(--paper);position:relative;overflow:hidden;margin:20px 0 34px}
+.info-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #e8793d55;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px #e8793d0b,0 0 0 58px #e8793d08}
+.info-kicker{font:600 10px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#e8b96d;text-transform:uppercase}
+.info-hero h1{font:700 clamp(42px,6vw,76px)/.98 "Oswald",sans-serif;letter-spacing:.015em;text-transform:uppercase;margin:14px 0 12px;position:relative;z-index:1}
+.info-hero h1 span{color:var(--orange)}
+.info-hero p{max-width:680px;color:#d4d8ce;margin:0;font-size:14px;position:relative;z-index:1}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info-card{background:#f4f0e5;border:1px solid #c9c4b5;padding:23px 24px;min-width:0}
+.info-card .info-index{font:10px "IBM Plex Mono",monospace;color:#9a765e;letter-spacing:.13em}
+.info-card h2{font:600 22px "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.035em;margin:10px 0}
+.info-card p,.info-card li{font-size:13px;color:#59645b}
+.info-card ul,.info-card ol{padding-left:19px;margin:12px 0 0}
+.info-card li+li{margin-top:7px}
+.info-card a.inline-link{color:#a94e27;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.info-callout{margin-top:16px;padding:14px 16px;border-left:3px solid var(--orange);background:#e9e4d6;color:#536056;font-size:12px}
+.info-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.info-actions .btn{font-size:9px}
+.info-contact-list{display:grid;gap:10px}
+.info-contact{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #d1cbbb}
+.info-contact:last-child{border-bottom:0}
+.info-contact strong{display:block;font:600 16px "Oswald",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.info-contact small{display:block;color:#7a8378;font:10px "IBM Plex Mono",monospace;margin-top:3px}
+.info-contact a{color:#a94e27;font-size:12px;font-weight:800;overflow-wrap:anywhere;text-align:right}
+.contact-form{display:grid;gap:12px;margin-top:15px}
+.contact-form label{display:grid;gap:6px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#667267}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid #c5c0b1;background:#fffdf6;color:var(--ink);padding:12px 13px;border-radius:3px;outline:none;font:13px "Manrope",sans-serif}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#8a9a80;box-shadow:0 0 0 3px #8a9a801e}
+.contact-form textarea{min-height:145px;resize:vertical}
+.contact-form button{justify-self:start}
+.contact-status{min-height:20px;font-size:12px;color:#59645b}
+.contact-status.error{color:#a33d2d}
+.contact-status.success{color:#3d7548}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.info-footer{border-top:1px solid #aaa997;padding:18px 0 28px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#758075;font:9px "IBM Plex Mono",monospace;letter-spacing:.07em}
+@media(max-width:1000px){.masthead{height:auto;min-height:76px;flex-wrap:wrap;padding:12px 0}.mainnav{flex-wrap:wrap;justify-content:center}.mast-right{margin-left:auto}}
+@media(max-width:650px){.shell{width:min(94vw,1275px)}.masthead{gap:10px}.mainnav{order:3;width:100%;justify-content:flex-start;gap:2px}.mainnav a,.mainnav a.nav-info,.mainnav button{padding:8px 7px!important;font-size:8px!important}.info-page{padding:28px 0 45px}.info-hero{margin-top:12px;padding:28px 22px}.info-grid{grid-template-columns:1fr}.info-contact{align-items:flex-start;flex-direction:column;gap:5px}.info-contact a{text-align:left}}
