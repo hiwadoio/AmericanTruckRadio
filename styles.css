@@ -1295,3 +1295,17 @@ altcha-widget{
 .mainnav>a.nav-workshop{
  background-image:none!important;
 }
+
+
+/* The Home link on support pages is a plain navigation link, not an animated tab. */
+.mainnav>a[href="./index.html#directory"],
+.mainnav>a[href="./index.html#directory"]:hover,
+.mainnav>a[href="./index.html#directory"]:focus{
+ text-decoration:none!important;
+}
+.mainnav>a[href="./index.html#directory"]::after,
+.mainnav>a[href="./index.html#directory"]:hover::after{
+ content:none!important;
+ display:none!important;
+ transform:none!important;
+}
