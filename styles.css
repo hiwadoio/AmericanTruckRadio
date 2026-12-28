@@ -711,12 +711,12 @@ altcha-widget{
  color:#b45e43!important;
 }
 /* No underline on the Stations header link */
-.mainnav a[href="#directory"]{
+.mainnav a.nav-home{
  text-decoration:none!important;border:0!important;
  box-shadow:none!important;
 }
-.mainnav a[href="#directory"]:before,
-.mainnav a[href="#directory"]:after{content:none!important;display:none!important}
+.mainnav a.nav-home:before,
+.mainnav a.nav-home:after{content:none!important;display:none!important}
 /* Workshop button follows the site's cream-and-pine visual language */
 .mainnav a.nav-workshop{
  display:inline-flex!important;align-items:center!important;gap:8px!important;
@@ -791,7 +791,7 @@ altcha-widget{
 .mainnav{
   align-items:center!important;gap:7px!important;
 }
-.mainnav>a[href="#directory"],
+.mainnav>a.nav-home,
 .mainnav>button.nav-request,.mainnav>button.nav-report{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-height:34px!important;padding:8px 11px!important;
@@ -803,12 +803,12 @@ altcha-widget{
   text-decoration:none!important;white-space:nowrap!important;
   transition:background .16s,border-color .16s,color .16s,box-shadow .16s!important;
 }
-.mainnav>a[href="#directory"]:hover,
+.mainnav>a.nav-home:hover,
 .mainnav>button.nav-request:hover,.mainnav>button.nav-report:hover{
   background:#fffdf7!important;border-color:#c5c0b2!important;
   color:#263b30!important;transform:none!important;box-shadow:0 2px 6px #18231e0d!important;
 }
-.mainnav>a[href="#directory"]:before,.mainnav>a[href="#directory"]:after,
+.mainnav>a.nav-home:before,.mainnav>a.nav-home:after,
 .mainnav>button.nav-request:before,.mainnav>button.nav-request:after,
 .mainnav>button.nav-report:before,.mainnav>button.nav-report:after{display:none!important;content:none!important}
 .mainnav>a.nav-workshop{
@@ -831,18 +831,18 @@ altcha-widget{
 .mainnav>a.nav-workshop:before,.mainnav>a.nav-workshop:after{display:none!important;content:none!important}
 @media(max-width:1100px){
   .mainnav{gap:5px!important}
-  .mainnav>a[href="#directory"],.mainnav>button.nav-request,.mainnav>button.nav-report{padding:7px 8px!important;font-size:7px!important}
+  .mainnav>a.nav-home,.mainnav>button.nav-request,.mainnav>button.nav-report{padding:7px 8px!important;font-size:7px!important}
 }
 @media(max-width:800px){
   .mainnav{gap:5px!important}
-  .mainnav>a[href="#directory"]{display:inline-flex!important}
+  .mainnav>a.nav-home{display:inline-flex!important}
 }
 @media(max-width:580px){
   .tabs{gap:5px!important}
   .tab{min-height:31px!important;padding:7px 9px!important;font-size:8px!important}
   .controls{padding:7px!important;gap:6px!important}
   .controls input,.controls select{min-height:34px!important;padding:7px 8px!important;font-size:9px!important}
-  .mainnav>a[href="#directory"]{display:none!important}
+  .mainnav>a.nav-home{display:none!important}
   .mainnav>a.nav-workshop{min-height:32px!important;padding:7px 9px!important;font-size:8px!important}
   .mainnav>a.nav-workshop .steam-mark{width:15px!important;height:15px!important;flex-basis:15px!important}
 }
@@ -851,11 +851,11 @@ altcha-widget{
 
 /* Final polish: minimal header controls, centered station icons and refined stats */
 .mainnav{gap:6px!important}
-.mainnav>a[href="#directory"],.mainnav>button.nav-request,.mainnav>button.nav-report{
+.mainnav>a.nav-home,.mainnav>button.nav-request,.mainnav>button.nav-report{
  min-height:31px!important;padding:7px 9px!important;border:1px solid transparent!important;border-radius:5px!important;
  background:transparent!important;box-shadow:none!important;color:#68746a!important;font-size:8px!important;font-weight:650!important;letter-spacing:.055em!important;
 }
-.mainnav>a[href="#directory"]:hover,.mainnav>button.nav-request:hover,.mainnav>button.nav-report:hover{
+.mainnav>a.nav-home:hover,.mainnav>button.nav-request:hover,.mainnav>button.nav-report:hover{
  background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;box-shadow:none!important;
 }
 .mainnav>a.nav-workshop{
@@ -899,7 +899,7 @@ altcha-widget{
 
 /* Refined stats, cab-radio silhouette and country flag marks */
 .mainnav a{font-size:11px!important}
-.mainnav>a[href="#directory"],.mainnav>button.nav-request,.mainnav>button.nav-report{font-size:10px!important}
+.mainnav>a.nav-home,.mainnav>button.nav-request,.mainnav>button.nav-report{font-size:10px!important}
 .station-mark{display:flex!important;align-items:center!important;justify-content:center!important;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-size:25px!important;line-height:1!important;background:#ebe7dc!important;border:1px solid #ded8ca!important;border-radius:7px!important;box-shadow:inset 0 1px 1px #ffffffa8!important}
 .radio-card{border-radius:10px!important}.radio-card:before{border-radius:6px!important}
 .stats{position:relative!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:18px 0 34px!important;padding:8px!important;border:1px solid #d9d3c5!important;border-radius:10px!important;background:#eee9dd!important;box-shadow:inset 0 1px 0 #ffffffb5!important}
@@ -1298,13 +1298,13 @@ altcha-widget{
 
 
 /* The Home link on support pages is a plain navigation link, not an animated tab. */
-.mainnav>a[href="./index.html#directory"],
-.mainnav>a[href="./index.html#directory"]:hover,
-.mainnav>a[href="./index.html#directory"]:focus{
+.mainnav>a.nav-home,
+.mainnav>a.nav-home:hover,
+.mainnav>a.nav-home:focus{
  text-decoration:none!important;
 }
-.mainnav>a[href="./index.html#directory"]::after,
-.mainnav>a[href="./index.html#directory"]:hover::after{
+.mainnav>a.nav-home::after,
+.mainnav>a.nav-home:hover::after{
  content:none!important;
  display:none!important;
  transform:none!important;
@@ -1344,3 +1344,29 @@ altcha-widget{
 }
 .mainnav>a.nav-home:focus-visible{outline:2px solid #a8b49f!important;outline-offset:2px!important}
 @media(max-width:1100px){.mainnav>a.nav-home{display:inline-flex!important;padding:7px 7px!important;font-size:8px!important}}
+
+
+/* Keep the Home navigation arrow stable and independent from hover underlines. */
+.mainnav>a.nav-home,
+.mainnav>a.nav-home:hover,
+.mainnav>a.nav-home:focus{
+ text-decoration:none!important;
+}
+.mainnav>a.nav-home::before{content:none!important;display:none!important}
+.mainnav>a.nav-home::after,
+.mainnav>a.nav-home:hover::after,
+.mainnav>a.nav-home:focus::after{
+ content:"↗"!important;
+ position:static!important;
+ display:inline-block!important;
+ width:auto!important;height:auto!important;
+ margin:0 0 0 2px!important;padding:0!important;
+ border:0!important;
+ background:none!important;
+ transform:none!important;
+ transform-origin:center!important;
+ color:inherit!important;
+ font:700 11px/1 "Manrope",sans-serif!important;
+ opacity:.8!important;
+ transition:none!important;
+}
