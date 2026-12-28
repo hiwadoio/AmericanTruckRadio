@@ -26,7 +26,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 		}
 		body := "asset:" + name
 		if name == "site-content.json" {
-			body = `{"version":"v1.0.0","coming":{"en":{"tag":"IN THE WORKS","description":"English coming soon","items":[{"title":"New country stations","status":"Under review"}]},"ru":{"tag":"В РАБОТЕ","description":"Скоро","items":[{"title":"Новые станции","status":"На проверке"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
+			body = `{"version":"v1.0.0","coming":{"en":{"tag":"IN THE WORKS","description":"English coming soon","items":[{"title":"New country stations","status":"Under review"}]},"ru":{"tag":"В РАБОТЕ","description":"Скоро","items":[{"title":"Новые станции","status":"На проверке"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"},"pageMeta":{"help":{"titleEn":"Test Help","titleRu":"Тест: помощь","descriptionEn":"Help description","descriptionRu":"Описание помощи","keywords":"help, ATS","ogImage":""},"contacts":{"titleEn":"Test Contacts","titleRu":"Тест: контакты","descriptionEn":"Contacts description","descriptionRu":"Описание контактов","keywords":"contacts, ATS","ogImage":""}}}`
 		}
 		path := filepath.Join(source, siteSourcePath(name))
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { t.Fatal(err) }
@@ -54,18 +54,18 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 		t.Fatal("published static asset content differs from source")
 	}
 
-	for _, name := range []string{"index.html", "help.html", "contacts.html"} {
+	expectedSEO := map[string]struct{ title, description, canonical string }{
+		"index.html": {"Test ATR", "Test description", "https://hiwadoio.github.io/AmericanTruckRadio/"},
+		"help.html": {"Test Help", "Help description", "https://hiwadoio.github.io/AmericanTruckRadio/help/"},
+		"contacts.html": {"Test Contacts", "Contacts description", "https://hiwadoio.github.io/AmericanTruckRadio/contacts/"},
+	}
+	for name, expected := range expectedSEO {
 		page, err := os.ReadFile(filepath.Join(output, name))
-		if err != nil {
-			t.Fatalf("read generated %s: %v", name, err)
-		}
+		if err != nil { t.Fatalf("read generated %s: %v", name, err) }
 		html := string(page)
-		if !strings.Contains(html, "<title>Test ATR</title>") {
-			t.Errorf("%s does not use the editable SEO title", name)
-		}
-		if !strings.Contains(html, `name="description" content="Test description"`) {
-			t.Errorf("%s does not use the editable SEO description", name)
-		}
+		if !strings.Contains(html, "<title>"+expected.title+"</title>") { t.Errorf("%s does not use the editable SEO title", name) }
+		if !strings.Contains(html, `name="description" content="`+expected.description+`"`) { t.Errorf("%s does not use the editable SEO description", name) }
+		if !strings.Contains(html, `rel="canonical" href="`+expected.canonical+`"`) { t.Errorf("%s does not use its canonical URL", name) }
 	}
 	for _, route := range []string{"help/index.html", "contacts/index.html", "admin/index.html"} {
 		if _, err := os.Stat(filepath.Join(output, route)); err != nil { t.Errorf("clean route %s missing: %v", route, err) }
