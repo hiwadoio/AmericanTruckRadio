@@ -22,6 +22,7 @@ var siteFiles = []string{
 	"stations.json",
 	"styles.css",
 	"app.js",
+	"site-runtime.js",
 	"site-content.json",
 		"favicon.svg",
 	"live_streams.sii",
