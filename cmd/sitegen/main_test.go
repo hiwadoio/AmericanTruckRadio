@@ -53,7 +53,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(index), `class="nav-home) {
+	if !strings.Contains(string(index), "class=\"nav-home") {
 		t.Error("Go-rendered Home link lost its navigation class")
 	}
 	if !strings.Contains(string(index), `data-nav-label data-en="Home" data-ru="Главная"`) {
