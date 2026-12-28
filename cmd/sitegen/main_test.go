@@ -230,12 +230,8 @@ func TestLoadSiteContentRejectsInvalidVersionAndSEO(t *testing.T) {
         {"insecure OG image", strings.Replace(base, `"ogImage":""`, `"ogImage":"http://example.com/preview.png"`, 1), "HTTPS URL"},
     }
     path := filepath.Join(t.TempDir(), "site-content.json")
-    for _, tc := range cases {
-        t.Run(tc.name, func(t *testing.T) {
-            if err := os.WriteFile(path, []byte(tc.input), 0o600); err != nil { t.Fatal(err) }
-            if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), tc.want) {
-                t.Fatalf("expected %q validation error, got %v", tc.want, err)
-            }
-        })
-    }
+    for _, tc := range cases { t.Run(tc.name, func(t *testing.T) {
+        if err := os.WriteFile(path, []byte(tc.input), 0o600); err != nil { t.Fatal(err) }
+        if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), tc.want) { t.Fatalf("expected %q validation error, got %v", tc.want, err) }
+    }) }
 }

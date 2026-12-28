@@ -19,50 +19,8 @@ import (
 //go:embed templates/*.html
 var pageTemplates embed.FS
 
-var versionPattern = regexp.MustCompile(`^v?[0-9]+\\.[0-9]+\\.[0-9]+[0-9A-Za-z.+-]*package main
-
-import (
-	"embed"
-	"encoding/json"
-	"flag"
-	"fmt"
-	"html/template"
-	"io"
-	"net/url"
-	"os"
-	"path/filepath"
-	"reflect"
-	"regexp"
-	"sort"
-	"strings"
-)
-
-//go:embed templates/*.html
-var pageTemplates embed.FS
-
-)
-var themeColorPattern = regexp.MustCompile(`^#[0-9a-fA-F]{6}package main
-
-import (
-	"embed"
-	"encoding/json"
-	"flag"
-	"fmt"
-	"html/template"
-	"io"
-	"net/url"
-	"os"
-	"path/filepath"
-	"reflect"
-	"regexp"
-	"sort"
-	"strings"
-)
-
-//go:embed templates/*.html
-var pageTemplates embed.FS
-
-)
+var versionPattern = regexp.MustCompile("^v?[0-9]+\\.[0-9]+\\.[0-9]+[0-9A-Za-z.+-]*$")
+var themeColorPattern = regexp.MustCompile("^#[0-9a-fA-F]{6}$")
 
 var siteFiles = []string{
 	"web/admin/admin.css",
@@ -306,7 +264,7 @@ func validateSiteContent(content *siteContent) error {
 		seenIDs[item.ID] = struct{}{}
 		if item.Kind == "" { item.Kind = "link" }
 		if item.Kind != "link" && item.Kind != "request" && item.Kind != "broken" { return fmt.Errorf("navigation item %q has unsupported kind %q", item.ID, item.Kind) }
-		if item.Href == "" || strings.ContainsAny(item.Href, "\r\n") { return fmt.Errorf("navigation item %q must define a valid href", item.ID) }
+		if item.Href == "" || len(item.Href) > 500 || strings.ContainsAny(item.Href, "\r\n") { return fmt.Errorf("navigation item %q must define a valid href (max 500 characters)", item.ID) }
 		parsed, err := url.Parse(item.Href)
 		if err != nil { return fmt.Errorf("navigation item %q has an invalid href: %w", item.ID, err) }
 		if item.External {
@@ -315,23 +273,20 @@ func validateSiteContent(content *siteContent) error {
 			return fmt.Errorf("internal navigation item %q must use a relative URL", item.ID)
 		}
 		if item.Kind != "link" && item.External { return fmt.Errorf("action navigation item %q cannot be external", item.ID) }
-        allowedStyles := map[string]bool{"": true, "nav-request": true, "nav-report": true, "nav-help": true, "nav-contacts": true, "nav-workshop": true, "nav-home": true}
-        if !allowedStyles[item.Style] { return fmt.Errorf("navigation item %q has unsupported style %q", item.ID, item.Style) }
+		allowedStyles := map[string]bool{"": true, "nav-request": true, "nav-report": true, "nav-help": true, "nav-contacts": true, "nav-workshop": true, "nav-home": true}
+		if !allowedStyles[item.Style] { return fmt.Errorf("navigation item %q has unsupported style %q", item.ID, item.Style) }
 	}
 	for _, locale := range []string{"en", "ru"} {
 		coming, ok := content.Coming[locale]
 		if !ok { return fmt.Errorf("site-content.json must define coming content for %q", locale) }
 		if strings.TrimSpace(coming.Tag) == "" || len(coming.Tag) > 1000 || strings.TrimSpace(coming.Description) == "" || len(coming.Description) > 1000 { return fmt.Errorf("coming content for %q must define tag and description (max 1000 characters each)", locale) }
-        if len(coming.Items) < 1 || len(coming.Items) > 20 { return fmt.Errorf("coming content for %q must contain between 1 and 20 items", locale) }
-        for i, item := range coming.Items { if strings.TrimSpace(item.Title) == "" || len(item.Title) > 160 || strings.TrimSpace(item.Status) == "" || len(item.Status) > 100 { return fmt.Errorf("coming item %d for %q must define title (max 160) and status (max 100)", i+1, locale) } }
+		if len(coming.Items) < 1 || len(coming.Items) > 20 { return fmt.Errorf("coming content for %q must contain between 1 and 20 items", locale) }
+		for i, item := range coming.Items { if strings.TrimSpace(item.Title) == "" || len(item.Title) > 160 || strings.TrimSpace(item.Status) == "" || len(item.Status) > 100 { return fmt.Errorf("coming item %d for %q must define title (max 160) and status (max 100)", i+1, locale) } }
 	}
 	if strings.TrimSpace(content.Meta.TitleEN) == "" || len(content.Meta.TitleEN) > 180 || strings.TrimSpace(content.Meta.DescriptionEN) == "" || len(content.Meta.DescriptionEN) > 320 || strings.TrimSpace(content.Meta.TitleRU) == "" || len(content.Meta.TitleRU) > 180 || strings.TrimSpace(content.Meta.DescriptionRU) == "" || len(content.Meta.DescriptionRU) > 320 { return fmt.Errorf("site-content.json must define EN/RU SEO titles (max 180) and descriptions (max 320)") }
-    if len(content.Meta.Keywords) > 500 || len(content.Meta.OGImage) > 500 { return fmt.Errorf("SEO keywords and OG image URL exceed their length limits") }
-    if content.Meta.OGImage != "" {
-        imageURL, err := url.Parse(content.Meta.OGImage)
-        if err != nil || imageURL.Scheme != "https" || imageURL.Host == "" || imageURL.User != nil { return fmt.Errorf("SEO OG image must be an absolute HTTPS URL without credentials") }
-    }
-    if !themeColorPattern.MatchString(content.Meta.ThemeColor) { return fmt.Errorf("SEO theme color must be a six-digit HEX color, for example #18251f") }
+	if len(content.Meta.Keywords) > 500 || len(content.Meta.OGImage) > 500 { return fmt.Errorf("SEO keywords and OG image URL exceed their length limits") }
+	if content.Meta.OGImage != "" { imageURL, err := url.Parse(content.Meta.OGImage); if err != nil || imageURL.Scheme != "https" || imageURL.Host == "" || imageURL.User != nil { return fmt.Errorf("SEO OG image must be an absolute HTTPS URL without credentials") } }
+	if !themeColorPattern.MatchString(content.Meta.ThemeColor) { return fmt.Errorf("SEO theme color must be a six-digit HEX color, for example #18251f") }
 	return nil
 }
 
