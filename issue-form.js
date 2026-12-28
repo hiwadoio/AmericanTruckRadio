@@ -3,12 +3,10 @@ const API="https://ygifibsoyknneonuufba.supabase.co/functions/v1/submit-station-
 const $=id=>document.getElementById(id);
 const modal=$("issueModal"),form=$("issueForm");
 if(!modal||!form)return;
-const words={
- en:{request:"Request a station",broken:"Report a broken station",introRequest:"Suggest a station to add to American Truck Radio.",introBroken:"Tell us which station is not working and what happens when you try to listen.",sending:"Sending…",submit:"Send request",success:"Thank you! Your report has been sent.",error:"Could not send your report. Please try again later.",required:"Enter the station name and a valid HTTP(S) URL.",captcha:"Complete the ALTCHA verification before submitting."},
- ru:{request:"Предложить радиостанцию",broken:"Сообщить о неработающей станции",introRequest:"Предложи радиостанцию для добавления в American Truck Radio.",introBroken:"Укажи станцию и опиши, что происходит при попытке воспроизведения.",sending:"Отправка…",submit:"Отправить обращение",success:"Спасибо! Обращение отправлено.",error:"Не удалось отправить обращение. Попробуй позже.",required:"Укажи название станции и корректный URL с http:// или https://.",captcha:"Подтверди проверку ALTCHA перед отправкой."}
-};
+const words=window.ATR_I18N.issueModal;
 const language=()=>document.documentElement.lang==="ru"?"ru":"en";
-let lastTrigger=null;
+let lastTrigger=null,activeKind="request";
+function updateDialogCopy(){const t=words[language()];$("issueModalTitle").textContent=t[activeKind];$("issueIntro").textContent=activeKind==="broken"?t.introBroken:t.introRequest;}
 function resetCaptcha(){
  const old=$("altchaWidget");if(!old)return;
  const widget=document.createElement("altcha-widget");
@@ -18,11 +16,9 @@ function resetCaptcha(){
  old.replaceWith(widget);
 }
 function open(type="request",station=null,trigger=null){
- const kind=type==="broken"?"broken":"request",t=words[language()];
- lastTrigger=trigger;
+ const kind=type==="broken"?"broken":"request";
+ lastTrigger=trigger;activeKind=kind;window.ATR_applyTranslations?.(language());updateDialogCopy();
  form.reset();$("issueType").value=kind;
- $("issueModalTitle").textContent=t[kind];
- $("issueIntro").textContent=kind==="broken"?t.introBroken:t.introRequest;
  $("issueBitrateWrap").hidden=kind==="broken";
  $("issueNameInput").value=station?.displayName||station?.name||"";
  $("issueUrlInput").value=station?.url||"";
@@ -37,6 +33,7 @@ function close(){
  if(lastTrigger?.isConnected)lastTrigger.focus();
  lastTrigger=null;
 }
+window.addEventListener("atr:languagechange",updateDialogCopy);
 window.ATR_openIssueForm=(type,station)=>open(type,station);
 document.addEventListener("click",event=>{
  const target=event.target instanceof Element?event.target:null;if(!target)return;
