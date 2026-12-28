@@ -336,15 +336,15 @@ const publicMotionRule = publicRules.find((rule) =>
 if (!publicMotionRule) fail("styles.css: reduced-motion support must disable animation, transitions, and smooth scrolling");
 
 const adminCSS = readFileSync(resolve(root, "web/admin/admin.css"), "utf8");
-const adminRules = parseStyleRules(adminCSS);
-const adminFormFocusRule = adminRules.find((rule) => {
+const adminAccessibilityRules = parseStyleRules(adminCSS);
+const adminFormFocusRule = adminAccessibilityRules.find((rule) => {
   const selectors = rule.selector.split(",").map((selector) => selector.trim());
   return ["input:focus-visible", "select:focus-visible", "textarea:focus-visible"]
     .every((selector) => selectors.includes(selector))
     && declarationsIn(rule.body).some(({ property }) => property === "outline");
 });
 if (!adminFormFocusRule) fail("web/admin/admin.css: keyboard focus outline for form controls is missing");
-const adminMotionRule = adminRules.find((rule) =>
+const adminMotionRule = adminAccessibilityRules.find((rule) =>
   rule.context.toLowerCase().includes("prefers-reduced-motion")
   && ["animation", "transition", "scroll-behavior"].every((property) =>
     declarationsIn(rule.body).some((declaration) => declaration.property === property)
