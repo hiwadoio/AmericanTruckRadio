@@ -44,8 +44,9 @@ function setLang(lang){document.documentElement.lang=lang;document.querySelector
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));setLang(saved);})();
 </script>
 </body></html>
+<script src="./site-content.js"></script>
 <script>
-(()=>{const form=document.getElementById("contactForm"),status=document.getElementById("contactStatus"),button=document.getElementById("contactSubmit");
+(()=>{if(window.ATR_applySiteSettings)window.ATR_applySiteSettings(document.documentElement.lang||"en");const form=document.getElementById("contactForm"),status=document.getElementById("contactStatus"),button=document.getElementById("contactSubmit");
 const copy={en:{sending:"Sending…",success:"Message sent. Thank you for contacting us.",error:"Could not send the message. Please try again later."},ru:{sending:"Отправка…",success:"Сообщение отправлено. Спасибо за обращение.",error:"Не удалось отправить сообщение. Попробуй позже."}};
 function currentLang(){return document.documentElement.lang==="ru"?"ru":"en"}
 form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const lang=currentLang();button.disabled=true;status.className="contact-status";status.textContent=copy[lang].sending;
