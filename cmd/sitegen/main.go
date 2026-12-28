@@ -21,7 +21,7 @@ var siteFiles = []string{
 	"stations.json",
 	"styles.css",
 	"app.js",
-	"site-content.js",
+	"site-content.json",
 	"site-runtime.js",
 	"favicon.svg",
 	"live_streams.sii",
@@ -123,6 +123,10 @@ func build(source, output string) error {
 		}
 	}
 
+	if err := writeBrowserSiteContent(outputAbs, content); err != nil {
+		return err
+	}
+
 	if err := renderPages(outputAbs, content.Meta, len(stations)); err != nil {
 		return err
 	}
@@ -170,27 +174,34 @@ func loadStations(path string) ([]station, error) {
 func loadSiteContent(path string) (siteContent, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return siteContent{}, fmt.Errorf("read site-content.js: %w", err)
-	}
-
-	source := string(data)
-	start := strings.Index(source, "{")
-	end := strings.LastIndex(source, "}")
-	if start < 0 || end <= start {
-		return siteContent{}, fmt.Errorf("site-content.js does not contain a valid SITE_CONTENT object")
+		return siteContent{}, fmt.Errorf("read site-content.json: %w", err)
 	}
 
 	var content siteContent
-	if err := json.Unmarshal([]byte(source[start:end+1]), &content); err != nil {
-		return siteContent{}, fmt.Errorf("site-content.js contains invalid SITE_CONTENT JSON: %w", err)
+	if err := json.Unmarshal(data, &content); err != nil {
+		return siteContent{}, fmt.Errorf("site-content.json is not valid JSON: %w", err)
 	}
 
 	content.Meta = applyMetaDefaults(content.Meta)
 	if strings.TrimSpace(content.Meta.TitleEN) == "" || strings.TrimSpace(content.Meta.DescriptionEN) == "" {
-		return siteContent{}, fmt.Errorf("site-content.js must define an English SEO title and description")
+		return siteContent{}, fmt.Errorf("site-content.json must define an English SEO title and description")
 	}
-	fmt.Println("Loaded editable site content and SEO settings")
+	fmt.Println("Loaded canonical site-content.json")
 	return content, nil
+}
+
+func writeBrowserSiteContent(output string, content siteContent) error {
+	data, err := json.MarshalIndent(content, "", "  ")
+	if err != nil {
+		return fmt.Errorf("serialize browser site content: %w", err)
+	}
+	source := "/* Generated from site-content.json by the Go site generator. Do not edit directly. */\\nwindow.SITE_CONTENT = " + string(data) + ";\\n"
+	path := filepath.Join(output, "site-content.js")
+	if err := os.WriteFile(path, []byte(source), 0o644); err != nil {
+		return fmt.Errorf("write generated site-content.js: %w", err)
+	}
+	fmt.Println("Generated browser-compatible site-content.js from JSON")
+	return nil
 }
 
 func applyMetaDefaults(meta siteMeta) siteMeta {
