@@ -73,6 +73,7 @@
   <button type="button" class="content-nav-button" data-content-panel="navigation"><span>02</span><b>Навигация</b><small>HEADER MENU</small></button>
   <button type="button" class="content-nav-button" data-content-panel="seo"><span>03</span><b>SEO и метаданные</b><small>SEARCH / SOCIAL</small></button>
   <button type="button" class="content-nav-button" data-content-panel="pages"><span>04</span><b>Help & Contacts</b><small>PAGE CONTENT / EN · RU</small></button>
+  <button type="button" class="content-nav-button" data-content-panel="translations"><span>05</span><b>Интерфейс</b><small>TRANSLATION DICTIONARY</small></button>
  </nav>
  <div class="content-panel active" data-content-view="copy">
   <div class="content-panel-heading"><div><span class="section-kicker">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="content-count">2 LANGUAGES</span></div>
@@ -112,6 +113,11 @@
   <div id="pageTranslationsEditor" class="page-translations-editor"></div>
   <article class="seo-card page-links-card"><span class="seo-card-kicker">CONTACT DESTINATIONS</span><h4>Контактные ссылки</h4><div id="pageLinksEditor" class="seo-grid"></div></article>
  </div>
+ <div class="content-panel hidden" data-content-view="translations">
+  <div class="content-panel-heading"><div><span class="section-kicker">GLOBAL INTERFACE / LOCALIZATION</span><h3>Переводы интерфейса</h3><p>Общие подписи, радиоплеер, каталог, кнопки и уведомления.</p></div><span id="translationStats" class="content-count">—</span></div>
+  <div class="translation-toolbar"><input id="translationSearch" type="search" placeholder="Поиск по ключу или тексту…" aria-label="Поиск переводов"><div class="translation-legend"><span>EN · English</span><span>RU · Русский</span></div></div><div id="translationEditor" class="translation-editor"></div>
+ </div>
+ <textarea id="translationContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
  <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
  <div class="content-savebar"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="row"><span id="contentMessage" class="message" aria-live="polite"></span><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT ↗</button></div></div>
 </section>
@@ -147,5 +153,6 @@
 <section class="section hidden" id="auditSection"><div class="section-kicker">SECURITY / ACTIVITY</div><div class="section-title-row"><div><h2>Журнал действий</h2><p class="sub">Подробная история публикаций, изменений и ошибок администрирования.</p></div><button id="reloadAudit" class="btn ghost" type="button">↻ REFRESH LOG</button></div><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Поиск по автору, станции, коммиту, деталям…" aria-label="Поиск по журналу"><select id="auditFilter" aria-label="Фильтр действий"><option value="">Все события</option><option value="site_content_saved">Site content</option><option value="radio_stations_saved">Radio stations</option><option value="site_and_stations_saved">Общее сохранение</option><option value="save_failed">Ошибки сохранения</option><option value="admin_">Управление администраторами</option><option value="password_changed">Пароли</option></select><span id="auditStats" class="muted-mono"></span></div><div id="auditList" class="audit-list"></div></section>
 
 </main><div class="footer">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></div>
+<script src="./translations.js"></script>
 <script src="./web/admin/admin.js" defer></script>
 </body></html>
