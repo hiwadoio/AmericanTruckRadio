@@ -15,7 +15,7 @@
 </header>
 <main class="info-page">
 <section class="info-hero"><div class="info-kicker">AMERICAN TRUCK RADIO · COMMUNITY</div>
-<h1 data-en="GET IN <span>TOUCH</span>" data-ru="СВЯЗАТЬСЯ С <span>НАМИ</span>">GET IN <span>TOUCH</span></h1>
+<h1 data-html="true" data-en="GET IN <span>TOUCH</span>" data-ru="СВЯЗАТЬСЯ С <span>НАМИ</span>">GET IN <span>TOUCH</span></h1>
 <p data-en="Project contacts, useful links and a direct message form for the American Truck Radio administrator." data-ru="Контакты проекта, полезные ссылки и форма прямого сообщения администратору American Truck Radio.">Project contacts, useful links and a direct message form for the American Truck Radio administrator.</p></section>
 <div class="info-grid">
 <section class="info-card"><div class="info-index">01 / LINKS</div><h2 data-en="Project & community" data-ru="Проект и сообщество">Project & community</h2>
@@ -40,7 +40,7 @@
 </main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-en="INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE" data-ru="НЕЗАВИСИМЫЙ ФАНАТСКИЙ ПРОЕКТ · НЕ СВЯЗАН С SCS SOFTWARE ИЛИ VALVE">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
 <script>
 (()=>{const saved=(()=>{try{return localStorage.getItem("atr-lang")==="ru"?"ru":"en"}catch{return"en"}})();
-function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-ru]").forEach(el=>{el.textContent=el.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));try{localStorage.setItem("atr-lang",lang)}catch{}}
+function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-ru]").forEach(el=>{if(el.dataset.html==="true")el.innerHTML=el.dataset[lang];else el.textContent=el.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));try{localStorage.setItem("atr-lang",lang)}catch{}}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));setLang(saved);})();
 </script>
 </body></html>
