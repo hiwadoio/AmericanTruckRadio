@@ -30,16 +30,6 @@ const bundles = [
       "web/styles/pages/02-shared-navigation.css"
     ]
   },
-  {
-    "bundle": "web/admin/admin.css",
-    "modules": [
-      "web/admin/styles/00-foundation.css",
-      "web/admin/styles/01-content-studio.css",
-      "web/admin/styles/02-cms-workspace.css",
-      "web/admin/styles/03-layout-refinements.css",
-      "web/admin/styles/04-interaction-and-accessibility.css"
-    ]
-  }
 ];
 let failed = false;
 for (const bundle of bundles) {
