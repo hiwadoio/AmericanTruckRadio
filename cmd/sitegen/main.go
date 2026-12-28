@@ -3,13 +3,13 @@ package main
 import (
 	"embed"
 	"encoding/json"
-	"html/template"
 	"flag"
 	"fmt"
+	"html/template"
 	"io"
-	"reflect"
-		"os"
+	"os"
 	"path/filepath"
+	"reflect"
 	"sort"
 	"strings"
 )
