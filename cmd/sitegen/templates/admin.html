@@ -1,158 +1,166 @@
 <!doctype html>
-<html lang="ru" data-bs-theme="light">
+<html lang="ru" data-bs-theme="light" data-bs-layout="fluid" data-bs-navbar="sticky">
 <head>
 <base href="/AmericanTruckRadio/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#18251f">
 <title>Admin · American Truck Radio</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css">
-<link rel="stylesheet" href="./web/admin/admin.css?v=atr-tabler-20261228-3">
+<link rel="stylesheet" href="./web/admin/admin.css?v=atr-tabler-native-20261228-1">
 </head>
-<body><div class="shell">
-<header class="top"><div class="brand">AMERICAN <span>TRUCK RADIO</span> / ADMIN</div><a href="./">← BACK TO SITE</a></header>
-<main id="authView" class="main">
-<div class="eyebrow">CONTROL ROOM / SECURE ACCESS</div><h1 class="heading">ADMINISTRATION</h1><p class="sub">Управление American Truck Radio. Доступ только для авторизованных администраторов.</p>
-<section id="setupPanel" class="panel card hidden">
-<h2>Первоначальная настройка</h2><p class="sub">Создай главную учётную запись Super Admin. Токен одноразовый.</p>
+<body><div class="page">
+
+<main id="authView" class="page-wrapper"><div class="page-body"><div class="container-tight py-4">
+<div class="page-pretitle">CONTROL ROOM / SECURE ACCESS</div><h1 class="heading">ADMINISTRATION</h1><p class="text-secondary small">Управление American Truck Radio. Доступ только для авторизованных администраторов.</p>
+<section id="setupPanel" class="panel card card-body hidden">
+<h2>Первоначальная настройка</h2><p class="text-secondary small">Создай главную учётную запись Super Admin. Токен одноразовый.</p>
 <form id="setupForm" autocomplete="off">
-<div class="field"><label for="setupToken">Bootstrap token</label><input id="setupToken" type="password" required minlength="32" autocomplete="off"></div>
-<div class="field"><label for="setupUsername">Логин</label><input id="setupUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}" autocomplete="username"><span class="hint">3–32 символа: латиница, цифры, точка, дефис или подчёркивание.</span></div>
-<div class="field"><label for="setupPassword">Пароль</label><input id="setupPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"><span class="hint">Не менее 12 символов. Используй уникальный пароль.</span></div>
-<div class="field"><label for="setupPassword2">Повтори пароль</label><input id="setupPassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
-<button class="btn" type="submit">CREATE SUPER ADMIN</button><p id="setupMessage" class="message" aria-live="polite"></p>
+<div class="mb-3 field"><label class="form-label" for="setupToken">Bootstrap token</label><input class="form-control" id="setupToken" type="password" required minlength="32" autocomplete="off"></div>
+<div class="mb-3 field"><label class="form-label" for="setupUsername">Логин</label><input class="form-control" id="setupUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}" autocomplete="username"><span class="form-hint">3–32 символа: латиница, цифры, точка, дефис или подчёркивание.</span></div>
+<div class="mb-3 field"><label class="form-label" for="setupPassword">Пароль</label><input class="form-control" id="setupPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"><span class="form-hint">Не менее 12 символов. Используй уникальный пароль.</span></div>
+<div class="mb-3 field"><label class="form-label" for="setupPassword2">Повтори пароль</label><input class="form-control" id="setupPassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+<button class="btn btn-primary" type="submit">CREATE SUPER ADMIN</button><p id="setupMessage" class="message small" aria-live="polite"></p>
 </form></section>
-<section id="loginPanel" class="panel card">
+<section id="loginPanel" class="panel card card-body">
 <h2>Вход в админку</h2><form id="loginForm" autocomplete="on">
-<div class="field"><label for="loginUsername">Логин</label><input id="loginUsername" required autocomplete="username"></div>
-<div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
-<button class="btn" type="submit">SIGN IN</button><p id="loginMessage" class="message" aria-live="polite"></p>
+<div class="mb-3 field"><label class="form-label" for="loginUsername">Логин</label><input class="form-control" id="loginUsername" required autocomplete="username"></div>
+<div class="mb-3 field"><label class="form-label" for="loginPassword">Пароль</label><input class="form-control" id="loginPassword" type="password" required autocomplete="current-password"></div>
+<button class="btn btn-primary" type="submit">SIGN IN</button><p id="loginMessage" class="message small" aria-live="polite"></p>
 </form></section>
-</main>
-<main id="dashboard" class="dash hidden">
-<div class="dashhead"><div><div class="eyebrow">CONTROL ROOM / AUTHENTICATED</div><h1 class="heading">DASHBOARD</h1><p class="sub" id="whoami"></p><div id="dirtyIndicator" class="dirty-indicator" aria-live="polite"></div></div><button id="logout" class="btn ghost">SIGN OUT</button></div>
-<nav class="tabs navbar navbar-vertical" aria-label="Admin sections">
-<button class="tab active" data-tab="overview"><span class="tab-icon">⌂</span><span>Overview</span></button>
-<button class="tab" data-tab="monitoring"><span class="tab-icon">◉</span><span>Service monitoring</span></button>
-<button class="tab" data-tab="admins"><span class="tab-icon">♙</span><span>Users & access</span></button>
-<button class="tab" data-tab="content"><span class="tab-icon">▤</span><span>Site content</span></button>
-<button class="tab" data-tab="stations"><span class="tab-icon">♫</span><span>Radio stations</span></button>
-<button class="tab" data-tab="audit"><span class="tab-icon">◷</span><span>Activity log</span></button>
-<button class="tab" data-tab="password"><span class="tab-icon">⚿</span><span>Security</span></button>
-<div class="nav-foot"><span class="nav-dot"></span><span>CONTROL ROOM · ATR</span></div>
-</nav>
-<div class="global-savebar"><div><span class="savebar-mark"></span><div><b>Публикация изменений</b><small id="globalSaveHint">Общее сохранение объединяет Site content, переводы и Radio stations в один Git-коммит.</small></div></div><div class="global-save-actions"><span id="globalSaveMessage" class="message" aria-live="polite"></span><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES ↗</button></div></div>
-<section class="section card overview-section" id="overviewSection">
+</div></div></main>
+<div id="dashboard" class="page hidden">
+<aside class="navbar navbar-vertical navbar-expand-lg navbar-dark" aria-label="Admin navigation"><div class="container-fluid">
+<div class="navbar-brand navbar-brand-autodark"><a href="./" class="navbar-brand-image text-reset text-decoration-none">AMERICAN <span class="text-success">TRUCK RADIO</span><small class="d-block text-secondary">ADMINISTRATION</small></a></div>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<nav class="collapse navbar-collapse" id="sidebar-menu"><ul class="navbar-nav pt-lg-3"><li class="nav-item"><button type="button" class="nav-link tab active" data-tab="overview"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6"/></svg></span><span class="nav-link-title">Home</span></button></li>
+<li class="nav-item"><button type="button" class="nav-link tab" data-tab="monitoring"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg></span><span class="nav-link-title">Service monitoring</span></button></li>
+<li class="nav-item"><button type="button" class="nav-link tab" data-tab="admins"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 8v6M17 11h6"/></svg></span><span class="nav-link-title">Users & access</span></button></li>
+<li class="nav-item"><button type="button" class="nav-link tab" data-tab="content"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-link-title">Site content</span></button></li>
+<li class="nav-item"><button type="button" class="nav-link tab" data-tab="stations"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0M12 12v8M9 20h6"/></svg></span><span class="nav-link-title">Radio stations</span></button></li>
+<li class="nav-item"><button type="button" class="nav-link tab" data-tab="audit"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M12 7v5l3 2"/></svg></span><span class="nav-link-title">Activity log</span></button></li>
+<li class="nav-item"><button type="button" class="nav-link tab" data-tab="password"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 1 1 8 0v4"/></svg></span><span class="nav-link-title">Security</span></button></li></ul><div class="navbar-footer"><div class="text-secondary small px-3 py-2">CONTROL ROOM · ATR</div></div></nav>
+</div></aside>
+<div class="page-wrapper">
+<header class="navbar navbar-expand-md d-print-none"><div class="container-xl"><div class="navbar-nav flex-row"><span class="navbar-brand mb-0 h1">American Truck Radio <span class="text-secondary">/ Admin</span></span></div><div class="navbar-nav flex-row ms-auto align-items-center gap-3"><a class="nav-link" href="./">← Back to site</a><button id="logout" class="btn btn-outline-secondary btn-sm">Sign out</button></div></div></header>
+<main class="d-flex flex-column flex-fill">
+<div class="page-header d-print-none"><div class="container-xl"><div class="row align-items-center"><div class="col"><div class="page-pretitle">Control room / authenticated</div><h1 class="page-title">Dashboard</h1><div id="whoami" class="text-secondary small"></div><div id="dirtyIndicator" class="text-warning small" aria-live="polite"></div></div></div></div></div>
+<div class="page-body"><div class="container-xl">
+
+
+<div class="global-savebar card card-body mb-3"><div><span class="savebar-mark"></span><div><b>Публикация изменений</b><small id="globalSaveHint">Общее сохранение объединяет Site content, переводы и Radio stations в один Git-коммит.</small></div></div><div class="global-save-actions"><span id="globalSaveMessage" class="message small" aria-live="polite"></span><button id="saveAll" class="btn btn-primary" type="button">SAVE ALL CHANGES ↗</button></div></div>
+<section class="section card card-body mb-3 overview-section" id="overviewSection">
  <div class="section-kicker">CONTROL ROOM / OVERVIEW</div>
- <div class="section-title-row"><div><h2>Operations overview</h2><p class="sub">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn ghost" type="button">↻ REFRESH</button></div>
- <div class="metric-grid">
-  <article class="metric-card card"><span>RADIO STATIONS</span><strong id="metricStations">—</strong><small>В опубликованном каталоге</small></article>
-  <article class="metric-card card"><span>ADMIN USERS</span><strong id="metricAdmins">—</strong><small>Учётные записи панели</small></article>
-  <article class="metric-card card"><span>MOD VERSION</span><strong id="metricVersion">—</strong><small>Текущая версия сайта</small></article>
-  <article class="metric-card card"><span>LAST DEPLOY</span><strong id="metricDeploy">—</strong><small id="metricDeployDetail">Проверка GitHub Actions</small></article>
+ <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><h2>Operations overview</h2><p class="text-secondary small">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn btn-outline-secondary" type="button">↻ REFRESH</button></div>
+ <div class="metric-grid row row-deck row-cards">
+  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>RADIO STATIONS</span><strong id="metricStations">—</strong><small>В опубликованном каталоге</small></article>
+  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>ADMIN USERS</span><strong id="metricAdmins">—</strong><small>Учётные записи панели</small></article>
+  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>MOD VERSION</span><strong id="metricVersion">—</strong><small>Текущая версия сайта</small></article>
+  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>LAST DEPLOY</span><strong id="metricDeploy">—</strong><small id="metricDeployDetail">Проверка GitHub Actions</small></article>
  </div>
- <div class="overview-grid">
-  <div class="surface-card card"><div class="surface-head"><div><span class="section-kicker">LIVE STATUS</span><h3>Service pulse</h3></div><span id="overviewChecked" class="muted-mono">NOT CHECKED</span></div><div id="overviewServices" class="service-list"><div class="empty-state">Проверка сервисов ещё не выполнялась.</div></div></div>
-  <div class="surface-card card"><div class="surface-head"><div><span class="section-kicker">LATEST EVENTS</span><h3>Recent activity</h3></div><button class="text-action" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview"><div class="empty-state">Загрузка журнала…</div></div></div>
+ <div class="overview-grid row row-cards">
+  <div class="surface-card card card-body col-lg-6"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><span class="section-kicker">LIVE STATUS</span><h3>Service pulse</h3></div><span id="overviewChecked" class="text-secondary small">NOT CHECKED</span></div><div id="overviewServices" class="service-list list-group"><div class="empty-state text-secondary text-center p-3">Проверка сервисов ещё не выполнялась.</div></div></div>
+  <div class="surface-card card card-body col-lg-6"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><span class="section-kicker">LATEST EVENTS</span><h3>Recent activity</h3></div><button class="btn btn-link btn-sm p-0" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview list-group list-group-flush"><div class="empty-state text-secondary text-center p-3">Загрузка журнала…</div></div></div>
  </div>
 </section>
-<section class="section card hidden" id="monitoringSection">
+<section class="section card card-body mb-3 hidden" id="monitoringSection">
  <div class="section-kicker">CONTROL ROOM / MONITORING</div>
- <div class="section-title-row"><div><h2>Service monitoring</h2><p class="sub">Проверки выполняются при запросе из панели. Данные не имитируются.</p></div><button id="monitorRefresh" class="btn" type="button">↻ RUN CHECKS</button></div>
- <div id="healthGrid" class="health-grid"><div class="empty-state">Нажми RUN CHECKS для проверки сервисов.</div></div>
- <div class="surface-card deploy-card"><div class="surface-head"><div><span class="section-kicker">CI / CD</span><h3>Latest deployment</h3></div><span id="deploymentStatus" class="status-pill">UNKNOWN</span></div><div class="deployment-details" id="deploymentDetails">Нет данных о последнем запуске.</div></div>
- <p id="healthMessage" class="message" aria-live="polite"></p>
+ <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><h2>Service monitoring</h2><p class="text-secondary small">Проверки выполняются при запросе из панели. Данные не имитируются.</p></div><button id="monitorRefresh" class="btn btn-primary" type="button">↻ RUN CHECKS</button></div>
+ <div id="healthGrid" class="health-grid row row-cards"><div class="empty-state text-secondary text-center p-3">Нажми RUN CHECKS для проверки сервисов.</div></div>
+ <div class="surface-card deploy-card"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><span class="section-kicker">CI / CD</span><h3>Latest deployment</h3></div><span id="deploymentStatus" class="status-pill badge bg-secondary-lt text-secondary">UNKNOWN</span></div><div class="deployment-details" id="deploymentDetails">Нет данных о последнем запуске.</div></div>
+ <p id="healthMessage" class="message small" aria-live="polite"></p>
 </section>
-<section class="section card" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list"></div><div class="divider"></div><h2>Добавить администратора</h2>
-<form id="createAdminForm"><div class="field"><label for="newUsername">Логин</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="field"><label for="newPassword">Временный пароль</label><input id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message" aria-live="polite"></p></form></section>
-<section class="section card hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
-<section class="section card hidden content-workspace" id="contentSection">
- <div class="content-heading"><div><div class="section-kicker">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="sub">Тексты главной, Help и Contacts, переводы, навигация и SEO.</p></div><div class="content-version-box"><label for="contentVersion">MOD VERSION</label><input id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
- <nav class="content-nav" aria-label="Site content sections">
-  <button type="button" class="content-nav-button active" data-content-panel="copy"><span>01</span><b>Тексты сайта</b><small>COMING TO THE DIAL</small></button>
-  <button type="button" class="content-nav-button" data-content-panel="navigation"><span>02</span><b>Навигация</b><small>HEADER MENU</small></button>
-  <button type="button" class="content-nav-button" data-content-panel="seo"><span>03</span><b>SEO и метаданные</b><small>SEARCH / SOCIAL</small></button>
-  <button type="button" class="content-nav-button" data-content-panel="pages"><span>04</span><b>Help & Contacts</b><small>PAGE CONTENT / EN · RU</small></button>
-  <button type="button" class="content-nav-button" data-content-panel="translations"><span>05</span><b>Интерфейс</b><small>TRANSLATION DICTIONARY</small></button>
+<section class="section card card-body mb-3" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list list-group"></div><div class="hr my-4"></div><h2>Добавить администратора</h2>
+<form id="createAdminForm"><div class="mb-3 field"><label class="form-label" for="newUsername">Логин</label><input class="form-control" id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="mb-3 field"><label class="form-label" for="newPassword">Временный пароль</label><input class="form-control" id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn btn-primary" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message small" aria-live="polite"></p></form></section>
+<section class="section card card-body mb-3 hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="mb-3 field"><label class="form-label" for="changePassword">Новый пароль</label><input class="form-control" id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="mb-3 field"><label class="form-label" for="changePassword2">Повтор пароля</label><input class="form-control" id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn btn-primary" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message small" aria-live="polite"></p></form></section>
+<section class="section card card-body mb-3 hidden content-workspace" id="contentSection">
+ <div class="content-heading"><div><div class="section-kicker">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="text-secondary small">Тексты главной, Help и Contacts, переводы, навигация и SEO.</p></div><div class="content-version-box"><label class="form-label" for="contentVersion">MOD VERSION</label><input class="form-control" id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
+ <nav class="content-nav nav nav-tabs" aria-label="Site content sections">
+  <button type="button" class="content-nav-button nav-link active" data-content-panel="copy"><span>01</span><b>Тексты сайта</b><small>COMING TO THE DIAL</small></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="navigation"><span>02</span><b>Навигация</b><small>HEADER MENU</small></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="seo"><span>03</span><b>SEO и метаданные</b><small>SEARCH / SOCIAL</small></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="pages"><span>04</span><b>Help & Contacts</b><small>PAGE CONTENT / EN · RU</small></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="translations"><span>05</span><b>Интерфейс</b><small>TRANSLATION DICTIONARY</small></button>
  </nav>
  <div class="content-panel active" data-content-view="copy">
-  <div class="content-panel-heading"><div><span class="section-kicker">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="content-count">2 LANGUAGES</span></div>
-  <div class="content-locales-grid">
-   <article class="locale-editor card" data-locale="en"><div class="locale-editor-head"><div><span class="locale-code">EN</span><div><h4>English</h4><small>Английская версия сайта</small></div></div><span class="locale-state">LANGUAGE 01</span></div>
-    <div class="field"><label for="enTag">Eyebrow / короткая метка</label><input id="enTag" placeholder="COMING TO THE DIAL"></div><div class="field"><label for="enDescription">Описание блока</label><textarea id="enDescription" rows="3" placeholder="Короткий текст под заголовком…"></textarea></div>
-    <div class="items-heading"><div><b>Список пунктов</b><small>Заголовок и статус каждого пункта</small></div><button id="addEnItem" class="btn ghost" type="button">+ Добавить</button></div><div id="enItems" class="content-items"></div>
+  <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="section-kicker">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="badge bg-secondary-lt text-secondary">2 LANGUAGES</span></div>
+  <div class="content-locales-grid row row-cards">
+   <article class="locale-editor card card-body" data-locale="en"><div class="locale-editor-head"><div><span class="badge bg-green-lt text-green">EN</span><div><h4>English</h4><small>Английская версия сайта</small></div></div><span class="badge bg-secondary-lt text-secondary">LANGUAGE 01</span></div>
+    <div class="mb-3 field"><label class="form-label" for="enTag">Eyebrow / короткая метка</label><input class="form-control" id="enTag" placeholder="COMING TO THE DIAL"></div><div class="mb-3 field"><label class="form-label" for="enDescription">Описание блока</label><textarea class="form-control" id="enDescription" rows="3" placeholder="Короткий текст под заголовком…"></textarea></div>
+    <div class="items-heading"><div><b>Список пунктов</b><small>Заголовок и статус каждого пункта</small></div><button id="addEnItem" class="btn btn-outline-secondary" type="button">+ Добавить</button></div><div id="enItems" class="content-items d-grid gap-2"></div>
    </article>
-   <article class="locale-editor card" data-locale="ru"><div class="locale-editor-head"><div><span class="locale-code locale-code-ru">RU</span><div><h4>Русский</h4><small>Русская версия сайта</small></div></div><span class="locale-state">LANGUAGE 02</span></div>
-    <div class="field"><label for="ruTag">Метка блока</label><input id="ruTag" placeholder="СКОРО В ЭФИРЕ"></div><div class="field"><label for="ruDescription">Описание блока</label><textarea id="ruDescription" rows="3" placeholder="Короткий текст под заголовком…"></textarea></div>
-    <div class="items-heading"><div><b>Список пунктов</b><small>Заголовок и статус каждого пункта</small></div><button id="addRuItem" class="btn ghost" type="button">+ Добавить</button></div><div id="ruItems" class="content-items"></div>
+   <article class="locale-editor card card-body" data-locale="ru"><div class="locale-editor-head"><div><span class="badge bg-azure-lt text-azure">RU</span><div><h4>Русский</h4><small>Русская версия сайта</small></div></div><span class="badge bg-secondary-lt text-secondary">LANGUAGE 02</span></div>
+    <div class="mb-3 field"><label class="form-label" for="ruTag">Метка блока</label><input class="form-control" id="ruTag" placeholder="СКОРО В ЭФИРЕ"></div><div class="mb-3 field"><label class="form-label" for="ruDescription">Описание блока</label><textarea class="form-control" id="ruDescription" rows="3" placeholder="Короткий текст под заголовком…"></textarea></div>
+    <div class="items-heading"><div><b>Список пунктов</b><small>Заголовок и статус каждого пункта</small></div><button id="addRuItem" class="btn btn-outline-secondary" type="button">+ Добавить</button></div><div id="ruItems" class="content-items d-grid gap-2"></div>
    </article>
   </div>
  </div>
  <div class="content-panel hidden" data-content-view="navigation">
-  <div class="content-panel-heading"><div><span class="section-kicker">GLOBAL HEADER</span><h3>Меню сайта</h3><p>Порядок, названия, адреса и поведение пунктов навигации.</p></div><button id="addMenuItem" class="btn" type="button">+ Новый пункт</button></div>
+  <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="section-kicker">GLOBAL HEADER</span><h3>Меню сайта</h3><p>Порядок, названия, адреса и поведение пунктов навигации.</p></div><button id="addMenuItem" class="btn btn-primary" type="button">+ Новый пункт</button></div>
   <div class="menu-guide"><span class="menu-guide-icon">↕</span><div><b>Порядок отображения</b><p>Стрелки перемещают пункт. Скрытые пункты сохраняются, но не показываются посетителям.</p></div></div><div id="menuEditor" class="menu-editor"></div>
  </div>
  <div class="content-panel hidden" data-content-view="seo">
-  <div class="content-panel-heading"><div><span class="section-kicker">SEARCH ENGINE / SOCIAL PREVIEW</span><h3>SEO главной страницы</h3><p>Основные метаданные главной страницы. Для Help и Contacts задаются отдельные SEO-настройки.</p></div></div>
-  <div class="seo-grid">
-   <article class="seo-card card"><span class="seo-card-kicker">01 / ENGLISH</span><h4>English metadata</h4><div class="field"><label for="metaTitleEn">Page title · EN</label><input id="metaTitleEn" maxlength="180" placeholder="American Truck Radio — Radio stations for ATS"></div><div class="field"><label for="metaDescriptionEn">Meta description · EN</label><textarea id="metaDescriptionEn" maxlength="320" rows="3" placeholder="Describe the website in search results…"></textarea><small class="field-counter" data-counter-for="metaDescriptionEn">0 / 320</small></div></article>
-   <article class="seo-card card"><span class="seo-card-kicker">02 / РУССКИЙ</span><h4>Русские метаданные</h4><div class="field"><label for="metaTitleRu">Заголовок страницы · RU</label><input id="metaTitleRu" maxlength="180" placeholder="American Truck Radio — Радиостанции для ATS"></div><div class="field"><label for="metaDescriptionRu">Meta description · RU</label><textarea id="metaDescriptionRu" maxlength="320" rows="3" placeholder="Описание сайта для поисковой выдачи…"></textarea><small class="field-counter" data-counter-for="metaDescriptionRu">0 / 320</small></div></article>
+  <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="section-kicker">SEARCH ENGINE / SOCIAL PREVIEW</span><h3>SEO главной страницы</h3><p>Основные метаданные главной страницы. Для Help и Contacts задаются отдельные SEO-настройки.</p></div></div>
+  <div class="seo-grid row row-cards">
+   <article class="seo-card card card-body"><span class="text-secondary small text-uppercase mb-2">01 / ENGLISH</span><h4>English metadata</h4><div class="mb-3 field"><label class="form-label" for="metaTitleEn">Page title · EN</label><input class="form-control" id="metaTitleEn" maxlength="180" placeholder="American Truck Radio — Radio stations for ATS"></div><div class="mb-3 field"><label class="form-label" for="metaDescriptionEn">Meta description · EN</label><textarea class="form-control" id="metaDescriptionEn" maxlength="320" rows="3" placeholder="Describe the website in search results…"></textarea><small class="form-hint text-end" data-counter-for="metaDescriptionEn">0 / 320</small></div></article>
+   <article class="seo-card card card-body"><span class="text-secondary small text-uppercase mb-2">02 / РУССКИЙ</span><h4>Русские метаданные</h4><div class="mb-3 field"><label class="form-label" for="metaTitleRu">Заголовок страницы · RU</label><input class="form-control" id="metaTitleRu" maxlength="180" placeholder="American Truck Radio — Радиостанции для ATS"></div><div class="mb-3 field"><label class="form-label" for="metaDescriptionRu">Meta description · RU</label><textarea class="form-control" id="metaDescriptionRu" maxlength="320" rows="3" placeholder="Описание сайта для поисковой выдачи…"></textarea><small class="form-hint text-end" data-counter-for="metaDescriptionRu">0 / 320</small></div></article>
   </div>
-  <article class="seo-card card seo-technical"><span class="seo-card-kicker">03 / SHARING & BROWSER</span><h4>Технические метаданные</h4><div class="seo-grid seo-grid-technical">
-   <div class="field"><label for="metaOgImage">Open Graph image URL</label><input id="metaOgImage" type="url" placeholder="https://example.com/preview.jpg"><small>Изображение предпросмотра при публикации ссылки.</small></div>
-   <div class="field"><label for="metaThemeColor">Theme color</label><div class="color-input-row"><input id="metaThemeColor" maxlength="7" placeholder="#18251f"><span class="color-preview" id="themeColorPreview"></span></div><small>Цвет панели браузера на поддерживаемых устройствах.</small></div>
-   <div class="field seo-full"><label for="metaKeywords">Keywords</label><textarea id="metaKeywords" maxlength="500" rows="2" placeholder="american truck simulator, radio, stations…"></textarea><small>Meta keywords почти не влияют на ранжирование Google, поле оставлено для совместимости.</small></div>
+  <article class="seo-card card card-body seo-technical"><span class="text-secondary small text-uppercase mb-2">03 / SHARING & BROWSER</span><h4>Технические метаданные</h4><div class="seo-grid seo-grid-technical">
+   <div class="mb-3 field"><label class="form-label" for="metaOgImage">Open Graph image URL</label><input class="form-control" id="metaOgImage" type="url" placeholder="https://example.com/preview.jpg"><small>Изображение предпросмотра при публикации ссылки.</small></div>
+   <div class="mb-3 field"><label class="form-label" for="metaThemeColor">Theme color</label><div class="color-input-row"><input class="form-control" id="metaThemeColor" maxlength="7" placeholder="#18251f"><span class="color-preview" id="themeColorPreview"></span></div><small>Цвет панели браузера на поддерживаемых устройствах.</small></div>
+   <div class="field seo-full"><label class="form-label" for="metaKeywords">Keywords</label><textarea class="form-control" id="metaKeywords" maxlength="500" rows="2" placeholder="american truck simulator, radio, stations…"></textarea><small>Meta keywords почти не влияют на ранжирование Google, поле оставлено для совместимости.</small></div>
   </div></article>
  </div>
  <div class="content-panel hidden" data-content-view="pages">
-  <div class="content-panel-heading"><div><span class="section-kicker">PAGE CONTENT / LOCALIZATION</span><h3>Тексты страниц Help и Contacts</h3><p>Изменения сразу попадают в обе языковые версии. HTML разрешён только в заголовках и ограничен тегом span.</p></div><span class="content-count">2 PAGES · EN / RU</span></div>
-  <div class="page-editor-toolbar">
-   <div class="row"><button type="button" class="btn ghost active" data-page-select="help">HELP</button><button type="button" class="btn ghost" data-page-select="contacts">CONTACTS</button></div>
-   <div class="row"><button type="button" class="btn ghost active" data-page-locale="en">ENGLISH</button><button type="button" class="btn ghost" data-page-locale="ru">РУССКИЙ</button></div>
+  <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="section-kicker">PAGE CONTENT / LOCALIZATION</span><h3>Тексты страниц Help и Contacts</h3><p>Изменения сразу попадают в обе языковые версии. HTML разрешён только в заголовках и ограничен тегом span.</p></div><span class="badge bg-secondary-lt text-secondary">2 PAGES · EN / RU</span></div>
+  <div class="page-editor-toolbar d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+   <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn ghost active" data-page-select="help">HELP</button><button type="button" class="btn btn-outline-secondary" data-page-select="contacts">CONTACTS</button></div>
+   <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn ghost active" data-page-locale="en">ENGLISH</button><button type="button" class="btn btn-outline-secondary" data-page-locale="ru">РУССКИЙ</button></div>
   </div>
   <div id="pageTranslationsEditor" class="page-translations-editor"></div>
-  <article class="seo-card page-seo-card"><span class="seo-card-kicker">PAGE SEO / SEARCH & SOCIAL</span><h4>SEO выбранной страницы</h4><p class="seo-help">Эти значения переопределяют общие SEO-настройки только для выбранной страницы.</p><div id="pageSeoEditor" class="seo-grid"></div></article>
-  <article class="seo-card page-links-card"><span class="seo-card-kicker">CONTACT DESTINATIONS</span><h4>Контактные ссылки</h4><div id="pageLinksEditor" class="seo-grid"></div></article>
+  <article class="seo-card page-seo-card"><span class="text-secondary small text-uppercase mb-2">PAGE SEO / SEARCH & SOCIAL</span><h4>SEO выбранной страницы</h4><p class="seo-help">Эти значения переопределяют общие SEO-настройки только для выбранной страницы.</p><div id="pageSeoEditor" class="seo-grid row row-cards"></div></article>
+  <article class="seo-card page-links-card"><span class="text-secondary small text-uppercase mb-2">CONTACT DESTINATIONS</span><h4>Контактные ссылки</h4><div id="pageLinksEditor" class="seo-grid row row-cards"></div></article>
  </div>
  <div class="content-panel hidden" data-content-view="translations">
-  <div class="content-panel-heading"><div><span class="section-kicker">GLOBAL INTERFACE / LOCALIZATION</span><h3>Переводы интерфейса</h3><p>Общие подписи, радиоплеер, каталог, кнопки и уведомления.</p></div><span id="translationStats" class="content-count">—</span></div>
-  <div class="translation-toolbar"><input id="translationSearch" type="search" placeholder="Поиск по ключу или тексту…" aria-label="Поиск переводов"><select id="translationFilter" aria-label="Фильтр переводов"><option value="all">Все строки</option><option value="missing">Отсутствуют</option><option value="review">Требуют проверки</option><option value="complete">Готовы</option></select><div class="translation-tools"><button id="translationImportButton" class="btn ghost" type="button">IMPORT JSON</button><button id="translationExport" class="btn ghost" type="button">EXPORT JSON</button><input id="translationImport" type="file" accept="application/json,.json" hidden></div></div><div id="translationEditor" class="translation-editor"></div><p id="translationMessage" class="message" aria-live="polite"></p>
+  <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="section-kicker">GLOBAL INTERFACE / LOCALIZATION</span><h3>Переводы интерфейса</h3><p>Общие подписи, радиоплеер, каталог, кнопки и уведомления.</p></div><span id="translationStats" class="badge bg-secondary-lt text-secondary">—</span></div>
+  <div class="translation-toolbar row g-2 align-items-center mb-3"><input class="form-control" id="translationSearch" type="search" placeholder="Поиск по ключу или тексту…" aria-label="Поиск переводов"><select class="form-select" id="translationFilter" aria-label="Фильтр переводов"><option value="all">Все строки</option><option value="missing">Отсутствуют</option><option value="review">Требуют проверки</option><option value="complete">Готовы</option></select><div class="translation-tools"><button id="translationImportButton" class="btn btn-outline-secondary" type="button">IMPORT JSON</button><button id="translationExport" class="btn btn-outline-secondary" type="button">EXPORT JSON</button><input id="translationImport" type="file" accept="application/json,.json" hidden></div></div><div id="translationEditor" class="translation-editor"></div><p id="translationMessage" class="message small" aria-live="polite"></p>
  </div>
  <textarea id="translationContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
  <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
- <div class="content-savebar"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="row"><span id="contentMessage" class="message" aria-live="polite"></span><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT ↗</button></div></div>
+ <div class="content-savebar card card-body mt-3"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="d-flex align-items-center gap-2 flex-wrap"><span id="contentMessage" class="message small" aria-live="polite"></span><button id="saveContent" class="btn btn-primary" type="button">SAVE SITE CONTENT ↗</button></div></div>
 </section>
-<section class="section card hidden" id="stationsSection">
+<section class="section card card-body mb-3 hidden" id="stationsSection">
 <h2>Радиостанции</h2>
-<p class="sub">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
-<div id="catalogValidation" class="message" aria-live="polite" style="display:block;margin-top:12px"></div>
+<p class="text-secondary small">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
+<div id="catalogValidation" class="message small" aria-live="polite" style="display:block;margin-top:12px"></div>
 <textarea id="stationsSource" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
-<div class="row" style="justify-content:space-between;margin-bottom:12px"><span id="stationCount" class="eyebrow">LOADING STATIONS</span><div class="row"><button id="reloadEditor" class="btn ghost" type="button">RELOAD FROM GITHUB</button><button id="validateCatalog" class="btn ghost" type="button">CHECK CATALOG</button><button id="addStation" class="btn" type="button">+ ADD STATION</button></div></div>
-<div class="station-tools">
- <input id="stationSearch" type="search" placeholder="Поиск по названию, URL, жанру…" aria-label="Поиск станций">
- <select id="stationLanguage" aria-label="Фильтр по языку"><option value="">Все языки</option></select>
- <select id="stationGenre" aria-label="Фильтр по жанру"><option value="">Все жанры</option></select>
+<div class="d-flex align-items-center gap-2 flex-wrap" style="justify-content:space-between;margin-bottom:12px"><span id="stationCount" class="page-pretitle">LOADING STATIONS</span><div class="d-flex align-items-center gap-2 flex-wrap"><button id="reloadEditor" class="btn btn-outline-secondary" type="button">RELOAD FROM GITHUB</button><button id="validateCatalog" class="btn btn-outline-secondary" type="button">CHECK CATALOG</button><button id="addStation" class="btn btn-primary" type="button">+ ADD STATION</button></div></div>
+<div class="station-tools row g-2 mb-3">
+ <input class="form-control" id="stationSearch" type="search" placeholder="Поиск по названию, URL, жанру…" aria-label="Поиск станций">
+ <select class="form-select" id="stationLanguage" aria-label="Фильтр по языку"><option value="">Все языки</option></select>
+ <select class="form-select" id="stationGenre" aria-label="Фильтр по жанру"><option value="">Все жанры</option></select>
 </div>
-<div id="stationEditor" class="station-list"></div><div id="stationPagination" class="station-pagination"></div>
-<div id="stationFormWrap" class="station-form hidden">
- <div class="row" style="justify-content:space-between"><h3 id="stationFormTitle">Новая станция</h3><button id="cancelStation" class="btn ghost" type="button">CANCEL</button></div>
+<div id="stationEditor" class="station-list list-group"></div><div id="stationPagination" class="station-pagination"></div>
+<div id="stationFormWrap" class="station-form card card-body mt-3 hidden">
+ <div class="d-flex align-items-center gap-2 flex-wrap" style="justify-content:space-between"><h3 id="stationFormTitle">Новая станция</h3><button id="cancelStation" class="btn btn-outline-secondary" type="button">CANCEL</button></div>
  <form id="stationForm">
-  <div class="station-fields">
-   <div class="field wide"><label for="stUrl">Потоковый URL</label><input id="stUrl" type="url" required placeholder="https://stream.example.com/live"></div>
-   <div class="field"><label for="stName">Название (как в игре)</label><input id="stName" required maxlength="180" placeholder="Station Name [Country]"></div>
-   <div class="field"><label for="stGenre">Жанр</label><input id="stGenre" required maxlength="80" placeholder="Rock"></div>
-   <div class="field"><label for="stLanguage">Язык (ISO 639-1)</label><input id="stLanguage" required minlength="2" maxlength="2" pattern="[A-Z]{2}" value="EN" placeholder="EN"></div>
-   <div class="field"><label for="stBitrate">Битрейт (kbps)</label><input id="stBitrate" type="number" min="1" max="9999" required value="128"></div>
-   <div class="field"><label for="stFlag">Flag</label><input id="stFlag" type="number" min="0" max="999999" required value="0"></div>
+  <div class="station-fields row g-3">
+   <div class="mb-3 field col-12"><label class="form-label" for="stUrl">Потоковый URL</label><input class="form-control" id="stUrl" type="url" required placeholder="https://stream.example.com/live"></div>
+   <div class="mb-3 field"><label class="form-label" for="stName">Название (как в игре)</label><input class="form-control" id="stName" required maxlength="180" placeholder="Station Name [Country]"></div>
+   <div class="mb-3 field"><label class="form-label" for="stGenre">Жанр</label><input class="form-control" id="stGenre" required maxlength="80" placeholder="Rock"></div>
+   <div class="mb-3 field"><label class="form-label" for="stLanguage">Язык (ISO 639-1)</label><input class="form-control" id="stLanguage" required minlength="2" maxlength="2" pattern="[A-Z]{2}" value="EN" placeholder="EN"></div>
+   <div class="mb-3 field"><label class="form-label" for="stBitrate">Битрейт (kbps)</label><input class="form-control" id="stBitrate" type="number" min="1" max="9999" required value="128"></div>
+   <div class="mb-3 field"><label class="form-label" for="stFlag">Flag</label><input class="form-control" id="stFlag" type="number" min="0" max="999999" required value="0"></div>
   </div>
-  <div class="row"><button class="btn" type="submit">SAVE STATION</button><span id="stationFormMessage" class="message"></span></div>
+  <div class="d-flex align-items-center gap-2 flex-wrap"><button class="btn btn-primary" type="submit">SAVE STATION</button><span id="stationFormMessage" class="message small"></span></div>
  </form>
 </div>
-<div class="station-savebar"><div><b>Radio stations</b><small>Сохраняются только live_streams.sii и stations.json.</small></div><div class="row"><span id="stationSaveMessage" class="message" aria-live="polite"></span><button id="saveStations" class="btn" type="button">SAVE RADIO STATIONS ↗</button></div></div>
-<p id="editorMessage" class="message" aria-live="polite"></p>
+<div class="station-savebar card card-body mt-3"><div><b>Radio stations</b><small>Сохраняются только live_streams.sii и stations.json.</small></div><div class="d-flex align-items-center gap-2 flex-wrap"><span id="stationSaveMessage" class="message small" aria-live="polite"></span><button id="saveStations" class="btn btn-primary" type="button">SAVE RADIO STATIONS ↗</button></div></div>
+<p id="editorMessage" class="message small" aria-live="polite"></p>
 </section>
-<section class="section card hidden" id="auditSection"><div class="section-kicker">SECURITY / ACTIVITY</div><div class="section-title-row"><div><h2>Журнал действий</h2><p class="sub">Подробная история публикаций, изменений и ошибок администрирования.</p></div><button id="reloadAudit" class="btn ghost" type="button">↻ REFRESH LOG</button></div><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Поиск по автору, станции, коммиту, деталям…" aria-label="Поиск по журналу"><select id="auditFilter" aria-label="Фильтр действий"><option value="">Все события</option><option value="site_content_saved">Site content</option><option value="radio_stations_saved">Radio stations</option><option value="site_and_stations_saved">Общее сохранение</option><option value="save_failed">Ошибки сохранения</option><option value="admin_">Управление администраторами</option><option value="password_changed">Пароли</option></select><span id="auditStats" class="muted-mono"></span></div><div id="auditList" class="audit-list"></div></section>
+<section class="section card card-body mb-3 hidden" id="auditSection"><div class="section-kicker">SECURITY / ACTIVITY</div><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><h2>Журнал действий</h2><p class="text-secondary small">Подробная история публикаций, изменений и ошибок администрирования.</p></div><button id="reloadAudit" class="btn btn-outline-secondary" type="button">↻ REFRESH LOG</button></div><div class="audit-toolbar row g-2 align-items-center mb-3"><input class="form-control" id="auditSearch" type="search" placeholder="Поиск по автору, станции, коммиту, деталям…" aria-label="Поиск по журналу"><select class="form-select" id="auditFilter" aria-label="Фильтр действий"><option value="">Все события</option><option value="site_content_saved">Site content</option><option value="radio_stations_saved">Radio stations</option><option value="site_and_stations_saved">Общее сохранение</option><option value="save_failed">Ошибки сохранения</option><option value="admin_">Управление администраторами</option><option value="password_changed">Пароли</option></select><span id="auditStats" class="text-secondary small"></span></div><div id="auditList" class="audit-list list-group"></div></section>
 
-</main><div class="footer">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></div>
+</div></div></main><footer class="footer footer-transparent d-print-none"><div class="container-xl text-center text-secondary small">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></footer></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/js/tabler.min.js"></script>
 <script src="./translations.js"></script>
 <script src="./web/admin/admin.js?v=atr-admin-ops-20261228-1" defer></script>
 </body></html>
