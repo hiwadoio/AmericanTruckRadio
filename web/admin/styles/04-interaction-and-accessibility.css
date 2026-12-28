@@ -1,0 +1,70 @@
+/* More restrained, sharper visual language */
+body { font-size: 15px; line-height: 1.6; }
+.section, .panel, .surface-card, .metric-card, .admin-item, .station-card,
+.station-form, .audit-item, .locale-editor, .content-panel, .content-heading,
+.menu-item-card, .seo-card, .global-savebar, .content-savebar, .station-savebar {
+  border-radius: 2px !important;
+}
+.btn, .tab, input, select, textarea, .field input, .field textarea,
+.station-tools input, .station-tools select {
+  border-radius: 2px !important;
+}
+.field label { font-size: 11px; }
+.field input, .field textarea, .station-tools input, .station-tools select, .content-item input{
+  font-size: 14px;
+}
+.tab { font-size: 11px; letter-spacing: .035em; }
+.section h2 { letter-spacing: 0; }
+.section .sub, .global-savebar small, .content-savebar small, .station-savebar small {
+  font-size: 11px;
+}
+.metric-card span, .section-kicker, .eyebrow { font-size: 10px; }
+.admin-item strong, .station-card strong { font-size: 13px; }
+.station-meta, .station-url, .audit-item time, .audit-item small { font-size: 10px; }
+.content-nav-button b { font-size: 12px; }
+.content-nav-button small { font-size: 9px; }
+
+/* Deployment trigger: complete refined admin layout bundle. */
+
+
+/* ATR ADMIN — keep the Home link's complete hover border visible */
+.top {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+.top a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  line-height: 1.25;
+  margin: 1px 1px 2px;
+  transform: none !important;
+  outline: 1px solid transparent;
+  outline-offset: 0;
+}
+.top a:hover,
+.top a:focus-visible {
+  border-bottom-color: var(--atr-orange) !important;
+  outline-color: #df7540;
+}
+
+/* Keyboard-only focus indicator for admin actions and navigation. */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--atr-orange);
+  outline-offset: 3px;
+}
+
+
+/* Keyboard focus for form controls, complementing the existing focus border and shadow. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--atr-orange);
+  outline-offset: 2px;
+}

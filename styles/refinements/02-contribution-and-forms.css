@@ -1,0 +1,191 @@
+/* 07 · Community contribution links and station actions — retained in cascade order */
+.mainnav a.nav-request,.mainnav a.nav-report{display:inline-flex!important;align-items:center!important;padding:10px 9px!important;border-radius:3px!important;color:#234637!important;background:#e2ddcf!important;font-size:9px!important;font-weight:800!important;letter-spacing:.075em!important;text-transform:uppercase!important;white-space:nowrap!important;transition:background .18s,color .18s!important}
+.mainnav a.nav-request:hover,.mainnav a.nav-report:hover{background:#d8d2c2!important;color:#c9602d!important}
+.mainnav a.nav-request::after,.mainnav a.nav-report::after{content:""!important;position:absolute!important;left:9px!important;right:9px!important;bottom:3px!important;height:2px!important;background:#dc7139!important}
+.station-actions{align-items:center!important}
+.station-report{display:grid;place-items:center;width:32px;height:22px;border:1px solid #c4c0b1;background:#f3efe4;color:#8b5a43;font:800 10px "IBM Plex Mono",monospace;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.station-report:hover{background:#8f4935;border-color:#8f4935;color:#fff}
+@media(max-width:1100px){.mainnav a.nav-request,.mainnav a.nav-report{font-size:8px;padding:8px 6px!important}}
+@media(max-width:800px){.mainnav{flex-wrap:wrap!important}}
+
+
+/* 08 · Header feedback controls and ALTCHA palette — retained in cascade order */
+.mainnav button.nav-request,.mainnav button.nav-report{
+ display:inline-flex;align-items:center;justify-content:center;position:relative;
+ padding:9px 12px!important;border:0!important;border-radius:4px!important;
+ background:transparent!important;color:#58645b!important;
+ font:800 9px/1.2 "Manrope",sans-serif!important;
+ letter-spacing:.11em!important;text-transform:uppercase;white-space:nowrap;
+ cursor:pointer;transition:color .18s,background .18s,transform .18s;
+}
+.mainnav button.nav-request:hover,.mainnav button.nav-report:hover{
+ background:#ddd8ca!important;color:#1b2a22!important;
+}
+.mainnav button.nav-request:after,.mainnav button.nav-report:after{
+ content:"";position:absolute;left:12px;right:12px;bottom:5px;height:1px;
+ background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .18s;
+}
+.mainnav button.nav-request:hover:after,.mainnav button.nav-report:hover:after{transform:scaleX(1)}
+@media(max-width:1100px){
+ 
+}
+@media(max-width:800px){
+ .mainnav{flex-wrap:nowrap!important}
+ .mainnav button.nav-request,.mainnav button.nav-report{display:none!important}
+}
+altcha-widget{
+ --altcha-color-base:#f8f5ec;
+ --altcha-color-base-content:#20372c;
+ --altcha-color-text:#20372c;
+ --altcha-color-border:#c9c3b4;
+ --altcha-color-border-focus:#b66a3b;
+ --altcha-color-primary:#b66a3b;
+ --altcha-color-active:#b66a3b;
+ --altcha-color-success:#276247;
+ --altcha-color-footer-bg:transparent;
+ --altcha-border-radius:3px;
+ --altcha-max-width:100%;
+ display:block;max-width:100%;
+}
+
+/* 09 · Anonymous issue form — retained in cascade order */
+.mainnav .nav-request,.mainnav .nav-report{font:inherit;cursor:pointer;border:0}
+.station-report{cursor:pointer;font:800 10px "IBM Plex Mono",monospace}
+.issue-modal[hidden]{display:none!important}
+.issue-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px}
+.issue-backdrop{position:absolute;inset:0;background:#07150fd9;backdrop-filter:blur(5px)}
+.issue-dialog{position:relative;width:min(100%,540px);max-height:min(92vh,820px);overflow:auto;background:#eee9db;color:#20372c;border:1px solid #c6bda8;box-shadow:0 24px 80px #0006;padding:30px;display:grid;gap:14px}
+.issue-close{position:absolute;right:15px;top:10px;border:0;background:transparent;color:#53665b;font-size:27px;cursor:pointer}
+.issue-kicker{margin:0;color:#b66a3b;font:700 9px "IBM Plex Mono",monospace;letter-spacing:.18em}
+.issue-dialog h2{margin:0;font:800 clamp(25px,4vw,34px) "Barlow Condensed",sans-serif;text-transform:uppercase}
+.issue-intro{margin:-7px 0 2px;color:#758076;font-size:13px}
+.issue-dialog label{display:grid;gap:6px;color:#45574c;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.issue-dialog input,.issue-dialog textarea{box-sizing:border-box;width:100%;border:1px solid #c9c3b4;border-radius:2px;background:#f8f5ec;color:#1b3026;padding:11px 12px;font:13px "Manrope",sans-serif;outline:none}
+.issue-dialog input:focus,.issue-dialog textarea:focus{border-color:#c66d3c;box-shadow:0 0 0 2px #c66d3c20}
+.issue-dialog textarea{resize:vertical}
+.issue-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.issue-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:2px}
+.issue-actions button{padding:11px 16px;border:1px solid #b9b3a5;font:800 10px "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.issue-cancel{background:transparent;color:#53665b}
+.issue-submit{background:#193d31;color:#fff8e9;border-color:#193d31!important}
+.issue-submit:disabled{opacity:.55;cursor:wait}
+.issue-status{min-height:18px;margin:0;color:#a64e32;font-size:12px}
+.issue-status.success{color:#276247}
+/* 10 · ALTCHA form palette override — retained in cascade order */
+altcha-widget{
+ display:block;max-width:100%;color-scheme:light;
+ --altcha-color-base:#f8f5ec!important;
+ --altcha-color-base-content:#20372c!important;
+ --altcha-color-text:#20372c!important;
+ --altcha-border-color:#c9c3b4!important;
+ --altcha-color-border:#c9c3b4!important;
+ --altcha-color-border-focus:#b66a3b!important;
+ --altcha-color-primary:#b66a3b!important;
+ --altcha-color-success:#276247!important;
+ --altcha-border-radius:3px!important;
+ --altcha-max-width:100%!important;
+}
+/* 11 · Header contribution button states and issue form details — retained in cascade order */
+.mainnav button.nav-request,.mainnav button.nav-report{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;margin:0!important;
+ padding:10px 11px!important;
+ border:0!important;border-radius:3px!important;box-shadow:none!important;
+ background:#e2ddcf!important;color:#234637!important;
+ font:800 10px/1.2 "Manrope",sans-serif!important;
+ letter-spacing:.12em!important;text-transform:uppercase!important;
+ white-space:nowrap!important;cursor:pointer!important;
+ transition:color .2s ease,background .2s ease,transform .2s ease!important;
+}
+.mainnav button.nav-request::after,.mainnav button.nav-report::after{
+ content:""!important;position:absolute!important;
+ left:10px!important;right:10px!important;bottom:3px!important;
+ height:2px!important;background:#dc7139!important;
+ transform:scaleX(1)!important;opacity:1!important;
+}
+.mainnav button.nav-request:hover,.mainnav button.nav-report:hover{
+ background:#d8d2c2!important;color:#17372f!important;
+}
+.mainnav button.nav-request:hover::after,.mainnav button.nav-report:hover::after{
+ background:#c95f30!important;
+}
+@media(max-width:1100px){
+ .mainnav button.nav-request,.mainnav button.nav-report{font-size:8px!important;padding:8px 6px!important}
+}
+.issue-privacy{margin:0;color:#8b9188;font-size:10px}
+.issue-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:560px){.issue-dialog{padding:24px 18px}.issue-fields{grid-template-columns:1fr}.issue-actions button{flex:1}}
+
+
+/* 12 · Brand, station actions and header controls — retained in cascade order */
+.brand{gap:10px}
+
+
+.brand-copy{gap:3px}
+.brand-title{
+ font:800 clamp(16px,1.45vw,20px)/1 "Manrope",sans-serif;
+ letter-spacing:.045em;color:#20372c;
+}
+.brand-title span{color:#c96a39}
+
+.station-actions{gap:5px!important;align-items:stretch!important}
+.station-actions .icon-btn,.station-actions .station-report{
+ width:34px;height:30px;border-radius:6px;
+ display:grid;place-items:center;
+ border:1px solid #d1cbbb;background:#ebe6d9;color:#68756a;
+ box-shadow:0 1px 2px #18251e0b;
+ font:600 14px/1 "Manrope",sans-serif;
+ transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;
+}
+.station-actions .play-mini{
+ background:#d87540;border-color:#d87540;color:var(--white);
+ font-size:12px;box-shadow:0 2px 4px #a84f2925;
+}
+.station-actions .play-mini:hover{
+ background:#c96534;border-color:#c96534;color:#fff;
+ transform:translateY(-1px);box-shadow:0 3px 7px #a84f2930;
+}
+.station-actions .icon-btn:not(.play-mini):hover,
+.station-actions .icon-btn.selected{
+ background:#263d32;border-color:#263d32;color:#f1c47e;
+ transform:translateY(-1px);
+}
+.station-actions .station-report{
+ background:#f3eee2;color:#a56a4c;font-size:11px;font-weight:800;
+}
+.station-actions .station-report:hover{
+ background:#a65b40;border-color:#a65b40;color:#fff;
+ transform:translateY(-1px);
+}
+.mainnav{gap:5px}
+.mainnav>a:not(.nav-workshop),.mainnav>button.nav-request,.mainnav>button.nav-report{
+ min-height:34px;padding:8px 11px!important;border:1px solid transparent!important;
+ border-radius:6px!important;background:transparent!important;
+ color:#536258!important;font:700 9px/1.2 "Manrope",sans-serif!important;
+ letter-spacing:.075em!important;transition:all .18s ease!important;
+}
+.mainnav>a:not(.nav-workshop):hover,.mainnav>button.nav-request:hover,.mainnav>button.nav-report:hover{
+ background:#ded9cb!important;border-color:#d0caba!important;color:#20372c!important;
+}
+.mainnav>button.nav-request::after,.mainnav>button.nav-report::after{display:none!important}
+.mainnav>a.nav-workshop{
+ min-height:34px;padding:9px 13px!important;border-radius:6px!important;
+ box-shadow:0 2px 0 #a74620!important;font-size:9px!important;
+}
+@media(max-width:1100px){
+ .brand-title{font-size:17px}
+ 
+ .mainnav{gap:2px}
+ .mainnav>a:not(.nav-workshop),.mainnav>button.nav-request,.mainnav>button.nav-report{padding:7px 7px!important;font-size:8px!important}
+}
+@media(max-width:580px){
+ .brand{gap:8px}
+ 
+ 
+ .brand-title{font-size:15px}
+ 
+ .station-actions .icon-btn,.station-actions .station-report{width:34px;height:30px}
+}
+
+

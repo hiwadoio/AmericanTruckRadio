@@ -1,0 +1,51 @@
+/* Shared, accessible header navigation. Keep the Home arrow in markup. */
+.mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts,
+.mainnav>a.nav-request,.mainnav>a.nav-report{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;min-height:31px!important;padding:7px 9px!important;
+ border:1px solid transparent!important;border-radius:5px!important;background:transparent!important;
+ box-shadow:none!important;color:#68746a!important;
+ font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;
+ text-transform:uppercase!important;white-space:nowrap!important;text-decoration:none!important;
+}
+.mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts{gap:6px!important}
+.mainnav>a.nav-home:hover,.mainnav>a.nav-help:hover,.mainnav>a.nav-contacts:hover,
+.mainnav>a.nav-request:hover,.mainnav>a.nav-report:hover{
+ background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;
+ box-shadow:none!important;text-decoration:none!important;
+}
+.mainnav>a.nav-home:focus-visible,.mainnav>a.nav-help:focus-visible,
+.mainnav>a.nav-contacts:focus-visible,.mainnav>a.nav-request:focus-visible,
+.mainnav>a.nav-report:focus-visible{outline:2px solid #a8b49f!important;outline-offset:2px!important}
+.mainnav>a.nav-home::before,.mainnav>a.nav-home::after,
+.mainnav>a.nav-home:hover::before,.mainnav>a.nav-home:hover::after,
+.mainnav>a.nav-home:focus::before,.mainnav>a.nav-home:focus::after,
+.mainnav>a.nav-request::after,.mainnav>a.nav-report::after{content:none!important;display:none!important}
+.mainnav>a.nav-home>.nav-home-arrow{
+ display:inline-block!important;flex:0 0 auto!important;margin-left:2px!important;padding:0!important;
+ color:inherit!important;font:700 11px/1 "Manrope",sans-serif!important;opacity:.8!important;
+ text-decoration:none!important;border:0!important;background:none!important;
+}
+.mainnav>a.nav-help::after,.mainnav>a.nav-contacts::after{
+ content:"↗"!important;position:static!important;display:inline-block!important;width:auto!important;height:auto!important;
+ margin-left:1px!important;padding:0!important;border:0!important;background:none!important;transform:none!important;
+ color:inherit!important;font:700 11px/1 "Manrope",sans-serif!important;opacity:.8!important;
+}
+.mainnav>a.nav-workshop .steam-mark,.mainnav>a.nav-workshop::before,.mainnav>a.nav-workshop::after{
+ display:none!important;content:none!important;
+}
+.mainnav>a.nav-workshop{background-image:none!important}
+.mainnav>button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;min-height:31px!important;line-height:1.2!important;
+ vertical-align:middle!important;margin:0!important;
+}
+@media(max-width:1100px){
+ .mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts,
+ .mainnav>a.nav-request,.mainnav>a.nav-report{
+  display:inline-flex!important;padding:7px 7px!important;font-size:8px!important;
+ }
+}
+@media(max-width:800px){
+ .mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts{display:inline-flex!important}
+}
