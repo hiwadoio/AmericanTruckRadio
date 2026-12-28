@@ -90,6 +90,7 @@
 <section class="section hidden" id="stationsSection">
 <h2>Радиостанции</h2>
 <p class="sub">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
+<div id="catalogValidation" class="message" aria-live="polite" style="display:block;margin-top:12px"></div>
 <textarea id="stationsSource" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><span id="stationCount" class="eyebrow">LOADING STATIONS</span><div class="row"><button id="reloadEditor" class="btn ghost" type="button">RELOAD FROM GITHUB</button><button id="validateCatalog" class="btn ghost" type="button">CHECK CATALOG</button><button id="addStation" class="btn" type="button">+ ADD STATION</button></div></div>
 <div class="station-tools">
@@ -112,7 +113,7 @@
   <div class="row"><button class="btn" type="submit">SAVE STATION</button><span id="stationFormMessage" class="message"></span></div>
  </form>
 </div>
-<div id="catalogValidation" class="message" aria-live="polite" style="display:block;margin-top:12px"></div><div class="row" style="margin-top:18px"><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES</button><span id="editorMessage" class="message" aria-live="polite"></span></div>
+<div class="row" style="margin-top:18px"><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES</button><span id="editorMessage" class="message" aria-live="polite"></span></div>
 </section>
 <section class="section hidden" id="auditSection"><h2>Журнал действий</h2><p class="sub">Последние 100 операций администраторов.</p><div id="auditList" class="audit-list"></div><button id="reloadAudit" class="btn ghost" type="button">REFRESH LOG</button></section>
 
