@@ -12,7 +12,7 @@
 <header class="top"><div class="brand">AMERICAN <span>TRUCK RADIO</span> / ADMIN</div><a href="./">← BACK TO SITE</a></header>
 <main id="authView" class="main">
 <div class="eyebrow">CONTROL ROOM / SECURE ACCESS</div><h1 class="heading">ADMINISTRATION</h1><p class="sub">Управление American Truck Radio. Доступ только для авторизованных администраторов.</p>
-<section id="setupPanel" class="panel hidden">
+<section id="setupPanel" class="panel card hidden">
 <h2>Первоначальная настройка</h2><p class="sub">Создай главную учётную запись Super Admin. Токен одноразовый.</p>
 <form id="setupForm" autocomplete="off">
 <div class="field"><label for="setupToken">Bootstrap token</label><input id="setupToken" type="password" required minlength="32" autocomplete="off"></div>
@@ -21,7 +21,7 @@
 <div class="field"><label for="setupPassword2">Повтори пароль</label><input id="setupPassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
 <button class="btn" type="submit">CREATE SUPER ADMIN</button><p id="setupMessage" class="message" aria-live="polite"></p>
 </form></section>
-<section id="loginPanel" class="panel">
+<section id="loginPanel" class="panel card">
 <h2>Вход в админку</h2><form id="loginForm" autocomplete="on">
 <div class="field"><label for="loginUsername">Логин</label><input id="loginUsername" required autocomplete="username"></div>
 <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
@@ -30,7 +30,7 @@
 </main>
 <main id="dashboard" class="dash hidden">
 <div class="dashhead"><div><div class="eyebrow">CONTROL ROOM / AUTHENTICATED</div><h1 class="heading">DASHBOARD</h1><p class="sub" id="whoami"></p><div id="dirtyIndicator" class="dirty-indicator" aria-live="polite"></div></div><button id="logout" class="btn ghost">SIGN OUT</button></div>
-<nav class="tabs" aria-label="Admin sections">
+<nav class="tabs navbar navbar-vertical" aria-label="Admin sections">
 <button class="tab active" data-tab="overview"><span class="tab-icon">⌂</span><span>Overview</span></button>
 <button class="tab" data-tab="monitoring"><span class="tab-icon">◉</span><span>Service monitoring</span></button>
 <button class="tab" data-tab="admins"><span class="tab-icon">♙</span><span>Users & access</span></button>
@@ -41,31 +41,31 @@
 <div class="nav-foot"><span class="nav-dot"></span><span>CONTROL ROOM · ATR</span></div>
 </nav>
 <div class="global-savebar"><div><span class="savebar-mark"></span><div><b>Публикация изменений</b><small id="globalSaveHint">Общее сохранение объединяет Site content, переводы и Radio stations в один Git-коммит.</small></div></div><div class="global-save-actions"><span id="globalSaveMessage" class="message" aria-live="polite"></span><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES ↗</button></div></div>
-<section class="section overview-section" id="overviewSection">
+<section class="section card overview-section" id="overviewSection">
  <div class="section-kicker">CONTROL ROOM / OVERVIEW</div>
  <div class="section-title-row"><div><h2>Operations overview</h2><p class="sub">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn ghost" type="button">↻ REFRESH</button></div>
  <div class="metric-grid">
-  <article class="metric-card"><span>RADIO STATIONS</span><strong id="metricStations">—</strong><small>В опубликованном каталоге</small></article>
-  <article class="metric-card"><span>ADMIN USERS</span><strong id="metricAdmins">—</strong><small>Учётные записи панели</small></article>
-  <article class="metric-card"><span>MOD VERSION</span><strong id="metricVersion">—</strong><small>Текущая версия сайта</small></article>
-  <article class="metric-card"><span>LAST DEPLOY</span><strong id="metricDeploy">—</strong><small id="metricDeployDetail">Проверка GitHub Actions</small></article>
+  <article class="metric-card card"><span>RADIO STATIONS</span><strong id="metricStations">—</strong><small>В опубликованном каталоге</small></article>
+  <article class="metric-card card"><span>ADMIN USERS</span><strong id="metricAdmins">—</strong><small>Учётные записи панели</small></article>
+  <article class="metric-card card"><span>MOD VERSION</span><strong id="metricVersion">—</strong><small>Текущая версия сайта</small></article>
+  <article class="metric-card card"><span>LAST DEPLOY</span><strong id="metricDeploy">—</strong><small id="metricDeployDetail">Проверка GitHub Actions</small></article>
  </div>
  <div class="overview-grid">
-  <div class="surface-card"><div class="surface-head"><div><span class="section-kicker">LIVE STATUS</span><h3>Service pulse</h3></div><span id="overviewChecked" class="muted-mono">NOT CHECKED</span></div><div id="overviewServices" class="service-list"><div class="empty-state">Проверка сервисов ещё не выполнялась.</div></div></div>
-  <div class="surface-card"><div class="surface-head"><div><span class="section-kicker">LATEST EVENTS</span><h3>Recent activity</h3></div><button class="text-action" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview"><div class="empty-state">Загрузка журнала…</div></div></div>
+  <div class="surface-card card"><div class="surface-head"><div><span class="section-kicker">LIVE STATUS</span><h3>Service pulse</h3></div><span id="overviewChecked" class="muted-mono">NOT CHECKED</span></div><div id="overviewServices" class="service-list"><div class="empty-state">Проверка сервисов ещё не выполнялась.</div></div></div>
+  <div class="surface-card card"><div class="surface-head"><div><span class="section-kicker">LATEST EVENTS</span><h3>Recent activity</h3></div><button class="text-action" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview"><div class="empty-state">Загрузка журнала…</div></div></div>
  </div>
 </section>
-<section class="section hidden" id="monitoringSection">
+<section class="section card hidden" id="monitoringSection">
  <div class="section-kicker">CONTROL ROOM / MONITORING</div>
  <div class="section-title-row"><div><h2>Service monitoring</h2><p class="sub">Проверки выполняются при запросе из панели. Данные не имитируются.</p></div><button id="monitorRefresh" class="btn" type="button">↻ RUN CHECKS</button></div>
  <div id="healthGrid" class="health-grid"><div class="empty-state">Нажми RUN CHECKS для проверки сервисов.</div></div>
  <div class="surface-card deploy-card"><div class="surface-head"><div><span class="section-kicker">CI / CD</span><h3>Latest deployment</h3></div><span id="deploymentStatus" class="status-pill">UNKNOWN</span></div><div class="deployment-details" id="deploymentDetails">Нет данных о последнем запуске.</div></div>
  <p id="healthMessage" class="message" aria-live="polite"></p>
 </section>
-<section class="section" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list"></div><div class="divider"></div><h2>Добавить администратора</h2>
+<section class="section card" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list"></div><div class="divider"></div><h2>Добавить администратора</h2>
 <form id="createAdminForm"><div class="field"><label for="newUsername">Логин</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="field"><label for="newPassword">Временный пароль</label><input id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message" aria-live="polite"></p></form></section>
-<section class="section hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
-<section class="section hidden content-workspace" id="contentSection">
+<section class="section card hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
+<section class="section card hidden content-workspace" id="contentSection">
  <div class="content-heading"><div><div class="section-kicker">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="sub">Тексты главной, Help и Contacts, переводы, навигация и SEO.</p></div><div class="content-version-box"><label for="contentVersion">MOD VERSION</label><input id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
  <nav class="content-nav" aria-label="Site content sections">
   <button type="button" class="content-nav-button active" data-content-panel="copy"><span>01</span><b>Тексты сайта</b><small>COMING TO THE DIAL</small></button>
@@ -77,11 +77,11 @@
  <div class="content-panel active" data-content-view="copy">
   <div class="content-panel-heading"><div><span class="section-kicker">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="content-count">2 LANGUAGES</span></div>
   <div class="content-locales-grid">
-   <article class="locale-editor" data-locale="en"><div class="locale-editor-head"><div><span class="locale-code">EN</span><div><h4>English</h4><small>Английская версия сайта</small></div></div><span class="locale-state">LANGUAGE 01</span></div>
+   <article class="locale-editor card" data-locale="en"><div class="locale-editor-head"><div><span class="locale-code">EN</span><div><h4>English</h4><small>Английская версия сайта</small></div></div><span class="locale-state">LANGUAGE 01</span></div>
     <div class="field"><label for="enTag">Eyebrow / короткая метка</label><input id="enTag" placeholder="COMING TO THE DIAL"></div><div class="field"><label for="enDescription">Описание блока</label><textarea id="enDescription" rows="3" placeholder="Короткий текст под заголовком…"></textarea></div>
     <div class="items-heading"><div><b>Список пунктов</b><small>Заголовок и статус каждого пункта</small></div><button id="addEnItem" class="btn ghost" type="button">+ Добавить</button></div><div id="enItems" class="content-items"></div>
    </article>
-   <article class="locale-editor" data-locale="ru"><div class="locale-editor-head"><div><span class="locale-code locale-code-ru">RU</span><div><h4>Русский</h4><small>Русская версия сайта</small></div></div><span class="locale-state">LANGUAGE 02</span></div>
+   <article class="locale-editor card" data-locale="ru"><div class="locale-editor-head"><div><span class="locale-code locale-code-ru">RU</span><div><h4>Русский</h4><small>Русская версия сайта</small></div></div><span class="locale-state">LANGUAGE 02</span></div>
     <div class="field"><label for="ruTag">Метка блока</label><input id="ruTag" placeholder="СКОРО В ЭФИРЕ"></div><div class="field"><label for="ruDescription">Описание блока</label><textarea id="ruDescription" rows="3" placeholder="Короткий текст под заголовком…"></textarea></div>
     <div class="items-heading"><div><b>Список пунктов</b><small>Заголовок и статус каждого пункта</small></div><button id="addRuItem" class="btn ghost" type="button">+ Добавить</button></div><div id="ruItems" class="content-items"></div>
    </article>
@@ -94,10 +94,10 @@
  <div class="content-panel hidden" data-content-view="seo">
   <div class="content-panel-heading"><div><span class="section-kicker">SEARCH ENGINE / SOCIAL PREVIEW</span><h3>SEO главной страницы</h3><p>Основные метаданные главной страницы. Для Help и Contacts задаются отдельные SEO-настройки.</p></div></div>
   <div class="seo-grid">
-   <article class="seo-card"><span class="seo-card-kicker">01 / ENGLISH</span><h4>English metadata</h4><div class="field"><label for="metaTitleEn">Page title · EN</label><input id="metaTitleEn" maxlength="180" placeholder="American Truck Radio — Radio stations for ATS"></div><div class="field"><label for="metaDescriptionEn">Meta description · EN</label><textarea id="metaDescriptionEn" maxlength="320" rows="3" placeholder="Describe the website in search results…"></textarea><small class="field-counter" data-counter-for="metaDescriptionEn">0 / 320</small></div></article>
-   <article class="seo-card"><span class="seo-card-kicker">02 / РУССКИЙ</span><h4>Русские метаданные</h4><div class="field"><label for="metaTitleRu">Заголовок страницы · RU</label><input id="metaTitleRu" maxlength="180" placeholder="American Truck Radio — Радиостанции для ATS"></div><div class="field"><label for="metaDescriptionRu">Meta description · RU</label><textarea id="metaDescriptionRu" maxlength="320" rows="3" placeholder="Описание сайта для поисковой выдачи…"></textarea><small class="field-counter" data-counter-for="metaDescriptionRu">0 / 320</small></div></article>
+   <article class="seo-card card"><span class="seo-card-kicker">01 / ENGLISH</span><h4>English metadata</h4><div class="field"><label for="metaTitleEn">Page title · EN</label><input id="metaTitleEn" maxlength="180" placeholder="American Truck Radio — Radio stations for ATS"></div><div class="field"><label for="metaDescriptionEn">Meta description · EN</label><textarea id="metaDescriptionEn" maxlength="320" rows="3" placeholder="Describe the website in search results…"></textarea><small class="field-counter" data-counter-for="metaDescriptionEn">0 / 320</small></div></article>
+   <article class="seo-card card"><span class="seo-card-kicker">02 / РУССКИЙ</span><h4>Русские метаданные</h4><div class="field"><label for="metaTitleRu">Заголовок страницы · RU</label><input id="metaTitleRu" maxlength="180" placeholder="American Truck Radio — Радиостанции для ATS"></div><div class="field"><label for="metaDescriptionRu">Meta description · RU</label><textarea id="metaDescriptionRu" maxlength="320" rows="3" placeholder="Описание сайта для поисковой выдачи…"></textarea><small class="field-counter" data-counter-for="metaDescriptionRu">0 / 320</small></div></article>
   </div>
-  <article class="seo-card seo-technical"><span class="seo-card-kicker">03 / SHARING & BROWSER</span><h4>Технические метаданные</h4><div class="seo-grid seo-grid-technical">
+  <article class="seo-card card seo-technical"><span class="seo-card-kicker">03 / SHARING & BROWSER</span><h4>Технические метаданные</h4><div class="seo-grid seo-grid-technical">
    <div class="field"><label for="metaOgImage">Open Graph image URL</label><input id="metaOgImage" type="url" placeholder="https://example.com/preview.jpg"><small>Изображение предпросмотра при публикации ссылки.</small></div>
    <div class="field"><label for="metaThemeColor">Theme color</label><div class="color-input-row"><input id="metaThemeColor" maxlength="7" placeholder="#18251f"><span class="color-preview" id="themeColorPreview"></span></div><small>Цвет панели браузера на поддерживаемых устройствах.</small></div>
    <div class="field seo-full"><label for="metaKeywords">Keywords</label><textarea id="metaKeywords" maxlength="500" rows="2" placeholder="american truck simulator, radio, stations…"></textarea><small>Meta keywords почти не влияют на ранжирование Google, поле оставлено для совместимости.</small></div>
@@ -121,7 +121,7 @@
  <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
  <div class="content-savebar"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="row"><span id="contentMessage" class="message" aria-live="polite"></span><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT ↗</button></div></div>
 </section>
-<section class="section hidden" id="stationsSection">
+<section class="section card hidden" id="stationsSection">
 <h2>Радиостанции</h2>
 <p class="sub">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
 <div id="catalogValidation" class="message" aria-live="polite" style="display:block;margin-top:12px"></div>
@@ -150,7 +150,7 @@
 <div class="station-savebar"><div><b>Radio stations</b><small>Сохраняются только live_streams.sii и stations.json.</small></div><div class="row"><span id="stationSaveMessage" class="message" aria-live="polite"></span><button id="saveStations" class="btn" type="button">SAVE RADIO STATIONS ↗</button></div></div>
 <p id="editorMessage" class="message" aria-live="polite"></p>
 </section>
-<section class="section hidden" id="auditSection"><div class="section-kicker">SECURITY / ACTIVITY</div><div class="section-title-row"><div><h2>Журнал действий</h2><p class="sub">Подробная история публикаций, изменений и ошибок администрирования.</p></div><button id="reloadAudit" class="btn ghost" type="button">↻ REFRESH LOG</button></div><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Поиск по автору, станции, коммиту, деталям…" aria-label="Поиск по журналу"><select id="auditFilter" aria-label="Фильтр действий"><option value="">Все события</option><option value="site_content_saved">Site content</option><option value="radio_stations_saved">Radio stations</option><option value="site_and_stations_saved">Общее сохранение</option><option value="save_failed">Ошибки сохранения</option><option value="admin_">Управление администраторами</option><option value="password_changed">Пароли</option></select><span id="auditStats" class="muted-mono"></span></div><div id="auditList" class="audit-list"></div></section>
+<section class="section card hidden" id="auditSection"><div class="section-kicker">SECURITY / ACTIVITY</div><div class="section-title-row"><div><h2>Журнал действий</h2><p class="sub">Подробная история публикаций, изменений и ошибок администрирования.</p></div><button id="reloadAudit" class="btn ghost" type="button">↻ REFRESH LOG</button></div><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Поиск по автору, станции, коммиту, деталям…" aria-label="Поиск по журналу"><select id="auditFilter" aria-label="Фильтр действий"><option value="">Все события</option><option value="site_content_saved">Site content</option><option value="radio_stations_saved">Radio stations</option><option value="site_and_stations_saved">Общее сохранение</option><option value="save_failed">Ошибки сохранения</option><option value="admin_">Управление администраторами</option><option value="password_changed">Пароли</option></select><span id="auditStats" class="muted-mono"></span></div><div id="auditList" class="audit-list"></div></section>
 
 </main><div class="footer">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></div>
 <script src="./translations.js"></script>
