@@ -195,7 +195,7 @@ func writeBrowserSiteContent(output string, content siteContent) error {
 	if err != nil {
 		return fmt.Errorf("serialize browser site content: %w", err)
 	}
-	source := "/* Generated from site-content.json by the Go site generator. Do not edit directly. */\\nwindow.SITE_CONTENT = " + string(data) + ";\\n"
+	source := "/* Generated from site-content.json by the Go site generator. Do not edit directly. */\nwindow.SITE_CONTENT = " + string(data) + ";\n"
 	path := filepath.Join(output, "site-content.js")
 	if err := os.WriteFile(path, []byte(source), 0o644); err != nil {
 		return fmt.Errorf("write generated site-content.js: %w", err)
