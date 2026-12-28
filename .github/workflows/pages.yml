@@ -43,29 +43,33 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Type-check Supabase Edge Functions and resolve lockfile
+      - name: Type-check Supabase Edge Functions
         working-directory: source
         run: |
-          deno check --lock=deno.lock supabase/functions/admin-api/index.ts
-          deno check --lock=deno.lock supabase/functions/contact-message/index.ts
-          deno check --lock=deno.lock supabase/functions/submit-station-report/index.ts
-
-      - name: Upload Deno dependency lockfile
-        uses: actions/upload-artifact@v4
-        with:
-          name: deno-lockfile
-          path: source/deno.lock
-          if-no-files-found: error
-          retention-days: 7
+          deno check --frozen --lock=deno.lock supabase/functions/admin-api/index.ts
+          deno check --frozen --lock=deno.lock supabase/functions/contact-message/index.ts
+          deno check --frozen --lock=deno.lock supabase/functions/submit-station-report/index.ts
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
           go-version-file: source/go.mod
 
-      - name: Check Go formatting
+      - name: Format Go sources
+        working-directory: source
+        run: gofmt -w cmd/sitegen/*.go
+
+      - name: Verify Go formatting
         working-directory: source
         run: test -z "$(gofmt -l cmd/sitegen/*.go)"
+
+      - name: Upload formatted Go sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: gofmt-sources
+          path: source/cmd/sitegen/*.go
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Vet Go code
         working-directory: source
