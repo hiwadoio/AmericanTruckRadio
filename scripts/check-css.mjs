@@ -82,6 +82,7 @@ function validateCSS(path) {
     fail(`${path}: unclosed "${opening.char}" at offset ${opening.index}`);
   }
   if (!source.trim()) fail(`${path}: stylesheet is empty`);
+  const redundantDeclarations = checkRedundantDeclarations(path, source);
   const important = (source.match(/!important\b/gi) || []).length;
   if (important > importantBudget[path]) {
     fail(`${path}: !important count increased from baseline ${importantBudget[path]} to ${important}`);
