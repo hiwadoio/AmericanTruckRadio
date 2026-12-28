@@ -36,11 +36,11 @@ for (const path of ["help/", "contacts/", "admin/"]) {
 if (!byPath.get("help/").body.includes('data-i18n="help.heroTitle"')) throw new Error("Help page translation hooks are missing.");
 if (!byPath.get("contacts/").body.includes('data-site-href="telegram"')) throw new Error("Contacts page editable link hooks are missing.");
 if (!byPath.get("admin/").body.includes('id="pageTranslationsEditor"')) throw new Error("Admin page translation editor is missing.");
-if (!byPath.get("admin/").body.includes("@tabler/core@1.8.6") || !byPath.get("admin/").body.includes("navbar-vertical")) throw new Error("Tabler admin framework or navigation structure is missing.");
+if (!byPath.get("admin/").body.includes("@tabler/core@1.8.6") || !byPath.get("admin/").body.includes("page-wrapper") || !byPath.get("admin/").body.includes("navbar-vertical") || !byPath.get("admin/").body.includes("nav-link-title")) throw new Error("Native Tabler page layout or vertical navigation is missing.");
 const deployedAdminJS = byPath.get("web/admin/admin.js").body;
 const deployedAdminCSS = byPath.get("web/admin/admin.css").body;
 if (!deployedAdminJS.includes('fetchJSON("./stations.json?health=') || deployedAdminJS.includes('fetchJSON("../stations.json?health=')) throw new Error("Admin health checks do not use the GitHub Pages project base path.");
-if (!deployedAdminCSS.includes("--atr-primary:#315d50") || !deployedAdminCSS.includes(".field>label") || !deployedAdminCSS.includes("input:focus")) throw new Error("The Tabler-based admin design system or field controls are missing from the deployed stylesheet.");
+if (!deployedAdminCSS.includes("--tblr-primary:#315d50") || !deployedAdminCSS.includes(".navbar-vertical.navbar-dark") || !deployedAdminCSS.includes("prefers-reduced-motion")) throw new Error("The native Tabler brand integration or accessibility layer is missing from the deployed stylesheet.");
 const catalog = JSON.parse(byPath.get("stations.json").body);
 if (!Array.isArray(catalog) || catalog.length === 0) throw new Error("Station catalog is empty or invalid.");
 const siteContentScript = byPath.get("site-content.js").body;
