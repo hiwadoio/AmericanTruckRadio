@@ -107,10 +107,19 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Check out smoke-test script
-        uses: actions/checkout@v4
+      - name: Download smoke-test source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p smoke-source
+          curl --fail --location --retry 3 \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            --output "${RUNNER_TEMP}/smoke-source.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/smoke-source.tar.gz" --strip-components=1 -C smoke-source
 
       - name: Smoke-test deployed GitHub Pages
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
-        run: node scripts/smoke-test-deployment.mjs "$SITE_URL"
+        run: node smoke-source/scripts/smoke-test-deployment.mjs "$SITE_URL"
