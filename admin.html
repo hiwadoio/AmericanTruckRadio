@@ -256,6 +256,7 @@ document.querySelectorAll("[data-tab-jump]").forEach(b=>b.addEventListener("clic
 $("overviewRefresh").addEventListener("click",loadOverview);
 $("monitorRefresh").addEventListener("click",loadHealth);
 let lastHealth=null;
+async function fetchJSON(url){const response=await fetch(url,{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});if(!response.ok)throw new Error("HTTP "+response.status);return await response.json()}
 function statusLabel(status){return status==="online"?"OPERATIONAL":status==="degraded"?"DEGRADED":status==="warning"?"IN PROGRESS":status==="offline"?"OFFLINE":"UNKNOWN"}
 function serviceNode(service){
  const card=document.createElement("article");card.className="service-row";
@@ -285,10 +286,10 @@ async function loadHealth(){
  const checks=await Promise.allSettled([
   call("me"),
   fetch("https://hiwadoio.github.io/AmericanTruckRadio/?health="+Date.now(),{cache:"no-store"}),
-  fetch("https://api.github.com/repos/hiwadoio/AmericanTruckRadio",{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}}),
-  fetch("https://api.github.com/repos/hiwadoio/AmericanTruckRadio/actions/runs?per_page=1",{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}}),
-  fetch("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/stations.json",{cache:"no-store"}),
-  fetch("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/site-content.json",{cache:"no-store"}),
+  fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio"),
+  fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio/actions/runs?per_page=1"),
+  fetchJSON("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/stations.json"),
+  fetchJSON("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/site-content.json"),
   call("audit_list"),
   role==="super_admin"?call("list_admins"):Promise.resolve(null)
  ]);
@@ -299,10 +300,10 @@ async function loadHealth(){
   {id:"pages",name:"GitHub Pages",status:ok(1)?"online":"offline",detail:ok(1)?"Сайт отвечает · HTTP "+value(1).status+".":(checks[1].reason?.message||"Сайт недоступен.")},
   {id:"github",name:"GitHub API",status:ok(2)?"online":"offline",detail:ok(2)?"Репозиторий доступен · "+(value(2).default_branch||"main")+".":(checks[2].reason?.message||"GitHub API недоступен.")},
   {id:"actions",name:"GitHub Actions",status:ok(3)?(value(3).workflow_runs?.[0]?.status==="completed"&&value(3).workflow_runs?.[0]?.conclusion==="success"?"online":value(3).workflow_runs?.[0]?.status==="completed"?"degraded":"warning"):"unknown",detail:ok(3)&&value(3).workflow_runs?.[0]?"Последний запуск #"+value(3).workflow_runs[0].run_number+" · "+(value(3).workflow_runs[0].conclusion||value(3).workflow_runs[0].status)+".":"Не удалось получить статус workflow."},
-  {id:"catalog",name:"Station catalog",status:ok(4)&&Array.isArray(value(4).json)? "online":"offline",detail:ok(4)&&Array.isArray(value(4).json)?value(4).json.length+" записей в опубликованном stations.json.":"Каталог не прочитан или имеет неверный формат."},
+  {id:"catalog",name:"Station catalog",status:ok(4)&&Array.isArray(value(4))? "online":"offline",detail:ok(4)&&Array.isArray(value(4))?value(4).length+" записей в опубликованном stations.json.":"Каталог не прочитан или имеет неверный формат."},
   {id:"content",name:"Site content",status:ok(5)&&value(5).version?"online":"offline",detail:ok(5)&&value(5).version?"Контент сайта доступен · версия "+value(5).version+".":"Не удалось прочитать site-content.json."}
  ];
- lastHealth={services,checkedAt:new Date().toISOString(),workflow:ok(3)?value(3).workflow_runs?.[0]||null:null,stationCount:ok(4)&&Array.isArray(value(4).json)?value(4).json.length:null,version:ok(5)?value(5).version:null,adminCount:ok(7)&&value(7)?.admins?value(7).admins.length:null,logs:ok(6)?value(6).logs||[]:[]};
+ lastHealth={services,checkedAt:new Date().toISOString(),workflow:ok(3)?value(3).workflow_runs?.[0]||null:null,stationCount:ok(4)&&Array.isArray(value(4))?value(4).length:null,version:ok(5)?value(5).version:null,adminCount:ok(7)&&value(7)?.admins?value(7).admins.length:null,logs:ok(6)?value(6).logs||[]:[]};
  renderServices($("healthGrid"),services);
  const overview=$("overviewServices");if(overview)renderServices(overview,services.slice(0,4));
  $("overviewChecked").textContent="CHECKED "+new Date(lastHealth.checkedAt).toLocaleTimeString();
