@@ -205,8 +205,16 @@ function renderStationFilters(){
  $("stationCount").textContent=stationRows.length+" STATIONS · LIVE_STREAMS.SII";
  const list=$("stationEditor");list.replaceChildren();
  const filtered=stationRows.map((s,i)=>({...s,index:i})).filter(s=>(!lang||s.language===lang)&&(!genre||s.genre===genre)&&(!search||[s.name,s.url,s.genre,s.language].join(" ").toLowerCase().includes(search)));
+ const pages=Math.max(1,Math.ceil(filtered.length/STATIONS_PER_PAGE));stationPage=Math.min(stationPage,pages-1);
+ const pager=$("stationPagination");pager.replaceChildren();
+ if(filtered.length>STATIONS_PER_PAGE){
+  const prev=document.createElement("button");prev.className="btn ghost";prev.type="button";prev.textContent="← НАЗАД";prev.disabled=stationPage===0;prev.addEventListener("click",()=>{stationPage--;renderStationFilters();$("stationEditor").scrollIntoView({behavior:"smooth",block:"start"})});
+  const info=document.createElement("span");info.className="page-info";info.textContent="СТРАНИЦА "+(stationPage+1)+" / "+pages+" · "+filtered.length+" СТАНЦИЙ";
+  const next=document.createElement("button");next.className="btn ghost";next.type="button";next.textContent="ДАЛЕЕ →";next.disabled=stationPage>=pages-1;next.addEventListener("click",()=>{stationPage++;renderStationFilters();$("stationEditor").scrollIntoView({behavior:"smooth",block:"start"})});
+  pager.append(prev,info,next);
+ }
  if(!filtered.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="Ничего не найдено. Измени фильтры или добавь станцию.";list.append(empty);return}
- filtered.forEach(s=>{
+ filtered.slice(stationPage*STATIONS_PER_PAGE,(stationPage+1)*STATIONS_PER_PAGE).forEach(s=>{
   const card=document.createElement("article");card.className="station-card";
   const info=document.createElement("div"),name=document.createElement("strong");name.textContent=s.name;const meta=document.createElement("div");meta.className="station-meta";meta.textContent=[s.genre,s.language,s.bitrate+" kbps"].join(" · ");const url=document.createElement("span");url.className="station-url";url.textContent=s.url;info.append(name,meta,url);
   const actions=document.createElement("div");actions.className="station-actions";
