@@ -96,7 +96,7 @@ func build(source, output string) error {
 	if err != nil {
 		return err
 	}
-	content, err := loadSiteContent(filepath.Join(sourceAbs, "site-content.js"))
+	content, err := loadSiteContent(filepath.Join(sourceAbs, "site-content.json"))
 	if err != nil {
 		return err
 	}
