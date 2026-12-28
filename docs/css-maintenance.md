@@ -5,7 +5,7 @@
 The Go site generator publishes the shared public stylesheets in this order:
 
 1. `styles.css` — foundational tokens, layout, and component defaults.
-2. `styles-refinements.css` — accumulated visual refinements for the public site. Its source order is currently part of the design and must be preserved.
+2. `styles-refinements.css` — public-site refinement layer. It now has a numbered component/intent index, but its sections deliberately remain in historical cascade order; later sections override earlier ones. The section headings are organizational only and do not change CSS behavior.
 3. `styles-pages.css` — Help/Contacts page styles and the shared accessible header navigation.
 
 The admin panel loads `web/admin/admin.css` independently. It is not part of the public stylesheet cascade.
@@ -29,7 +29,7 @@ It also enforces a non-increasing `!important` budget based on the current basel
 | Stylesheet | Current ceiling |
 | --- | ---: |
 | `styles.css` | 4 |
-| `styles-refinements.css` | 1,406 |
+| `styles-refinements.css` | 1,405 |
 | `styles-pages.css` | 69 |
 | `web/admin/admin.css` | 33 |
 
@@ -37,4 +37,8 @@ The ceilings should only be lowered after deliberate cleanup. Do not raise them 
 
 ## Refactoring approach
 
-The refinement stylesheet contains historical design iterations that still participate in the cascade. A repeated selector is not automatically dead code: an earlier rule can still provide properties that later rules do not override, or affect a different media query/state. Remove or consolidate rules only after comparing the full selector, media context, specificity, and intervening cascade.
+The refinement stylesheet contains historical design iterations that still participate in the cascade. Its numbered headings make the major areas discoverable without changing their source order. A repeated selector is not automatically dead code: an earlier rule can still provide properties that later rules do not override, or affect a different media query/state. Remove or consolidate rules only after comparing the full selector, media context, specificity, and intervening cascade.
+
+## Current refactoring boundary
+
+The latest organization pass changed comments only; the CSS declarations and their order are byte-for-byte equivalent after comments are stripped. This is intentional: the stylesheet has accumulated multiple competing header, brand, station-row, and player treatments, and collapsing them without browser-level computed-style checks would risk regressions. The next semantic pass should consolidate one component at a time with visual checks at desktop, tablet, and mobile breakpoints.
