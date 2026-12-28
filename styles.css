@@ -1324,3 +1324,23 @@ altcha-widget{
 }
 .mainnav>a:not(.nav-workshop){padding-top:7px!important;padding-bottom:7px!important}
 .mainnav>button{margin:0!important}
+
+
+/* Home uses the same type scale, spacing and arrow treatment as Help and Contacts. */
+.mainnav>a.nav-home{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ min-height:31px!important;padding:7px 9px!important;border:1px solid transparent!important;border-radius:5px!important;
+ background:transparent!important;box-shadow:none!important;color:#68746a!important;
+ font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;text-transform:uppercase!important;
+ white-space:nowrap!important;text-decoration:none!important;
+}
+.mainnav>a.nav-home::after{
+ content:"↗"!important;position:static!important;display:inline-block!important;width:auto!important;height:auto!important;
+ margin-left:1px!important;padding:0!important;background:none!important;transform:none!important;
+ color:inherit!important;font:700 11px/1 "Manrope",sans-serif!important;opacity:.8!important;
+}
+.mainnav>a.nav-home:hover{
+ background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;box-shadow:none!important;text-decoration:none!important;
+}
+.mainnav>a.nav-home:focus-visible{outline:2px solid #a8b49f!important;outline-offset:2px!important}
+@media(max-width:1100px){.mainnav>a.nav-home{display:inline-flex!important;padding:7px 7px!important;font-size:8px!important}}
