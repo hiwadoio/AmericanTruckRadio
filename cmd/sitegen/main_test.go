@@ -28,7 +28,9 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 		if name == "site-content.json" {
 			body = `{"version":"v1.0.0","coming":{"en":{"tag":"IN THE WORKS","description":"English coming soon","items":[{"title":"New country stations","status":"Under review"}]},"ru":{"tag":"В РАБОТЕ","description":"Скоро","items":[{"title":"Новые станции","status":"На проверке"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
 		}
-		if err := os.WriteFile(filepath.Join(source, name), []byte(body), 0o644); err != nil {
+		path := filepath.Join(source, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { t.Fatal(err) }
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -49,7 +51,20 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 			t.Errorf("%s does not use the editable SEO description", name)
 		}
 	}
-	for _,route:=range []string{"help/index.html","contacts/index.html","admin/index.html"}{if _,err:=os.Stat(filepath.Join(output,route));err!=nil{t.Errorf("clean route %s missing: %v",route,err)}}
+	for _, route := range []string{"help/index.html", "contacts/index.html", "admin/index.html"} {
+		if _, err := os.Stat(filepath.Join(output, route)); err != nil { t.Errorf("clean route %s missing: %v", route, err) }
+	}
+	adminPage, err := os.ReadFile(filepath.Join(output, "admin", "index.html"))
+	if err != nil { t.Fatal(err) }
+	adminHTML := string(adminPage)
+	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="./web/admin/admin.css"`, `src="./web/admin/admin.js"`, `id="loginForm"`, `data-tab="overview"`} {
+		if !strings.Contains(adminHTML, expected) { t.Errorf("generated admin page missing %q", expected) }
+	}
+	if strings.Contains(adminHTML, "<style") || strings.Contains(adminHTML, "<script>") { t.Error("admin page still contains inline CSS or JavaScript") }
+	if _, err := os.Stat(filepath.Join(output, "admin.html")); !os.IsNotExist(err) { t.Error("legacy root admin.html should not be published") }
+	for _, asset := range []string{"web/admin/admin.css", "web/admin/admin.js"} {
+		if _, err := os.Stat(filepath.Join(output, asset)); err != nil { t.Errorf("admin asset %s missing: %v", asset, err) }
+	}
 for _,route:=range []string{"help/index.html","contacts/index.html"}{p,err:=os.ReadFile(filepath.Join(output,route));if err!=nil{t.Fatal(err)};if !strings.Contains(string(p),`id="issueModal"`){t.Errorf("%s missing issue modal",route)};if !strings.Contains(string(p),`<base href="/AmericanTruckRadio/">`){t.Errorf("%s missing base href",route)}}
 index, err := os.ReadFile(filepath.Join(output, "index.html"))
 	if err != nil {
@@ -85,7 +100,7 @@ index, err := os.ReadFile(filepath.Join(output, "index.html"))
 	if catalog.StationCount != 1 || catalog.CountryCount != 1 || len(catalog.Genres) != 1 || catalog.Genres[0] != "Rock" {
 		t.Fatalf("unexpected generated catalog metadata: %#v", catalog)
 	}
-	for _, name := range []string{"admin.html", "live_streams.sii", "stations.json", "site-content.json", "site-content.js", "station-catalog.json"} {
+	for _, name := range []string{"live_streams.sii", "stations.json", "site-content.json", "site-content.js", "station-catalog.json", "web/admin/admin.css", "web/admin/admin.js"} {
 		if _, err := os.Stat(filepath.Join(output, name)); err != nil {
 			t.Errorf("%s was not copied: %v", name, err)
 		}

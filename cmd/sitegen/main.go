@@ -19,7 +19,8 @@ import (
 var pageTemplates embed.FS
 
 var siteFiles = []string{
-	"admin.html",
+	"web/admin/admin.css",
+	"web/admin/admin.js",
 	"stations.json",
 	"styles.css",
 	"app.js",
@@ -168,7 +169,7 @@ func build(source, output string) error {
 		return err
 	}
 
-	fmt.Printf("Built GitHub Pages site: %d stations, %d copied assets + 3 Go-rendered pages -> %s\n", len(stations), len(siteFiles), outputAbs)
+	fmt.Printf("Built GitHub Pages site: %d stations, %d copied assets + 4 Go-rendered pages -> %s\n", len(stations), len(siteFiles), outputAbs)
 	return nil
 }
 
@@ -349,6 +350,7 @@ func renderPages(output string, content siteContent, stationCount int) error {
 		{output:"index.html", template:"index.html", data:pageData{Title:data.Title, Description:data.Description, Keywords:data.Keywords, ThemeColor:data.ThemeColor, OGImage:data.OGImage, StationCount:stationCount, Navigation:navigation, Version:content.Version, Coming:content.Coming["en"], IsHome:true}},
 		{output:"help/index.html", template:"help.html", data:data},
 		{output:"contacts/index.html", template:"contacts.html", data:data},
+		{output:"admin/index.html", template:"admin.html", data:data},
 		{output:"help.html", template:"help.html", data:data},
 		{output:"contacts.html", template:"contacts.html", data:data},
 	}
@@ -362,13 +364,7 @@ func renderPages(output string, content siteContent, stationCount int) error {
 		if err != nil { return fmt.Errorf("render page %s: %w", item.output, err) }
 		if closeErr != nil { return fmt.Errorf("close page %s: %w", item.output, closeErr) }
 	}
-	adminBytes, err := os.ReadFile(filepath.Join(output, "admin.html"))
-	if err != nil { return fmt.Errorf("read admin page: %w", err) }
-	adminHTML := strings.Replace(string(adminBytes), "<head>", "<head>\n<base href=\"/AmericanTruckRadio/\">", 1)
-	adminRoute := filepath.Join(output, "admin", "index.html")
-	if err := os.MkdirAll(filepath.Dir(adminRoute), 0o755); err != nil { return fmt.Errorf("create admin route: %w", err) }
-	if err := os.WriteFile(adminRoute, []byte(adminHTML), 0o644); err != nil { return fmt.Errorf("publish clean admin route: %w", err) }
-	fmt.Println("Rendered clean routes /, /help/, /contacts/, /admin/; legacy .html aliases retained")
+	fmt.Println("Rendered clean routes /, /help/, /contacts/, /admin/")
 	return nil
 }
 
