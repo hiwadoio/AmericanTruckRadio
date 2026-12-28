@@ -15,15 +15,33 @@ window.ATR_applySiteSettings = function(language) {
   setMeta('meta[property="og:description"]',"content",description,"og:description","property");
   setMeta('meta[property="og:type"]',"content","website","og:type","property");
   setMeta('meta[property="og:image"]',"content",m.ogImage,"og:image","property");
-  const nav=document.querySelector(".mainnav");if(!nav||!Array.isArray(data.navigation))return;
+
+  const nav=document.querySelector(".mainnav");
+  if(!nav||!Array.isArray(data.navigation))return;
   const home=!!document.querySelector(".hero")||location.pathname.endsWith("/index.html")||location.pathname.endsWith("/");
   nav.replaceChildren();
   data.navigation.filter(item=>item&&item.visible!==false).forEach(item=>{
+    const isHome=item.id==="home";
     const action=item.kind==="request"||item.kind==="broken";
     const el=document.createElement(action&&home?"button":"a");
-    if(action&&home){el.type="button";el.dataset.openIssue=item.kind;}else el.href=item.href||"./index.html#directory";
+    if(action&&home){el.type="button";el.dataset.openIssue=item.kind;}
+    else el.href=isHome?"./index.html":(item.href||"./index.html");
     if(item.external){el.target="_blank";el.rel="noopener";}
     if(item.style)el.classList.add(item.style);
-    el.textContent=(lang==="ru"?item.ru:item.en)||"";nav.append(el);
+
+    const label=(lang==="ru"?item.ru:item.en)||"";
+    if(isHome){
+      el.classList.add("nav-home");
+      const text=document.createElement("span");
+      text.textContent=label;
+      const arrow=document.createElement("span");
+      arrow.className="nav-home-arrow";
+      arrow.setAttribute("aria-hidden","true");
+      arrow.textContent="↗";
+      el.append(text,arrow);
+    }else{
+      el.textContent=label;
+    }
+    nav.append(el);
   });
 };
