@@ -50,3 +50,4 @@ The Pages workflow checks browser JavaScript syntax, type-checks all Edge Functi
 - `site-runtime.js` applies translations and editable SEO metadata. Editable navigation labels and SEO metadata remain in `site-content.json` because they are managed by the admin editor.
 
 The Pages workflow also runs `scripts/check-translations.mjs`. It verifies EN/RU dictionary parity and checks every localized template key, including placeholders, before publishing.
+
