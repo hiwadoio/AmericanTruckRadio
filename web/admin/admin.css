@@ -709,3 +709,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--atr-orange);width:16px
  .admin-item{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Fix dashboard grid: sidebar must span the save bar and active content rows. */
+@media (min-width: 901px){
+  .dash>.tabs{grid-column:1;grid-row:2 / span 2;align-self:stretch;}
+  .dash>.global-savebar{grid-column:2;grid-row:2;align-self:start;}
+  .dash>.section{grid-column:2;grid-row:3;align-self:start;}
+}
