@@ -773,3 +773,30 @@ body { font-size: 15px; line-height: 1.6; }
 .content-nav-button small { font-size: 9px; }
 
 /* Deployment trigger: complete refined admin layout bundle. */
+
+
+/* ATR ADMIN — keep the Home link's complete hover border visible */
+.top {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+.top a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  line-height: 1.25;
+  margin: 1px 1px 2px;
+  transform: none !important;
+  outline: 1px solid transparent;
+  outline-offset: 0;
+}
+.top a:hover,
+.top a:focus-visible {
+  border-bottom-color: var(--atr-orange) !important;
+  outline-color: #df7540;
+}
