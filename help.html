@@ -15,7 +15,7 @@
 </header>
 <main class="info-page">
 <section class="info-hero"><div class="info-kicker">AMERICAN TRUCK RADIO · SUPPORT</div>
-<h1 data-en="HELP & <span>GUIDE</span>" data-ru="ПОМОЩЬ И <span>ИНСТРУКЦИИ</span>">HELP & <span>GUIDE</span></h1>
+<h1 data-html="true" data-en="HELP & <span>GUIDE</span>" data-ru="ПОМОЩЬ И <span>ИНСТРУКЦИИ</span>">HELP & <span>GUIDE</span></h1>
 <p data-en="Everything you need to get the radio running in American Truck Simulator, report a problem or suggest a new station." data-ru="Всё необходимое для работы радио в American Truck Simulator: установка, сообщения о проблемах и предложения новых станций.">Everything you need to get the radio running in American Truck Simulator, report a problem or suggest a new station.</p></section>
 <div class="info-grid">
 <article class="info-card"><div class="info-index">01 / ABOUT</div><h2 data-en="About the mod" data-ru="О моде">About the mod</h2>
@@ -43,7 +43,7 @@
 </div></main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-en="INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE" data-ru="НЕЗАВИСИМЫЙ ФАНАТСКИЙ ПРОЕКТ · НЕ СВЯЗАН С SCS SOFTWARE ИЛИ VALVE">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
 <script>
 (()=>{const saved=(()=>{try{return localStorage.getItem("atr-lang")==="ru"?"ru":"en"}catch{return"en"}})();
-function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-ru]").forEach(el=>{el.textContent=el.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));try{localStorage.setItem("atr-lang",lang)}catch{}}
+function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-ru]").forEach(el=>{if(el.dataset.html==="true")el.innerHTML=el.dataset[lang];else el.textContent=el.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));try{localStorage.setItem("atr-lang",lang)}catch{}}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));setLang(saved);})();
 </script>
 </body></html>
