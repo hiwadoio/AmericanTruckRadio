@@ -36,34 +36,25 @@
  </div>
 </div>
 <div id="dashboard" class="page d-none">
- <aside class="navbar navbar-vertical navbar-expand-lg" aria-label="Admin navigation">
-  <div class="container-fluid">
-   <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-   <h1 class="navbar-brand navbar-brand-autodark"><a href="./" class="text-reset text-decoration-none">American Truck Radio</a></h1>
-   <div class="navbar-nav flex-row d-lg-none"><a class="nav-link" href="./" aria-label="Back to website">↗</a></div>
-   <div class="collapse navbar-collapse" id="sidebar-menu">
-    <ul class="navbar-nav pt-lg-3"><li class="nav-section"><span class="nav-section-title">OVERVIEW</span></li><li class="nav-item"><button type="button" class="nav-link active" data-tab="overview"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6"/></svg></span><span class="nav-link-title">Overview</span></button></li>
-<li class="nav-section"><span class="nav-section-title">OPERATIONS</span></li><li class="nav-item"><button type="button" class="nav-link" data-tab="monitoring"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg></span><span class="nav-link-title">Service monitoring</span></button></li>
-<li class="nav-section"><span class="nav-section-title">MANAGEMENT</span></li><li class="nav-item"><button type="button" class="nav-link" data-tab="admins"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 8v6M17 11h6"/></svg></span><span class="nav-link-title">Users & access</span></button></li><li class="nav-item"><button type="button" class="nav-link" data-tab="content"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-link-title">Site content</span></button></li><li class="nav-item"><button type="button" class="nav-link" data-tab="stations"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0M12 12v8M9 20h6"/></svg></span><span class="nav-link-title">Radio stations</span></button></li>
-<li class="nav-section"><span class="nav-section-title">SYSTEM</span></li><li class="nav-item"><button type="button" class="nav-link" data-tab="audit"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M12 7v5l3 2"/></svg></span><span class="nav-link-title">Activity log</span></button></li><li class="nav-item"><button type="button" class="nav-link" data-tab="password"><span class="nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 1 1 8 0v4"/></svg></span><span class="nav-link-title">Security</span></button></li></ul>
-   </div>
-   <div class="navbar-footer">
-    <div class="d-flex align-items-center p-3">
-     <span class="avatar avatar-sm bg-primary-lt text-primary">ATR</span>
-     <div class="ms-2"><div class="fw-semibold">ATR Admin</div><div class="text-secondary small">Administration</div></div>
-    </div>
-   </div>
-  </div>
- </aside>
  <div class="page-wrapper">
   <header class="navbar navbar-expand-md d-print-none">
    <div class="container-xl">
-    <div class="navbar-nav flex-row order-md-last align-items-center gap-3">
-     <a class="nav-link" href="./">Back to website <span aria-hidden="true">↗</span></a>
-     <div class="nav-item"><button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Sign out</button></div>
-    </div>
-    <div class="navbar-nav flex-row">
-     <div class="nav-item"><span class="navbar-brand mb-0 h1">American Truck Radio <span class="text-secondary">/ Admin</span></span></div>
+    <a class="navbar-brand navbar-brand-autodark" href="./">American Truck Radio <span class="text-secondary fw-normal">/ Admin</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#admin-navbar" aria-controls="admin-navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="admin-navbar">
+     <div class="navbar-nav me-auto">
+      <button type="button" class="nav-link active" data-tab="overview">Overview</button>
+      <button type="button" class="nav-link" data-tab="monitoring">Service monitoring</button>
+      <button type="button" class="nav-link" data-tab="admins">Users &amp; access</button>
+      <button type="button" class="nav-link" data-tab="content">Site content</button>
+      <button type="button" class="nav-link" data-tab="stations">Radio stations</button>
+      <button type="button" class="nav-link" data-tab="audit">Activity log</button>
+      <button type="button" class="nav-link" data-tab="password">Security</button>
+     </div>
+     <div class="navbar-nav flex-row align-items-center gap-3">
+      <a class="nav-link" href="./">Back to website <span aria-hidden="true">↗</span></a>
+      <button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Sign out</button>
+     </div>
     </div>
    </div>
   </header>
@@ -81,7 +72,7 @@
     </div>
    </div>
    <div class="page-body"><div class="container-xl">
-<div class="global-savebar card card-body mb-3"><div><span class="savebar-mark"></span><div><b>Публикация изменений</b><small id="globalSaveHint">Общее сохранение объединяет Site content, переводы и Radio stations в один Git-коммит.</small></div></div><div class="global-save-actions"><span id="globalSaveMessage" class="message small" aria-live="polite"></span><button id="saveAll" class="btn btn-primary" type="button">SAVE ALL CHANGES ↗</button></div></div>
+<div class="card card-body mb-3"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><div class="d-flex align-items-start gap-3"><span class="avatar bg-primary-lt text-primary"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span><div><div class="fw-semibold">Публикация изменений</div><div id="globalSaveHint" class="text-secondary small">Общее сохранение объединяет Site content, переводы и Radio stations в один Git-коммит.</div></div></div><div class="d-flex align-items-center gap-2 flex-wrap"><span id="globalSaveMessage" class="message small" aria-live="polite"></span><button id="saveAll" class="btn btn-primary" type="button">SAVE ALL CHANGES ↗</button></div></div></div>
 <section class="section card card-body mb-3 overview-section" id="overviewSection">
  <div class="page-pretitle">CONTROL ROOM / OVERVIEW</div>
  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><h2>Operations overview</h2><p class="text-secondary small">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn btn-outline-secondary" type="button">↻ REFRESH</button></div>
@@ -108,12 +99,12 @@
 <section class="section card card-body mb-3 d-none" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="mb-3 "><label class="form-label" for="changePassword">Новый пароль</label><input class="form-control" id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="mb-3 "><label class="form-label" for="changePassword2">Повтор пароля</label><input class="form-control" id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn btn-primary" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message small" aria-live="polite"></p></form></section>
 <section class="section card mb-3 d-none content-workspace" id="contentSection"><div class="card-header">
  <div class="content-heading d-flex justify-content-between align-items-start flex-wrap gap-3"><div><div class="page-pretitle">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="text-secondary small">Тексты главной, Help и Contacts, переводы, навигация и SEO.</p></div><div class="content-version-box"><label class="form-label" for="contentVersion">MOD VERSION</label><input class="form-control" id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
- <nav class="content-nav nav nav-tabs card-header-tabs" aria-label="Site content sections">
-  <button type="button" class="content-nav-button nav-link active" data-content-panel="copy"><span>01</span><b>Тексты сайта</b><small>COMING TO THE DIAL</small></button>
-  <button type="button" class="content-nav-button nav-link" data-content-panel="navigation"><span>02</span><b>Навигация</b><small>HEADER MENU</small></button>
-  <button type="button" class="content-nav-button nav-link" data-content-panel="seo"><span>03</span><b>SEO и метаданные</b><small>SEARCH / SOCIAL</small></button>
-  <button type="button" class="content-nav-button nav-link" data-content-panel="pages"><span>04</span><b>Help & Contacts</b><small>PAGE CONTENT / EN · RU</small></button>
-  <button type="button" class="content-nav-button nav-link" data-content-panel="translations"><span>05</span><b>Интерфейс</b><small>TRANSLATION DICTIONARY</small></button>
+ <nav class="nav nav-tabs card-header-tabs flex-wrap gap-1" aria-label="Site content sections">
+  <button type="button" class="nav-link active d-flex flex-column align-items-start gap-1 text-start" data-content-panel="copy"><span class="badge bg-primary-lt text-primary">01</span><span class="fw-semibold">Тексты сайта</span><span class="text-secondary small">COMING TO THE DIAL</span></button>
+  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start" data-content-panel="navigation"><span class="badge bg-secondary-lt text-secondary">02</span><span class="fw-semibold">Навигация</span><span class="text-secondary small">HEADER MENU</span></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="seo"><span class="badge bg-secondary-lt text-secondary">03</span><span class="fw-semibold">SEO и метаданные</span><span class="text-secondary small">SEARCH / SOCIAL</span></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="pages"><span class="badge bg-secondary-lt text-secondary">04</span><span class="fw-semibold">Help &amp; Contacts</span><span class="text-secondary small">PAGE CONTENT / EN · RU</span></button>
+  <button type="button" class="content-nav-button nav-link" data-content-panel="translations"><span class="badge bg-secondary-lt text-secondary">05</span><span class="fw-semibold">Интерфейс</span><span class="text-secondary small">TRANSLATION DICTIONARY</span></button>
  </nav></div><div class="card-body">
  <div class="content-panel" data-content-view="copy">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="badge bg-secondary-lt text-secondary">2 LANGUAGES</span></div>
@@ -147,8 +138,8 @@
  <div class="content-panel d-none" data-content-view="pages">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">PAGE CONTENT / LOCALIZATION</span><h3>Тексты страниц Help и Contacts</h3><p>Изменения сразу попадают в обе языковые версии. HTML разрешён только в заголовках и ограничен тегом span.</p></div><span class="badge bg-secondary-lt text-secondary">2 PAGES · EN / RU</span></div>
   <div class="page-editor-toolbar d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-   <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn ghost active" data-page-select="help">HELP</button><button type="button" class="btn btn-outline-secondary" data-page-select="contacts">CONTACTS</button></div>
-   <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn ghost active" data-page-locale="en">ENGLISH</button><button type="button" class="btn btn-outline-secondary" data-page-locale="ru">РУССКИЙ</button></div>
+   <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn btn-outline-primary active" data-page-select="help">HELP</button><button type="button" class="btn btn-outline-secondary" data-page-select="contacts">CONTACTS</button></div>
+   <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn btn-outline-primary active" data-page-locale="en">ENGLISH</button><button type="button" class="btn btn-outline-secondary" data-page-locale="ru">РУССКИЙ</button></div>
   </div>
   <div id="pageTranslationsEditor" class="page-translations-editor d-grid gap-3"></div>
   <article class="seo-card page-seo-card card card-body col-12 mt-3"><span class="text-secondary small text-uppercase mb-2">PAGE SEO / SEARCH & SOCIAL</span><h4>SEO выбранной страницы</h4><p class="seo-help">Эти значения переопределяют общие SEO-настройки только для выбранной страницы.</p><div id="pageSeoEditor" class="seo-grid row row-cards"></div></article>
@@ -160,14 +151,14 @@
  </div>
  <textarea id="translationContent" class="d-none" aria-hidden="true" tabindex="-1"></textarea>
  <textarea id="siteContent" class="d-none" aria-hidden="true" tabindex="-1"></textarea>
- <div class="content-savebar card card-body mt-3"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="d-flex align-items-center gap-2 flex-wrap"><span id="contentMessage" class="message small" aria-live="polite"></span><button id="saveContent" class="btn btn-primary" type="button">SAVE SITE CONTENT ↗</button></div></div>
+ <div class="card card-body mt-3"><div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"><div><div class="fw-semibold">Site content</div><div class="text-secondary small">Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</div></div><div class="d-flex align-items-center gap-2 flex-wrap"><span id="contentMessage" class="message small" aria-live="polite"></span><button id="saveContent" class="btn btn-primary" type="button">SAVE SITE CONTENT ↗</button></div></div>
 </div></section>
 <section class="section card card-body mb-3 d-none" id="stationsSection">
 <h2>Радиостанции</h2>
 <p class="text-secondary small">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
-<div id="catalogValidation" class="message small" aria-live="polite" class="mt-3"></div>
+<div id="catalogValidation" class="message small mt-3" aria-live="polite"></div>
 <textarea id="stationsSource" class="d-none" aria-hidden="true" tabindex="-1"></textarea>
-<div class="d-flex align-items-center gap-2 flex-wrap" class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><span id="stationCount" class="page-pretitle">LOADING STATIONS</span><div class="d-flex align-items-center gap-2 flex-wrap"><button id="reloadEditor" class="btn btn-outline-secondary" type="button">RELOAD FROM GITHUB</button><button id="validateCatalog" class="btn btn-outline-secondary" type="button">CHECK CATALOG</button><button id="addStation" class="btn btn-primary" type="button">+ ADD STATION</button></div></div>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><span id="stationCount" class="page-pretitle">LOADING STATIONS</span><div class="d-flex align-items-center gap-2 flex-wrap"><button id="reloadEditor" class="btn btn-outline-secondary" type="button">RELOAD FROM GITHUB</button><button id="validateCatalog" class="btn btn-outline-secondary" type="button">CHECK CATALOG</button><button id="addStation" class="btn btn-primary" type="button">+ ADD STATION</button></div></div>
 <div class="station-tools row g-2 mb-3">
  <input class="form-control" id="stationSearch" type="search" placeholder="Поиск по названию, URL, жанру…" aria-label="Поиск станций">
  <select class="form-select" id="stationLanguage" aria-label="Фильтр по языку"><option value="">Все языки</option></select>
@@ -175,7 +166,7 @@
 </div>
 <div id="stationEditor" class="station-list d-grid gap-2"></div><div id="stationPagination" class="station-pagination d-flex flex-wrap gap-2 mt-3"></div>
 <div id="stationFormWrap" class="station-form card card-body mt-3 d-none">
- <div class="d-flex align-items-center gap-2 flex-wrap" class="d-flex justify-content-between align-items-center flex-wrap gap-2"><h3 id="stationFormTitle">Новая станция</h3><button id="cancelStation" class="btn btn-outline-secondary" type="button">CANCEL</button></div>
+ <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><h3 id="stationFormTitle">Новая станция</h3><button id="cancelStation" class="btn btn-outline-secondary" type="button">CANCEL</button></div>
  <form id="stationForm">
   <div class="station-fields row g-3">
    <div class="mb-3 col-12"><label class="form-label" for="stUrl">Потоковый URL</label><input class="form-control" id="stUrl" type="url" required placeholder="https://stream.example.com/live"></div>
