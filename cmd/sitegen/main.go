@@ -165,6 +165,10 @@ func build(source, output string) error {
 		}
 	}
 
+	if err := copyStaticAssets(filepath.Join(sourceAbs, "assets"), filepath.Join(outputAbs, "assets")); err != nil {
+		return fmt.Errorf("publish static assets: %w", err)
+	}
+
 	if err := writeBrowserSiteContent(outputAbs, content); err != nil {
 		return err
 	}
@@ -388,6 +392,46 @@ func templateParse() (*template.Template, error) {
 		return nil, fmt.Errorf("parse page templates: %w", err)
 	}
 	return tmpl, nil
+}
+
+
+func copyStaticAssets(source, destination string) error {
+	info, err := os.Lstat(source)
+	if os.IsNotExist(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("assets path must be a real directory")
+	}
+
+	return filepath.WalkDir(source, func(path string, entry os.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if entry.Type()&os.ModeSymlink != 0 {
+			return fmt.Errorf("symbolic links are not allowed in assets: %s", path)
+		}
+
+		relative, err := filepath.Rel(source, path)
+		if err != nil {
+			return err
+		}
+		if relative == "." {
+			return os.MkdirAll(destination, 0o755)
+		}
+
+		target := filepath.Join(destination, relative)
+		if entry.IsDir() {
+			return os.MkdirAll(target, 0o755)
+		}
+		if !entry.Type().IsRegular() {
+			return fmt.Errorf("unsupported asset file type: %s", path)
+		}
+		return copyFile(path, target)
+	})
 }
 
 func copyFile(source, destination string) error {
