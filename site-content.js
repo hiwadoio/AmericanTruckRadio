@@ -1,6 +1,6 @@
-/* Site-editable content: managed from the American Truck Radio admin panel. */
+/* Generated from site-content.json by the Go site generator. Do not edit directly. */
 window.SITE_CONTENT = {
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "coming": {
     "en": {
       "tag": "IN THE WORKS",
