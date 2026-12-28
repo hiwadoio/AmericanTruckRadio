@@ -33,7 +33,12 @@ if (!byPath.get("").body.includes("American Truck Radio")) throw new Error("Home
 for (const path of ["help/", "contacts/", "admin/"]) {
   if (!byPath.get(path).body.includes("<html")) throw new Error("Expected HTML document at " + path);
 }
+if (!byPath.get("help/").body.includes('data-i18n="help.heroTitle"')) throw new Error("Help page translation hooks are missing.");
+if (!byPath.get("contacts/").body.includes('data-site-href="telegram"')) throw new Error("Contacts page editable link hooks are missing.");
+if (!byPath.get("admin/").body.includes('id="pageTranslationsEditor"')) throw new Error("Admin page translation editor is missing.");
 const catalog = JSON.parse(byPath.get("stations.json").body);
 if (!Array.isArray(catalog) || catalog.length === 0) throw new Error("Station catalog is empty or invalid.");
-if (!byPath.get("site-content.js").body.includes("SITE_CONTENT")) throw new Error("Generated site content is missing.");
+const siteContentScript = byPath.get("site-content.js").body;
+if (!siteContentScript.includes("SITE_CONTENT")) throw new Error("Generated site content is missing.");
+if (!siteContentScript.includes('"pages"') || !siteContentScript.includes('"contactLinks"')) throw new Error("CMS-managed page translations or contact links are missing from the published content.");
 console.log("GitHub Pages smoke test passed: " + results.length + " URLs, " + catalog.length + " stations.");
