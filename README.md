@@ -64,6 +64,7 @@ node --check app.js
 node --check issue-form.js
 node --check site-runtime.js
 node --check web/admin/admin.js
+node scripts/check-translations.mjs
 deno check --no-lock supabase/functions/admin-api/index.ts
 deno check --no-lock supabase/functions/contact-message/index.ts
 deno check --no-lock supabase/functions/submit-station-report/index.ts

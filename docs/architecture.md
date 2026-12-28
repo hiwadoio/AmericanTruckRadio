@@ -48,3 +48,5 @@ The Pages workflow checks browser JavaScript syntax, type-checks all Edge Functi
 - Templates load these stylesheets in that order to preserve the existing cascade.
 - `translations.js` is the shared EN/RU dictionary for the homepage, Help, Contacts and forms. The homepage uses `data-t`, `data-thtml`, and `data-ph`; static page and form copy uses namespaced `data-i18n` and `data-i18n-placeholder` keys.
 - `site-runtime.js` applies translations and editable SEO metadata. Editable navigation labels and SEO metadata remain in `site-content.json` because they are managed by the admin editor.
+
+The Pages workflow also runs `scripts/check-translations.mjs`. It verifies EN/RU dictionary parity and checks every localized template key, including placeholders, before publishing.
