@@ -166,8 +166,9 @@ async function loadAdmins(){try{const data=await call("list_admins");$("adminLis
 const DRAFT_KEY="atr-admin-draft-v2";
 let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, activePage="help", activePageLocale="en", pageContentState={}, pageMetaState={}, editableExtras={navigation:[],meta:{},contactLinks:{}};
 const STATIONS_PER_PAGE=20;
-function setContentPanel(name){document.querySelectorAll("[data-content-panel]").forEach(b=>b.classList.toggle("active",b.dataset.contentPanel===name));document.querySelectorAll("[data-content-view]").forEach(p=>{const active=p.dataset.contentView===name;p.classList.toggle("d-none",!active);p.classList.toggle("active",active)})}
-document.querySelectorAll("[data-content-panel]").forEach(b=>b.addEventListener("click",()=>setContentPanel(b.dataset.contentPanel)));
+function setContentPanel(name){const panels=[...document.querySelectorAll("[data-content-panel]")];const views=[...document.querySelectorAll("[data-content-view]")];if(!panels.some(button=>button.dataset.contentPanel===name))return;panels.forEach(button=>{const active=button.dataset.contentPanel===name;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));button.tabIndex=active?0:-1});views.forEach(panel=>{const active=panel.dataset.contentView===name;panel.classList.toggle("d-none",!active);panel.classList.toggle("active",active);panel.hidden=!active})}
+document.addEventListener("click",event=>{const button=event.target.closest("[data-content-panel]");if(!button)return;event.preventDefault();setContentPanel(button.dataset.contentPanel)});
+setContentPanel("copy");
 
 let translationState=JSON.parse(JSON.stringify(window.ATR_I18N||{}));
 const editableTranslationNamespaces=["issueModal","issueForm","contactForm"];
