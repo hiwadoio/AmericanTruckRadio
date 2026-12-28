@@ -44,3 +44,5 @@ Scheduled health checks download their source archive through the GitHub API and
 - No database migration or additional server is required; publishing remains a GitHub commit followed by the Pages workflow.
 
 Help and Contacts translations are versioned together with the site content in Git.
+
+The admin stylesheet bundle is built from ordered source modules and checked in CI.
