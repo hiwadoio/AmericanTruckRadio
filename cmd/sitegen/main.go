@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -36,6 +37,14 @@ type station struct {
 	Language    string `json:"language"`
 	Bitrate     string `json:"bitrate"`
 	Country     string `json:"country"`
+}
+
+type stationCatalog struct {
+	Stations     []station `json:"stations"`
+	Countries    []string  `json:"countries"`
+	Genres       []string  `json:"genres"`
+	StationCount int       `json:"stationCount"`
+	CountryCount int       `json:"countryCount"`
 }
 
 type siteContent struct {
@@ -126,6 +135,9 @@ func build(source, output string) error {
 	if err := writeBrowserSiteContent(outputAbs, content); err != nil {
 		return err
 	}
+	if err := writeStationCatalog(outputAbs, stations); err != nil {
+		return err
+	}
 
 	if err := renderPages(outputAbs, content.Meta, len(stations)); err != nil {
 		return err
@@ -169,6 +181,50 @@ func loadStations(path string) ([]station, error) {
 
 	fmt.Printf("Validated stations.json: %d stations\n", len(stations))
 	return stations, nil
+}
+
+func buildStationCatalog(stations []station) stationCatalog {
+	countries := make(map[string]struct{})
+	genres := make(map[string]struct{})
+	for _, item := range stations {
+		if country := strings.TrimSpace(item.Country); country != "" {
+			countries[country] = struct{}{}
+		}
+		for _, rawGenre := range strings.Split(item.Genre, ",") {
+			if genre := strings.TrimSpace(rawGenre); genre != "" {
+				genres[genre] = struct{}{}
+			}
+		}
+	}
+
+	countryList := make([]string, 0, len(countries))
+	for country := range countries {
+		countryList = append(countryList, country)
+	}
+	genreList := make([]string, 0, len(genres))
+	for genre := range genres {
+		genreList = append(genreList, genre)
+	}
+	sort.Strings(countryList)
+	sort.Strings(genreList)
+
+	return stationCatalog{
+		Stations: stations, Countries: countryList, Genres: genreList,
+		StationCount: len(stations), CountryCount: len(countryList),
+	}
+}
+
+func writeStationCatalog(output string, stations []station) error {
+	data, err := json.MarshalIndent(buildStationCatalog(stations), "", "  ")
+	if err != nil {
+		return fmt.Errorf("serialize station catalog: %w", err)
+	}
+	path := filepath.Join(output, "station-catalog.json")
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		return fmt.Errorf("write generated station-catalog.json: %w", err)
+	}
+	fmt.Printf("Generated station-catalog.json: %d stations, %d countries\n", len(stations), len(buildStationCatalog(stations).Countries))
+	return nil
 }
 
 func loadSiteContent(path string) (siteContent, error) {
