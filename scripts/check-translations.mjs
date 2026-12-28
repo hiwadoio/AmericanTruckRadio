@@ -38,16 +38,16 @@ for(const key of ["steam","github","telegram"])if(links[key])try{const url=new U
 const pages=[["homepage","cmd/sitegen/templates/index.html"],["help","cmd/sitegen/templates/help.html"],["contacts","cmd/sitegen/templates/contacts.html"],["issue form","cmd/sitegen/templates/issue-form.html"]];
 for(const [label,path] of pages){
  const html=await readFile(path,"utf8");
- for(const match of html.matchAll(/data-i18n="([^"]+)"/g)){referenced.add(match[1]);for(const language of ["en","ru"]){const value=lookup(match[1],language);if(typeof value!=="string"||!value.trim())errors.push(`${label}: missing ${language} key ${match[1]}`)}checked++}
- for(const match of html.matchAll(/data-i18n-placeholder="([^"]+)"/g)){referenced.add(match[1]);for(const language of ["en","ru"]){const value=lookup(match[1],language);if(typeof value!=="string"||!value.trim())errors.push(`${label}: missing ${language} placeholder ${match[1]}`)}checked++}
+ for(const match of html.matchAll(/data-i18n="([^"]+)"/g)){if(!match[1].includes("."))referenced.add(match[1]);for(const language of ["en","ru"]){const value=lookup(match[1],language);if(typeof value!=="string"||!value.trim())errors.push(`${label}: missing ${language} key ${match[1]}`)}checked++}
+ for(const match of html.matchAll(/data-i18n-placeholder="([^"]+)"/g)){if(!match[1].includes("."))referenced.add(match[1]);for(const language of ["en","ru"]){const value=lookup(match[1],language);if(typeof value!=="string"||!value.trim())errors.push(`${label}: missing ${language} placeholder ${match[1]}`)}checked++}
  if(["help","contacts","issue form"].includes(label)&&/data-en=|data-ru=/.test(html))errors.push(`${label}: legacy inline translations remain in the template`);
 }
 const homepage=await readFile("cmd/sitegen/templates/index.html","utf8");
-for(const match of homepage.matchAll(/data-(?:t|thtml|ph)="([^"]+)"/g)){referenced.add(match[1]);for(const language of ["en","ru"]){const value=catalog[language]?.[match[1]];if(typeof value!=="string"||!value.trim())errors.push(`homepage: missing ${language} key ${match[1]}`)}checked++}
+for(const match of homepage.matchAll(/data-(?:t|thtml|ph)="([^"]+)"/g)){if(!match[1].includes("."))referenced.add(match[1]);for(const language of ["en","ru"]){const value=catalog[language]?.[match[1]];if(typeof value!=="string"||!value.trim())errors.push(`homepage: missing ${language} key ${match[1]}`)}checked++}
 const app=await readFile("web/scripts/app.js","utf8");
 for(const match of app.matchAll(/\bt\(\s*["'`]([^"'`]+)["'`]\s*\)/g))referenced.add(match[1]);
 referenced.add("countryNames");
-for(const key of referenced)for(const language of ["en","ru"])if(typeof catalog[language]?.[key]!=="string"&&!catalog[language]?.[key]||key!=="countryNames"&&typeof catalog[language]?.[key]!=="string")errors.push(`runtime reference missing ${language} common.${key}`);
+for(const key of referenced)for(const language of ["en","ru"])if(key==="countryNames"){if(!catalog[language]?.countryNames||typeof catalog[language].countryNames!=="object")errors.push(`runtime reference missing ${language} common.countryNames`)}else if(typeof catalog[language]?.[key]!=="string"||!catalog[language][key].trim())errors.push(`runtime reference missing ${language} common.${key}`);
 const commonKeys=Object.keys(catalog.en??{}),unused=commonKeys.filter(key=>!referenced.has(key));
 if(unused.length)warnings.push(`Potentially unused common keys (review manually): ${unused.join(", ")}`);
 const total=commonKeys.length,complete=commonKeys.filter(key=>typeof catalog.en[key]==="string"&&catalog.en[key].trim()&&typeof catalog.ru[key]==="string"&&catalog.ru[key].trim()).length;
