@@ -9,6 +9,29 @@
 <style>
 :root{--ink:#18231e;--ink2:#25352d;--pine:#31473b;--cream:#e9e4d6;--paper:#f4f0e5;--muted:#778076;--orange:#e8793d;--line:#c4c0b1;--white:#fffdf6}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.55 Manrope,sans-serif}.shell{width:min(1050px,92vw);margin:auto}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #aaa997}.brand{font:700 20px/.95 Oswald,sans-serif;letter-spacing:.04em}.brand span{color:var(--orange)}.top a{font:10px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#69766b;text-decoration:none}.main{max-width:680px;margin:64px auto}.eyebrow{font:10px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#8a8d7f;text-transform:uppercase}.heading{font:600 clamp(36px,6vw,54px)/.95 Oswald,sans-serif;margin:12px 0 10px;text-transform:uppercase}.sub{color:#68746b;font-size:12px;margin:0 0 26px}.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:0 15px 40px #0b130f12}.panel h2{font:600 25px/1 Oswald,sans-serif;text-transform:uppercase;margin:0 0 20px}.field{display:grid;gap:6px;margin:14px 0}.field label{font:10px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#69766b;text-transform:uppercase}.field input,.field textarea{width:100%;padding:13px 14px;border:1px solid #c4c0b1;background:#fffdf6;color:var(--ink);outline:0;font:13px Manrope,sans-serif}.field textarea{resize:vertical;min-height:180px;font:12px/1.55 "IBM Plex Mono",monospace;tab-size:2}.field input:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 2px #e8793d22}.hint{font-size:10px;color:#8a8d7f}.btn{border:0;background:var(--orange);color:white;padding:13px 18px;font:700 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:var(--ink2)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.message{font-size:11px;color:#9a4c2c;margin:12px 0 0;min-height:18px}.message.ok{color:#3e7650}.hidden{display:none!important}.dash{max-width:950px;margin:44px auto 80px}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid var(--line);background:transparent;color:#657168;padding:9px 12px;font:10px "IBM Plex Mono",monospace;cursor:pointer}.tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}.section{background:var(--paper);border:1px solid var(--line);padding:24px;margin:12px 0}.section h2{font:600 23px Oswald,sans-serif;text-transform:uppercase;margin:0 0 17px}.admin-list{display:grid;gap:8px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#e9e4d6;border:1px solid #d1ccbd}.admin-item strong{font-size:12px}.admin-item small{display:block;color:#7b8378;font:9px "IBM Plex Mono",monospace;margin-top:3px}.status{font:9px "IBM Plex Mono",monospace;color:#5a805f}.status.off{color:#a34e31}.divider{height:1px;background:var(--line);margin:22px 0}.danger{color:#a34e31}.footer{font:9px "IBM Plex Mono",monospace;color:#8a8d7f;text-align:center;margin:35px 0}@media(max-width:600px){.main{margin:35px auto}.dash{margin:28px auto}.dashhead{align-items:flex-start}.admin-item{align-items:flex-start}.section{padding:18px}}
+
+.station-tools{display:grid;grid-template-columns:minmax(180px,1fr) 150px 170px;gap:8px;margin:14px 0}
+.station-tools input,.station-tools select{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:12px Manrope,sans-serif}
+.station-list{display:grid;gap:8px}
+.station-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;background:#e9e4d6;border:1px solid #d1ccbd}
+.station-card strong{display:block;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.station-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px;color:#778076;font:9px "IBM Plex Mono",monospace}
+.station-url{display:block;margin-top:4px;color:#8a8d7f;font:10px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.station-actions{display:flex;gap:6px}
+.station-actions .btn{padding:9px 11px}
+.station-form{margin-top:16px;padding:18px;border:1px solid var(--orange);background:#f8f4e9}
+.station-form h3{margin:0;font:600 20px Oswald,sans-serif;text-transform:uppercase}
+.station-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.station-fields .wide{grid-column:1/-1}
+.station-fields .field input{padding:11px}
+.empty-state{padding:25px;text-align:center;color:#778076;border:1px dashed var(--line);font-size:12px}
+.audit-list{display:grid;gap:7px;margin-bottom:15px}
+.audit-item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 12px;background:#e9e4d6;border:1px solid #d1ccbd}
+.audit-item time{font:10px "IBM Plex Mono",monospace;color:#778076}
+.audit-item strong{font-size:11px}.audit-item small{display:block;color:#778076;font-size:10px}
+.dirty-indicator{font:10px "IBM Plex Mono",monospace;color:#a34e31;margin-top:5px}
+@media(max-width:650px){.station-tools{grid-template-columns:1fr 1fr}.station-tools input{grid-column:1/-1}.station-card{grid-template-columns:1fr}.station-actions{justify-content:flex-end}.station-fields{grid-template-columns:1fr}.station-fields .wide{grid-column:auto}.audit-item{grid-template-columns:1fr;gap:3px}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -32,13 +55,38 @@
 </form></section>
 </main>
 <main id="dashboard" class="dash hidden">
-<div class="dashhead"><div><div class="eyebrow">CONTROL ROOM / AUTHENTICATED</div><h1 class="heading">DASHBOARD</h1><p class="sub" id="whoami"></p></div><button id="logout" class="btn ghost">SIGN OUT</button></div>
-<div class="tabs"><button class="tab active" data-tab="admins">ADMIN USERS</button><button class="tab" data-tab="password">PASSWORD</button><button class="tab" data-tab="content">SITE CONTENT</button><button class="tab" data-tab="stations">STATIONS</button></div>
+<div class="dashhead"><div><div class="eyebrow">CONTROL ROOM / AUTHENTICATED</div><h1 class="heading">DASHBOARD</h1><p class="sub" id="whoami"></p><div id="dirtyIndicator" class="dirty-indicator" aria-live="polite"></div></div><button id="logout" class="btn ghost">SIGN OUT</button></div>
+<div class="tabs"><button class="tab active" data-tab="admins">ADMIN USERS</button><button class="tab" data-tab="password">PASSWORD</button><button class="tab" data-tab="content">SITE CONTENT</button><button class="tab" data-tab="stations">STATIONS</button><button class="tab" data-tab="audit">ACTIVITY LOG</button></div>
 <section class="section" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list"></div><div class="divider"></div><h2>Добавить администратора</h2>
 <form id="createAdminForm"><div class="field"><label for="newUsername">Логин</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="field"><label for="newPassword">Временный пароль</label><input id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message" aria-live="polite"></p></form></section>
 <section class="section hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
 <section class="section hidden" id="contentSection"><h2>Контент сайта</h2><p class="sub">Изменяй версию мода и содержимое Coming to the Dial отдельно для английской и русской версий. Формат — JSON.</p><div class="field"><label for="siteContent">SITE CONTENT JSON</label><textarea id="siteContent" spellcheck="false" rows="22"></textarea><span class="hint">Структура: version → coming → en/ru → tag, description, items[{title,status}]. Не удаляй обязательные поля.</span></div><div class="row"><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT</button><span id="contentMessage" class="message" aria-live="polite"></span></div></section>
-<section class="section hidden" id="stationsSection"><h2>Радиостанции</h2><p class="sub">Редактируй исходный список SII. При сохранении stations.json будет сгенерирован автоматически, индексы и количество записей пересчитаются.</p><div class="row" style="justify-content:space-between;margin-bottom:10px"><span id="stationCount" class="eyebrow">LOADING STATIONS</span><button id="reloadEditor" class="btn ghost" type="button">RELOAD FROM GITHUB</button></div><div class="field"><label for="stationsSource">LIVE_STREAMS.SII</label><textarea id="stationsSource" spellcheck="false" rows="28"></textarea><span class="hint">Одна запись stream_data на строку, шесть полей через |: URL | Name | Genre | Language | Bitrate | Flag.</span></div><div class="row"><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES</button><span id="editorMessage" class="message" aria-live="polite"></span></div></section>
+<section class="section hidden" id="stationsSection">
+<h2>Радиостанции</h2>
+<p class="sub">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
+<div class="row" style="justify-content:space-between;margin-bottom:12px"><span id="stationCount" class="eyebrow">LOADING STATIONS</span><div class="row"><button id="reloadEditor" class="btn ghost" type="button">RELOAD FROM GITHUB</button><button id="addStation" class="btn" type="button">+ ADD STATION</button></div></div>
+<div class="station-tools">
+ <input id="stationSearch" type="search" placeholder="Поиск по названию, URL, жанру…" aria-label="Поиск станций">
+ <select id="stationLanguage" aria-label="Фильтр по языку"><option value="">Все языки</option></select>
+ <select id="stationGenre" aria-label="Фильтр по жанру"><option value="">Все жанры</option></select>
+</div>
+<div id="stationEditor" class="station-list"></div>
+<div id="stationFormWrap" class="station-form hidden">
+ <div class="row" style="justify-content:space-between"><h3 id="stationFormTitle">Новая станция</h3><button id="cancelStation" class="btn ghost" type="button">CANCEL</button></div>
+ <form id="stationForm">
+  <div class="station-fields">
+   <div class="field wide"><label for="stUrl">Потоковый URL</label><input id="stUrl" type="url" required placeholder="https://stream.example.com/live"></div>
+   <div class="field"><label for="stName">Название (как в игре)</label><input id="stName" required maxlength="180" placeholder="Station Name [Country]"></div>
+   <div class="field"><label for="stGenre">Жанр</label><input id="stGenre" required maxlength="80" placeholder="Rock"></div>
+   <div class="field"><label for="stLanguage">Язык (ISO 639-1)</label><input id="stLanguage" required minlength="2" maxlength="2" pattern="[A-Z]{2}" value="EN" placeholder="EN"></div>
+   <div class="field"><label for="stBitrate">Битрейт (kbps)</label><input id="stBitrate" type="number" min="1" max="9999" required value="128"></div>
+   <div class="field"><label for="stFlag">Flag</label><input id="stFlag" type="number" min="0" max="999999" required value="0"></div>
+  </div>
+  <div class="row"><button class="btn" type="submit">SAVE STATION</button><span id="stationFormMessage" class="message"></span></div>
+ </form>
+</div>
+<div class="row" style="margin-top:18px"><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES</button><span id="editorMessage" class="message" aria-live="polite"></span></div>
+<section class="section hidden" id="auditSection"><h2>Журнал действий</h2><p class="sub">Последние 100 операций администраторов.</p><div id="auditList" class="audit-list"></div><button id="reloadAudit" class="btn ghost" type="button">REFRESH LOG</button></section>
 </main><div class="footer">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></div>
 <script>
 (()=>{"use strict";
@@ -49,17 +97,110 @@ let token=sessionStorage.getItem("atr-admin-token")||"",role="";
 async function call(action,data={},auth=true){const headers={"Content-Type":"application/json","apikey":KEY};if(auth&&token)headers.Authorization="Bearer "+token;const res=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});const out=await res.json().catch(()=>({error:"Invalid server response"}));if(!res.ok)throw new Error(out.error||"Request failed");return out}
 function message(id,text,ok=false){$(id).textContent=text;$(id).classList.toggle("ok",ok)}
 function showAuth(which){$("authView").classList.remove("hidden");$("dashboard").classList.add("hidden");$("setupPanel").classList.toggle("hidden",which!=="setup");$("loginPanel").classList.toggle("hidden",which!=="login")}
-function showDashboard(user){$("authView").classList.add("hidden");$("dashboard").classList.remove("hidden");role=user.role;$("whoami").textContent=user.username+" · "+(user.role==="super_admin"?"SUPER ADMIN":"ADMIN");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("hidden",role!=="super_admin"&&b.dataset.tab==="admins"));$("adminsSection").classList.toggle("hidden",role!=="super_admin");loadEditor();if(role==="super_admin")loadAdmins();else switchTab("password")}
-function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["admins","password","content","stations"].forEach(x=>$(x+"Section").classList.toggle("hidden",x!==name));}
+function showDashboard(user){$("authView").classList.add("hidden");$("dashboard").classList.remove("hidden");role=user.role;$("whoami").textContent=user.username+" · "+(user.role==="super_admin"?"SUPER ADMIN":"ADMIN");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("hidden",role!=="super_admin"&&b.dataset.tab==="admins"));$("adminsSection").classList.toggle("hidden",role!=="super_admin");loadEditor();if(role==="super_admin")loadAdmins();switchTab(role==="super_admin"?"admins":"password")}
+function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["admins","password","content","stations","audit"].forEach(x=>$(x+"Section").classList.toggle("hidden",x!==name));if(name==="audit")loadAudit();}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
-async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
+async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
+
+const DRAFT_KEY="atr-admin-draft-v2";
+let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null;
+function currentEditorState(){return {sii:$("stationsSource")?.value||"",site:$("siteContent")?.value||""}}
+function editorDirty(){const now=currentEditorState();return !!serverSnapshot&&(now.sii!==serverSnapshot.sii||now.site!==serverSnapshot.site)}
+function updateDirty(){
+ const dirty=editorDirty();$("dirtyIndicator").textContent=dirty?"● UNSAVED CHANGES":"";
+ if(dirty)saveDraftSoon();
+}
+function saveDraftSoon(){
+ clearTimeout(draftTimer);draftTimer=setTimeout(()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify({...currentEditorState(),savedAt:Date.now()}))}catch{}},350);
+}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY)}catch{}}
+function recoverDraft(){
+ let draft;try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null")}catch{}
+ if(!draft||!draft.savedAt||Date.now()-draft.savedAt>7*24*60*60*1000)return;
+ if(draft.sii===serverSnapshot.sii&&draft.site===serverSnapshot.site){clearDraft();return}
+ if(confirm("Найден локальный черновик от "+new Date(draft.savedAt).toLocaleString()+". Восстановить несохранённые изменения?")){
+  if(typeof draft.sii==="string")$("stationsSource").value=draft.sii;
+  if(typeof draft.site==="string")$("siteContent").value=draft.site;
+ }
+}
+window.addEventListener("beforeunload",e=>{if(editorDirty()){e.preventDefault();e.returnValue=""}});
+$("stationsSource").addEventListener("input",updateDirty);
+$("siteContent").addEventListener("input",updateDirty);
+function parseStations(source){
+ const rx=/^\s*stream_data\[(\d+)\]:\s*"((?:\\\\.|[^"\\\\])*)"\s*$/gm, out=[];let m;
+ while((m=rx.exec(source))!==null){const p=m[2].replace(/\\\\(["\\\\])/g,"$1").split("|");if(p.length!==6)throw new Error("Ошибка формата записи stream_data["+m[1]+"].");out.push({url:p[0],name:p[1],genre:p[2],language:p[3],bitrate:p[4],flag:p[5]})}
+ if(!out.length)throw new Error("В live_streams.sii не найдены станции.");
+ return out;
+}
+function rebuildSii(rows){
+ if(!rows.length)throw new Error("Нельзя сохранить пустой список станций.");
+ const src=$("stationsSource").value, lines=src.split(/\r?\n/), output=[];
+ for(const line of lines){
+  if(/^\s*stream_data:\s*\d+\s*$/.test(line))output.push(line.replace(/:\s*\d+/,": "+rows.length));
+  else if(/^\s*stream_data\[\d+\]:/.test(line))continue;
+  else output.push(line);
+ }
+ const at=output.findIndex(x=>/^\s*stream_data:\s*\d+\s*$/.test(x));
+ if(at<0)throw new Error("Не найдена строка stream_data: N.");
+ const encoded=rows.map((s,i)=>{
+  const fields=[s.url,s.name,s.genre,s.language,s.bitrate,s.flag].map(x=>String(x).trim());
+  if(!/^https?:\/\//i.test(fields[0]))throw new Error("Некорректный URL станции: "+fields[1]);
+  if(!fields[1]||!fields[2]||!/^[A-Z]{2}$/.test(fields[3])||!/^\d{1,4}$/.test(fields[4])||!/^\d+$/.test(fields[5]))throw new Error("Проверь поля станции: "+(fields[1]||"без названия"));
+  return ' stream_data['+i+']: "'+fields.join("|").replace(/(["\\\\])/g,"\\\\$1")+'"';
+ });
+ if(new Set(rows.map(x=>x.url.trim())).size!==rows.length)throw new Error("Найдены повторяющиеся URL потоков.");
+ output.splice(at+1,0,...encoded);$("stationsSource").value=output.join("\n");updateDirty();
+}
+function renderStationFilters(){
+ const lang=$("stationLanguage").value,genre=$("stationGenre").value,search=$("stationSearch").value.trim().toLowerCase();
+ const langs=[...new Set(stationRows.map(x=>x.language))].sort(),genres=[...new Set(stationRows.map(x=>x.genre))].sort();
+ const fill=(id,items,all)=>{const el=$(id),v=el.value;el.replaceChildren(new Option(all,""));items.forEach(x=>el.add(new Option(x,x)));el.value=items.includes(v)?v:""};
+ fill("stationLanguage",langs,"Все языки");fill("stationGenre",genres,"Все жанры");
+ $("stationCount").textContent=stationRows.length+" STATIONS · LIVE_STREAMS.SII";
+ const list=$("stationEditor");list.replaceChildren();
+ const filtered=stationRows.map((s,i)=>({...s,index:i})).filter(s=>(!lang||s.language===lang)&&(!genre||s.genre===genre)&&(!search||[s.name,s.url,s.genre,s.language].join(" ").toLowerCase().includes(search)));
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="Ничего не найдено. Измени фильтры или добавь станцию.";list.append(empty);return}
+ filtered.forEach(s=>{
+  const card=document.createElement("article");card.className="station-card";
+  const info=document.createElement("div"),name=document.createElement("strong");name.textContent=s.name;const meta=document.createElement("div");meta.className="station-meta";meta.textContent=[s.genre,s.language,s.bitrate+" kbps"].join(" · ");const url=document.createElement("span");url.className="station-url";url.textContent=s.url;info.append(name,meta,url);
+  const actions=document.createElement("div");actions.className="station-actions";
+  const edit=document.createElement("button");edit.className="btn ghost";edit.type="button";edit.textContent="EDIT";edit.addEventListener("click",()=>openStationForm(s.index));
+  const del=document.createElement("button");del.className="btn ghost danger";del.type="button";del.textContent="DELETE";del.addEventListener("click",()=>{if(!confirm("Удалить станцию «"+s.name+"»? Изменение вступит в силу после SAVE ALL CHANGES."))return;stationRows.splice(s.index,1);rebuildSii(stationRows);stationRows=parseStations($("stationsSource").value);renderStationFilters();$("stationFormWrap").classList.add("hidden")});
+  actions.append(edit,del);card.append(info,actions);list.append(card);
+ });
+}
+function openStationForm(index=-1){
+ editingStation=index;const s=index>=0?stationRows[index]:{url:"",name:"",genre:"",language:"EN",bitrate:"128",flag:"0"};
+ $("stationFormTitle").textContent=index>=0?"Редактировать станцию":"Добавить станцию";
+ [["stUrl","url"],["stName","name"],["stGenre","genre"],["stLanguage","language"],["stBitrate","bitrate"],["stFlag","flag"]].forEach(([id,key])=>$(id).value=s[key]);
+ $("stationFormMessage").textContent="";$("stationFormWrap").classList.remove("hidden");$("stationFormWrap").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("addStation").addEventListener("click",()=>openStationForm());
+$("cancelStation").addEventListener("click",()=>$("stationFormWrap").classList.add("hidden"));
+$("stationSearch").addEventListener("input",renderStationFilters);
+$("stationLanguage").addEventListener("change",renderStationFilters);
+$("stationGenre").addEventListener("change",renderStationFilters);
+$("stationForm").addEventListener("submit",e=>{
+ e.preventDefault();const row={url:$("stUrl").value.trim(),name:$("stName").value.trim(),genre:$("stGenre").value.trim(),language:$("stLanguage").value.trim().toUpperCase(),bitrate:$("stBitrate").value.trim(),flag:$("stFlag").value.trim()};
+ const next=stationRows.slice();if(editingStation>=0)next[editingStation]=row;else next.push(row);
+ try{rebuildSii(next);stationRows=parseStations($("stationsSource").value);renderStationFilters();$("stationFormWrap").classList.add("hidden");message("editorMessage","Изменения станции подготовлены. Нажми SAVE ALL CHANGES для публикации.",true)}catch(err){message("stationFormMessage",err.message)}
+});
+async function loadAudit(){
+ $("auditList").textContent="Загружаю журнал…";
+ try{const out=await call("audit_list");const list=$("auditList");list.replaceChildren();
+  if(!out.logs.length){list.textContent="Записей пока нет.";return}
+  out.logs.forEach(item=>{const row=document.createElement("div");row.className="audit-item";const time=document.createElement("time");time.textContent=new Date(item.created_at).toLocaleString();const info=document.createElement("div");const title=document.createElement("strong");title.textContent=item.label;const sub=document.createElement("small");sub.textContent=(item.actor||"Неизвестный администратор")+(item.target_username?" → "+item.target_username:"");info.append(title,sub);row.append(time,info);list.append(row)});
+ }catch(e){$("auditList").textContent=e.message}
+}
+$("reloadAudit").addEventListener("click",loadAudit);
+
 $("setupForm").addEventListener("submit",async e=>{e.preventDefault();message("setupMessage","");if($("setupPassword").value!==$("setupPassword2").value)return message("setupMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{const out=await call("bootstrap",{token:$("setupToken").value,username:$("setupUsername").value,password:$("setupPassword").value},false);if(out.access_token){token=out.access_token;sessionStorage.setItem("atr-admin-token",token);showDashboard(out.user)}else{message("setupMessage",out.message||"Администратор создан. Теперь войди.",true);showAuth("login")}}catch(err){message("setupMessage",err.message)}finally{btn.disabled=false}});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const btn=e.submitter;btn.disabled=true;try{const out=await call("login",{username:$("loginUsername").value,password:$("loginPassword").value},false);token=out.access_token;sessionStorage.setItem("atr-admin-token",token);showDashboard(out.user)}catch(err){message("loginMessage",err.message)}finally{btn.disabled=false}});
 $("logout").addEventListener("click",()=>{token="";sessionStorage.removeItem("atr-admin-token");showAuth("login")});
-async function loadEditor(){message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");$("stationsSource").value=data.live_streams_sii;$("siteContent").value=JSON.stringify(data.site_content,null,2);$("stationCount").textContent=data.station_count+" STATIONS · LIVE_STREAMS.SII";message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
+async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");$("stationsSource").value=data.live_streams_sii;$("siteContent").value=JSON.stringify(data.site_content,null,2);serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
 $("reloadEditor").addEventListener("click",loadEditor);
-$("saveAll").addEventListener("click",async()=>{message("editorMessage","");const btn=$("saveAll");btn.disabled=true;try{const site=JSON.parse($("siteContent").value);const result=await call("editor_save",{live_streams_sii:$("stationsSource").value,site_content:site});$("stationCount").textContent=result.station_count+" STATIONS · SAVED";message("editorMessage","Сохранено одним Git-коммитом: "+result.commit.slice(0,8)+".",true)}catch(e){message("editorMessage",e.message)}finally{btn.disabled=false}});
-$("saveContent").addEventListener("click",async()=>{message("contentMessage","");const btn=$("saveContent");btn.disabled=true;try{const site=JSON.parse($("siteContent").value);const result=await call("editor_save",{live_streams_sii:$("stationsSource").value,site_content:site});message("contentMessage","SITE CONTENT сохранён одним Git-коммитом: "+result.commit.slice(0,8)+".",true)}catch(e){message("contentMessage",e.message)}finally{btn.disabled=false}});
+$("saveAll").addEventListener("click",async()=>{message("editorMessage","");const btn=$("saveAll");btn.disabled=true;try{const site=JSON.parse($("siteContent").value);const result=await call("editor_save",{live_streams_sii:$("stationsSource").value,site_content:site});serverSnapshot=currentEditorState();clearDraft();updateDirty();stationRows=parseStations($("stationsSource").value);renderStationFilters();message("editorMessage","Сохранено одним Git-коммитом: "+result.commit.slice(0,8)+". Станций: "+result.station_count+".",true)}catch(e){message("editorMessage",e.message)}finally{btn.disabled=false}});
+$("saveContent").addEventListener("click",async()=>{message("contentMessage","");const btn=$("saveContent");btn.disabled=true;try{const site=JSON.parse($("siteContent").value);const result=await call("editor_save",{live_streams_sii:$("stationsSource").value,site_content:site});serverSnapshot=currentEditorState();clearDraft();updateDirty();message("contentMessage","Сохранено одним Git-коммитом: "+result.commit.slice(0,8)+".",true)}catch(e){message("contentMessage",e.message)}finally{btn.disabled=false}});
 $("createAdminForm").addEventListener("submit",async e=>{e.preventDefault();message("createAdminMessage","");const btn=e.submitter;btn.disabled=true;try{await call("create_admin",{username:$("newUsername").value,password:$("newPassword").value});$("createAdminForm").reset();message("createAdminMessage","Администратор создан.",true);await loadAdmins()}catch(err){message("createAdminMessage",err.message)}finally{btn.disabled=false}});
 $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();message("passwordMessage","");if($("changePassword").value!==$("changePassword2").value)return message("passwordMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{await call("change_password",{new_password:$("changePassword").value});$("passwordForm").reset();message("passwordMessage","Пароль изменён.",true)}catch(err){message("passwordMessage",err.message)}finally{btn.disabled=false}});
 (async()=>{try{if(token){const out=await call("me");showDashboard(out.user);return}}catch{token="";sessionStorage.removeItem("atr-admin-token")}try{const s=await call("status",{},false);showAuth(s.initialized?"login":"setup")}catch(e){showAuth("login");message("loginMessage","Не удалось связаться с сервером: "+e.message)}})();
