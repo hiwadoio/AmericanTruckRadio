@@ -298,3 +298,45 @@ func TestIssueFormUsesSharedBrowserScript(t *testing.T) {
 		}
 	}
 }
+
+func TestPublicTemplatesUseConsistentStylesheetOrder(t *testing.T) {
+	styles := []string{
+		`href="./styles.css?v=`,
+		`href="./styles-refinements.css?v=`,
+		`href="./styles-pages.css?v=`,
+	}
+	for _, name := range []string{"index.html", "help.html", "contacts.html"} {
+		body, err := pageTemplates.ReadFile("templates/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		html := string(body)
+		previous := -1
+		versions := make([]string, 0, len(styles))
+		for _, prefix := range styles {
+			position := strings.Index(html, prefix)
+			if position < 0 || position <= previous {
+				t.Errorf("%s must load public stylesheets in base/refinements/pages order", name)
+				break
+			}
+			previous = position
+			start := position + len(prefix)
+			end := strings.IndexByte(html[start:], '"')
+			if end < 0 {
+				t.Errorf("%s has an unterminated stylesheet cache version", name)
+				break
+			}
+			versions = append(versions, html[start:start+end])
+		}
+		if len(versions) == len(styles) && (versions[0] == "" || versions[0] != versions[1] || versions[1] != versions[2]) {
+			t.Errorf("%s must use one shared cache version for all public stylesheets; got %v", name, versions)
+		}
+	}
+	admin, err := pageTemplates.ReadFile("templates/admin.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(admin), `href="./web/admin/admin.css?v=`) {
+		t.Error("admin template must load the dedicated admin stylesheet")
+	}
+}

@@ -39,6 +39,7 @@ jobs:
           node --check site-runtime.js
           node --check web/admin/admin.js
           node scripts/check-translations.mjs
+          node scripts/check-css.mjs
 
       - name: Set up Deno
         uses: denoland/setup-deno@v2
