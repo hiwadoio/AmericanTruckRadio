@@ -108,7 +108,7 @@ func TestLoadStationsRejectsNonHTTPStreamURL(t *testing.T) {
 
 func TestLoadSiteContentAppliesSEOSettings(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "site-content.json")
-	body := `{"version":"v2.0.0","meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
+	body := `{"version":"v2.0.0","navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
