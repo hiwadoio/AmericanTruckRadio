@@ -32,6 +32,18 @@
 .dirty-indicator{font:10px "IBM Plex Mono",monospace;color:#a34e31;margin-top:5px}
 @media(max-width:650px){.station-tools{grid-template-columns:1fr 1fr}.station-tools input{grid-column:1/-1}.station-card{grid-template-columns:1fr}.station-actions{justify-content:flex-end}.station-fields{grid-template-columns:1fr}.station-fields .wide{grid-column:auto}.audit-item{grid-template-columns:1fr;gap:3px}}
 
+
+.station-pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0;flex-wrap:wrap}
+.station-pagination .btn{padding:8px 12px}
+.page-info{font:10px "IBM Plex Mono",monospace;color:var(--muted);min-width:110px;text-align:center}
+.content-locale{border:1px solid var(--line);background:#eee9dc;padding:16px;margin:14px 0}
+.content-locale h3{font:600 19px Oswald,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.content-items{display:grid;gap:8px}
+.content-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px;background:#e9e4d6;border:1px solid #d1ccbd}
+.content-item input,.content-locale input,.content-locale textarea{width:100%;padding:10px;border:1px solid var(--line);background:var(--white);font:12px Manrope,sans-serif;color:var(--ink)}
+.content-locale textarea{min-height:74px;resize:vertical}
+.content-item .btn{padding:8px 10px}
+@media(max-width:650px){.content-item{grid-template-columns:1fr}.station-pagination{position:sticky;bottom:8px;background:var(--paper);padding:8px;border:1px solid var(--line)}}
 </style>
 </head>
 <body><div class="shell">
@@ -60,7 +72,13 @@
 <section class="section" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list"></div><div class="divider"></div><h2>Добавить администратора</h2>
 <form id="createAdminForm"><div class="field"><label for="newUsername">Логин</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="field"><label for="newPassword">Временный пароль</label><input id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message" aria-live="polite"></p></form></section>
 <section class="section hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
-<section class="section hidden" id="contentSection"><h2>Контент сайта</h2><p class="sub">Изменяй версию мода и содержимое Coming to the Dial отдельно для английской и русской версий. Формат — JSON.</p><div class="field"><label for="siteContent">SITE CONTENT JSON</label><textarea id="siteContent" spellcheck="false" rows="22"></textarea><span class="hint">Структура: version → coming → en/ru → tag, description, items[{title,status}]. Не удаляй обязательные поля.</span></div><div class="row"><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT</button><span id="contentMessage" class="message" aria-live="polite"></span></div></section>
+<section class="section hidden" id="contentSection">
+<h2>Контент сайта</h2><p class="sub">Редактируй версию мода, английский и русский блоки, статусы и пункты через формы — без ручного JSON.</p>
+<div class="field"><label for="contentVersion">Версия мода</label><input id="contentVersion" maxlength="40" placeholder="v1.0.0"></div>
+<div class="content-locale" data-locale="en"><h3>English · EN</h3><div class="field"><label for="enTag">Метка блока</label><input id="enTag"></div><div class="field"><label for="enDescription">Описание</label><textarea id="enDescription"></textarea></div><div class="row" style="justify-content:space-between"><strong>Пункты</strong><button id="addEnItem" class="btn ghost" type="button">+ ADD ITEM</button></div><div id="enItems" class="content-items"></div></div>
+<div class="content-locale" data-locale="ru"><h3>Русский · RU</h3><div class="field"><label for="ruTag">Метка блока</label><input id="ruTag"></div><div class="field"><label for="ruDescription">Описание</label><textarea id="ruDescription"></textarea></div><div class="row" style="justify-content:space-between"><strong>Пункты</strong><button id="addRuItem" class="btn ghost" type="button">+ ДОБАВИТЬ ПУНКТ</button></div><div id="ruItems" class="content-items"></div></div>
+<textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
+<div class="row"><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT</button><span id="contentMessage" class="message" aria-live="polite"></span></div></section>
 <section class="section hidden" id="stationsSection">
 <h2>Радиостанции</h2>
 <p class="sub">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
@@ -71,7 +89,7 @@
  <select id="stationLanguage" aria-label="Фильтр по языку"><option value="">Все языки</option></select>
  <select id="stationGenre" aria-label="Фильтр по жанру"><option value="">Все жанры</option></select>
 </div>
-<div id="stationEditor" class="station-list"></div>
+<div id="stationEditor" class="station-list"></div><div id="stationPagination" class="station-pagination"></div>
 <div id="stationFormWrap" class="station-form hidden">
  <div class="row" style="justify-content:space-between"><h3 id="stationFormTitle">Новая станция</h3><button id="cancelStation" class="btn ghost" type="button">CANCEL</button></div>
  <form id="stationForm">
@@ -87,7 +105,7 @@
  </form>
 </div>
 <div class="row" style="margin-top:18px"><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES</button><span id="editorMessage" class="message" aria-live="polite"></span></div>
-<section class="section hidden" id="auditSection"><h2>Журнал действий</h2><p class="sub">Последние 100 операций администраторов.</p><div id="auditList" class="audit-list"></div><button id="reloadAudit" class="btn ghost" type="button">REFRESH LOG</button></section>
+
 </main><div class="footer">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></div>
 <script>
 (()=>{"use strict";
@@ -104,7 +122,31 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
-let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null;
+let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0;\nconst STATIONS_PER_PAGE=20;
+function renderContentItems(locale,items=[]){
+ const root=$(locale+"Items");root.replaceChildren();
+ items.forEach((item,index)=>{const row=document.createElement("div");row.className="content-item";
+  const titleWrap=document.createElement("div"),titleLabel=document.createElement("label"),title=document.createElement("input");titleLabel.textContent="Заголовок";title.value=item.title||"";titleLabel.append(title);titleWrap.append(titleLabel);
+  const statusWrap=document.createElement("div"),statusLabel=document.createElement("label"),status=document.createElement("input");statusLabel.textContent="Статус";status.value=item.status||"";statusLabel.append(status);statusWrap.append(statusLabel);
+  const del=document.createElement("button");del.className="btn ghost danger";del.type="button";del.textContent="×";del.title="Удалить пункт";del.addEventListener("click",()=>{const next=readContentItems(locale);next.splice(index,1);renderContentItems(locale,next);syncContentJson();updateDirty()});
+  [title,status].forEach(input=>input.addEventListener("input",()=>{syncContentJson();updateDirty()}));
+  row.append(titleWrap,statusWrap,del);root.append(row);
+ });
+}
+function readContentItems(locale){return [...$(locale+"Items").querySelectorAll(".content-item")].map(row=>{const inputs=row.querySelectorAll("input");return {title:inputs[0].value.trim(),status:inputs[1].value.trim()}}).filter(x=>x.title||x.status)}
+function syncContentJson(){
+ const site={version:$("contentVersion").value.trim(),coming:{}};
+ ["en","ru"].forEach(locale=>{site.coming[locale]={tag:$(locale+"Tag").value.trim(),description:$(locale+"Description").value.trim(),items:readContentItems(locale)}});
+ $("siteContent").value=JSON.stringify(site,null,2);
+}
+function renderContentForm(site){
+ $("contentVersion").value=site.version||"";
+ ["en","ru"].forEach(locale=>{const data=site.coming?.[locale]||{};$(locale+"Tag").value=data.tag||"";$(locale+"Description").value=data.description||"";renderContentItems(locale,data.items||[])});
+ syncContentJson();
+}
+["contentVersion","enTag","enDescription","ruTag","ruDescription"].forEach(id=>$(id).addEventListener("input",()=>{syncContentJson();updateDirty()}));
+$("addEnItem").addEventListener("click",()=>{const items=readContentItems("en");items.push({title:"",status:""});renderContentItems("en",items);syncContentJson();updateDirty()});
+$("addRuItem").addEventListener("click",()=>{const items=readContentItems("ru");items.push({title:"",status:""});renderContentItems("ru",items);syncContentJson();updateDirty()});
 function currentEditorState(){const formOpen=$("stationFormWrap")&&!$("stationFormWrap").classList.contains("hidden");return {sii:$("stationsSource")?.value||"",site:$("siteContent")?.value||"",stationForm:formOpen?{editingStation,url:$("stUrl").value,name:$("stName").value,genre:$("stGenre").value,language:$("stLanguage").value,bitrate:$("stBitrate").value,flag:$("stFlag").value}:null}}
 function editorDirty(){const now=currentEditorState();return !!serverSnapshot&&(now.sii!==serverSnapshot.sii||now.site!==serverSnapshot.site||!!now.stationForm)}
 function updateDirty(){
@@ -121,7 +163,7 @@ function recoverDraft(){
  if(draft.sii===serverSnapshot.sii&&draft.site===serverSnapshot.site&&!draft.stationForm){clearDraft();return}
  if(confirm("Найден локальный черновик от "+new Date(draft.savedAt).toLocaleString()+". Восстановить несохранённые изменения?")){
   if(typeof draft.sii==="string")$("stationsSource").value=draft.sii;
-  if(typeof draft.site==="string")$("siteContent").value=draft.site;
+  if(typeof draft.site==="string"){try{renderContentForm(JSON.parse(draft.site))}catch{$("siteContent").value=draft.site}}
   if(draft.stationForm){openStationForm(Number.isInteger(draft.stationForm.editingStation)?draft.stationForm.editingStation:-1);[["stUrl","url"],["stName","name"],["stGenre","genre"],["stLanguage","language"],["stBitrate","bitrate"],["stFlag","flag"]].forEach(([id,key])=>$(id).value=draft.stationForm[key]??"")}
  }
 }
@@ -191,7 +233,7 @@ $("stationForm").addEventListener("submit",e=>{
 async function loadAudit(){
  $("auditList").textContent="Загружаю журнал…";
  try{const out=await call("audit_list");const list=$("auditList");list.replaceChildren();
-  if(!out.logs.length){list.textContent="Записей пока нет.";return}
+  if(!out.logs.length){list.textContent="Записей пока нет. После сохранения контента или станций операции появятся здесь.";return}
   out.logs.forEach(item=>{const row=document.createElement("div");row.className="audit-item";const time=document.createElement("time");time.textContent=new Date(item.created_at).toLocaleString();const info=document.createElement("div");const title=document.createElement("strong");title.textContent=item.label;const sub=document.createElement("small");let detail="";if(item.details){const d=item.details;const parts=[];if(d.stations_added?.length)parts.push("Добавлено: "+d.stations_added.join(", "));if(d.stations_removed?.length)parts.push("Удалено: "+d.stations_removed.join(", "));if(d.stations_changed?.length)parts.push("Изменено: "+d.stations_changed.join(", "));if(d.site_content_changed)parts.push("Изменён контент сайта");detail=parts.join(" · ")}sub.textContent=(item.actor||"Неизвестный администратор")+(item.target_username?" → "+item.target_username:"")+(detail?" · "+detail:"");info.append(title,sub);row.append(time,info);list.append(row)});
  }catch(e){$("auditList").textContent=e.message}
 }
@@ -200,7 +242,7 @@ $("reloadAudit").addEventListener("click",loadAudit);
 $("setupForm").addEventListener("submit",async e=>{e.preventDefault();message("setupMessage","");if($("setupPassword").value!==$("setupPassword2").value)return message("setupMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{const out=await call("bootstrap",{token:$("setupToken").value,username:$("setupUsername").value,password:$("setupPassword").value},false);if(out.access_token){token=out.access_token;sessionStorage.setItem("atr-admin-token",token);showDashboard(out.user)}else{message("setupMessage",out.message||"Администратор создан. Теперь войди.",true);showAuth("login")}}catch(err){message("setupMessage",err.message)}finally{btn.disabled=false}});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const btn=e.submitter;btn.disabled=true;try{const out=await call("login",{username:$("loginUsername").value,password:$("loginPassword").value},false);token=out.access_token;sessionStorage.setItem("atr-admin-token",token);showDashboard(out.user)}catch(err){message("loginMessage",err.message)}finally{btn.disabled=false}});
 $("logout").addEventListener("click",()=>{token="";sessionStorage.removeItem("atr-admin-token");showAuth("login")});
-async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");$("stationsSource").value=data.live_streams_sii;$("siteContent").value=JSON.stringify(data.site_content,null,2);serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
+async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");$("stationsSource").value=data.live_streams_sii;renderContentForm(data.site_content);serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
 $("reloadEditor").addEventListener("click",loadEditor);
 $("saveAll").addEventListener("click",async()=>{if(!$("stationFormWrap").classList.contains("hidden"))return message("editorMessage","Сначала нажми SAVE STATION или CANCEL в форме станции.");message("editorMessage","");const btn=$("saveAll");btn.disabled=true;try{const site=JSON.parse($("siteContent").value);const result=await call("editor_save",{live_streams_sii:$("stationsSource").value,site_content:site});serverSnapshot=currentEditorState();clearDraft();updateDirty();stationRows=parseStations($("stationsSource").value);renderStationFilters();message("editorMessage","Сохранено одним Git-коммитом: "+result.commit.slice(0,8)+". Станций: "+result.station_count+".",true)}catch(e){message("editorMessage",e.message)}finally{btn.disabled=false}});
 $("saveContent").addEventListener("click",async()=>{if(!$("stationFormWrap").classList.contains("hidden"))return message("contentMessage","Сначала сохрани или отмени редактирование станции.");message("contentMessage","");const btn=$("saveContent");btn.disabled=true;try{const site=JSON.parse($("siteContent").value);const result=await call("editor_save",{live_streams_sii:$("stationsSource").value,site_content:site});serverSnapshot=currentEditorState();clearDraft();updateDirty();message("contentMessage","Сохранено одним Git-коммитом: "+result.commit.slice(0,8)+".",true)}catch(e){message("contentMessage",e.message)}finally{btn.disabled=false}});
