@@ -4,20 +4,13 @@ import (
 	"embed"
 	"encoding/json"
 	"flag"
-	"html/template"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 )
-
-type station struct {
-	ID          int    `json:"id"`
-	URL         string `json:"url"`
-	Name        string `json:"name"`
-	DisplayName string `json:"displayName"`
-}
 
 //go:embed templates/*.html
 var pageTemplates embed.FS
@@ -33,50 +26,42 @@ var siteFiles = []string{
 	"live_streams.sii",
 }
 
+type station struct {
+	ID          int    `json:"id"`
+	URL         string `json:"url"`
+	Name        string `json:"name"`
+	DisplayName string `json:"displayName"`
+	Genre       string `json:"genre"`
+	Language    string `json:"language"`
+	Bitrate     string `json:"bitrate"`
+	Country     string `json:"country"`
+}
+
+type siteContent struct {
+	Version    string          `json:"version"`
+	Coming     json.RawMessage `json:"coming"`
+	Navigation json.RawMessage `json:"navigation"`
+	Meta       siteMeta        `json:"meta"`
+}
+
+type siteMeta struct {
+	TitleEN       string `json:"titleEn"`
+	TitleRU       string `json:"titleRu"`
+	DescriptionEN string `json:"descriptionEn"`
+	DescriptionRU string `json:"descriptionRu"`
+	Keywords      string `json:"keywords"`
+	OGImage       string `json:"ogImage"`
+	ThemeColor    string `json:"themeColor"`
+}
+
 type pageData struct {
 	Title       string
 	Description string
+	Keywords    string
+	ThemeColor  string
+	OGImage     string
+	StationCount int
 	IsHome      bool
-}
-
-func renderPages(output string) error {
-	tmpl, err := template.ParseFS(pageTemplates, "templates/*.html")
-	if err != nil {
-		return fmt.Errorf("parse page templates: %w", err)
-	}
-
-	pages := map[string]pageData{
-		"index.html": {
-			Title: "American Truck Radio",
-			Description: "American Truck Radio — internet radio stations for the open roads of American Truck Simulator.",
-			IsHome: true,
-		},
-		"help.html": {
-			Title: "Help · American Truck Radio",
-			Description: "American Truck Radio help: installation, station reports, new station requests and playback troubleshooting.",
-		},
-		"contacts.html": {
-			Title: "Contacts · American Truck Radio",
-			Description: "Contact the American Truck Radio project, report an issue or send a message to the team.",
-		},
-	}
-
-	for name, data := range pages {
-		file, err := os.Create(filepath.Join(output, name))
-		if err != nil {
-			return fmt.Errorf("create generated page %s: %w", name, err)
-		}
-		err = tmpl.ExecuteTemplate(file, name, data)
-		closeErr := file.Close()
-		if err != nil {
-			return fmt.Errorf("render page %s: %w", name, err)
-		}
-		if closeErr != nil {
-			return fmt.Errorf("close generated page %s: %w", name, closeErr)
-		}
-	}
-	fmt.Println("Rendered pages with html/template: index.html, help.html, contacts.html")
-	return nil
 }
 
 func main() {
@@ -106,7 +91,12 @@ func build(source, output string) error {
 		return fmt.Errorf("output directory must not contain the source directory")
 	}
 
-	if err := validateStations(filepath.Join(sourceAbs, "stations.json")); err != nil {
+	stations, err := loadStations(filepath.Join(sourceAbs, "stations.json"))
+	if err != nil {
+		return err
+	}
+	content, err := loadSiteContent(filepath.Join(sourceAbs, "site-content.js"))
+	if err != nil {
 		return err
 	}
 	siiInfo, err := os.Stat(filepath.Join(sourceAbs, "live_streams.sii"))
@@ -132,44 +122,138 @@ func build(source, output string) error {
 		}
 	}
 
-	if err := renderPages(outputAbs); err != nil {
+	if err := renderPages(outputAbs, content.Meta, len(stations)); err != nil {
 		return err
 	}
 
-	fmt.Printf("Built GitHub Pages site: %d copied assets + 3 Go-rendered pages -> %s\\n", len(siteFiles), outputAbs)
+	fmt.Printf("Built GitHub Pages site: %d stations, %d copied assets + 3 Go-rendered pages -> %s\n", len(stations), len(siteFiles), outputAbs)
 	return nil
 }
 
-func validateStations(path string) error {
+func loadStations(path string) ([]station, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return fmt.Errorf("read stations.json: %w", err)
+		return nil, fmt.Errorf("read stations.json: %w", err)
 	}
 
 	var stations []station
 	if err := json.Unmarshal(data, &stations); err != nil {
-		return fmt.Errorf("stations.json is not a valid station array: %w", err)
+		return nil, fmt.Errorf("stations.json is not a valid station array: %w", err)
 	}
 	if len(stations) == 0 {
-		return fmt.Errorf("stations.json contains no stations")
+		return nil, fmt.Errorf("stations.json contains no stations")
 	}
 
 	ids := make(map[int]struct{}, len(stations))
 	for i, item := range stations {
 		if _, exists := ids[item.ID]; exists {
-			return fmt.Errorf("stations.json: duplicate station id %d at item %d", item.ID, i+1)
+			return nil, fmt.Errorf("stations.json: duplicate station id %d at item %d", item.ID, i+1)
 		}
 		ids[item.ID] = struct{}{}
 		if strings.TrimSpace(item.Name) == "" {
-			return fmt.Errorf("stations.json: station at item %d has no name", i+1)
+			return nil, fmt.Errorf("stations.json: station at item %d has no name", i+1)
 		}
 		if strings.TrimSpace(item.URL) == "" {
-			return fmt.Errorf("stations.json: station at item %d has no stream URL", i+1)
+			return nil, fmt.Errorf("stations.json: station at item %d has no stream URL", i+1)
+		}
+		parsedURL, err := url.ParseRequestURI(strings.TrimSpace(item.URL))
+		if err != nil || (parsedURL.Scheme != "http" && parsedURL.Scheme != "https") || parsedURL.Host == "" {
+			return nil, fmt.Errorf("stations.json: station at item %d has an invalid HTTP(S) stream URL", i+1)
 		}
 	}
 
 	fmt.Printf("Validated stations.json: %d stations\n", len(stations))
+	return stations, nil
+}
+
+func loadSiteContent(path string) (siteContent, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return siteContent{}, fmt.Errorf("read site-content.js: %w", err)
+	}
+
+	source := string(data)
+	start := strings.Index(source, "{")
+	end := strings.LastIndex(source, "}")
+	if start < 0 || end <= start {
+		return siteContent{}, fmt.Errorf("site-content.js does not contain a valid SITE_CONTENT object")
+	}
+
+	var content siteContent
+	if err := json.Unmarshal([]byte(source[start:end+1]), &content); err != nil {
+		return siteContent{}, fmt.Errorf("site-content.js contains invalid SITE_CONTENT JSON: %w", err)
+	}
+
+	content.Meta = applyMetaDefaults(content.Meta)
+	if strings.TrimSpace(content.Meta.TitleEN) == "" || strings.TrimSpace(content.Meta.DescriptionEN) == "" {
+		return siteContent{}, fmt.Errorf("site-content.js must define an English SEO title and description")
+	}
+	fmt.Println("Loaded editable site content and SEO settings")
+	return content, nil
+}
+
+func applyMetaDefaults(meta siteMeta) siteMeta {
+	defaults := siteMeta{
+		TitleEN:       "American Truck Radio",
+		TitleRU:       "American Truck Radio",
+		DescriptionEN: "American Truck Radio — internet radio stations for the open roads of American Truck Simulator.",
+		DescriptionRU: "American Truck Radio — интернет-радиостанции для дорог American Truck Simulator.",
+		Keywords:      "American Truck Radio, American Truck Simulator, ATS radio, internet radio, truck simulator",
+		ThemeColor:    "#18251f",
+	}
+	if strings.TrimSpace(meta.TitleEN) == "" { meta.TitleEN = defaults.TitleEN }
+	if strings.TrimSpace(meta.TitleRU) == "" { meta.TitleRU = defaults.TitleRU }
+	if strings.TrimSpace(meta.DescriptionEN) == "" { meta.DescriptionEN = defaults.DescriptionEN }
+	if strings.TrimSpace(meta.DescriptionRU) == "" { meta.DescriptionRU = defaults.DescriptionRU }
+	if strings.TrimSpace(meta.Keywords) == "" { meta.Keywords = defaults.Keywords }
+	if strings.TrimSpace(meta.ThemeColor) == "" { meta.ThemeColor = defaults.ThemeColor }
+	return meta
+}
+
+func renderPages(output string, meta siteMeta, stationCount int) error {
+	tmpl, err := templateParse()
+	if err != nil {
+		return err
+	}
+
+	data := pageData{
+		Title:        meta.TitleEN,
+		Description:  meta.DescriptionEN,
+		Keywords:     meta.Keywords,
+		ThemeColor:   meta.ThemeColor,
+		OGImage:      meta.OGImage,
+		StationCount: stationCount,
+	}
+	pages := map[string]pageData{
+		"index.html":    {Title: data.Title, Description: data.Description, Keywords: data.Keywords, ThemeColor: data.ThemeColor, OGImage: data.OGImage, StationCount: stationCount, IsHome: true},
+		"help.html":     data,
+		"contacts.html": data,
+	}
+
+	for name, page := range pages {
+		file, err := os.Create(filepath.Join(output, name))
+		if err != nil {
+			return fmt.Errorf("create generated page %s: %w", name, err)
+		}
+		err = tmpl.ExecuteTemplate(file, name, page)
+		closeErr := file.Close()
+		if err != nil {
+			return fmt.Errorf("render page %s: %w", name, err)
+		}
+		if closeErr != nil {
+			return fmt.Errorf("close generated page %s: %w", name, closeErr)
+		}
+	}
+	fmt.Println("Rendered pages with Go templates: index.html, help.html, contacts.html")
 	return nil
+}
+
+func templateParse() (*template.Template, error) {
+	tmpl, err := template.ParseFS(pageTemplates, "templates/*.html")
+	if err != nil {
+		return nil, fmt.Errorf("parse page templates: %w", err)
+	}
+	return tmpl, nil
 }
 
 func copyFile(source, destination string) error {
