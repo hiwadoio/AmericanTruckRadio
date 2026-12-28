@@ -102,8 +102,8 @@ window.SITE_CONTENT = {
     }
   ],
   "meta": {
-    "titleEn": "American Truck Radio | The Open Road Radio",
-    "titleRu": "American Truck Radio | Радио открытой дороги",
+    "titleEn": "American Truck Radio",
+    "titleRu": "American Truck Radio",
     "descriptionEn": "American Truck Radio — internet radio stations for the open roads of American Truck Simulator.",
     "descriptionRu": "American Truck Radio — интернет-радиостанции для дорог American Truck Simulator.",
     "keywords": "American Truck Radio, American Truck Simulator, ATS radio, internet radio, truck simulator",
