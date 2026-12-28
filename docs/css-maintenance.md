@@ -39,6 +39,10 @@ The ceilings should only be lowered after deliberate cleanup. Do not raise them 
 
 The refinement stylesheet contains 31 numbered historical design sections that still participate in the cascade. Its headings make the major areas discoverable without changing their source order. A repeated selector is not automatically dead code: an earlier rule can still provide properties that later rules do not override, or affect a different media query/state. Remove or consolidate rules only after comparing the full selector, media context, specificity, and intervening cascade.
 
+## Header wordmark cleanup
+
+The shared header is intentionally wordmark-only: the decorative `.brand-icon` and `.brand-sub` elements are hidden by the final public refinement rules. Their historical sizing, color, pseudo-element, and breakpoint declarations were removed from the public stylesheets because they cannot affect the rendered layout while those elements remain hidden. The markup is retained for compatibility; active `.brand` and `.brand-title` rules, navigation, locale controls, and the Workshop link are unchanged.
+
 ## Current refactoring boundary
 
 The latest organization pass changed comments only; the CSS declarations and their order are byte-for-byte equivalent after comments are stripped. This is intentional: the stylesheet has accumulated multiple competing header, brand, station-row, and player treatments, and collapsing them without browser-level computed-style checks would risk regressions. The next semantic pass should consolidate one component at a time with visual checks at desktop, tablet, and mobile breakpoints. CI validation is a static structural guard, not a substitute for computed-style or browser-based visual regression testing.

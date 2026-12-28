@@ -64,22 +64,8 @@ a {
   align-items:flex-start;
   gap:5px
 }
-.brand-icon {
-  width:42px;
-  height:42px;
-  flex:0 0 42px;
-  background:linear-gradient(145deg,#2698cf,#12628f);
-  display:grid;
-  place-items:center;
-  color:#fff;
-  border:1px solid #e8b96d;
-  box-shadow:0 3px 0 #9c4c29,0 5px 12px #17251e25;
-  clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)
-}
-.brand-icon svg {
-  width:30px;
-  height:30px
-}
+
+
 .brand-title {
   display:block;
   font:900 24px/.95 "Oswald","Barlow Condensed",sans-serif;
@@ -89,13 +75,7 @@ a {
 .brand-title span {
   color:var(--orange)
 }
-.brand-sub {
-  display:block;
-  font:8px "IBM Plex Mono",monospace;
-  letter-spacing:.17em;
-  color:#6c766d;
-  margin:0
-}
+
 .mainnav {
   display:flex;
   gap:5px;
@@ -1015,9 +995,7 @@ footer span:last-child {
 .brand-title {
     font-size:19px
   }
-.brand-sub {
-    font-size:6px
-  }
+
 .live {
     display:none
   }
