@@ -1,7 +1,7 @@
 SiiNunit
 {
 live_stream_def : _nameless.1b5.62cc.b6f8 {
- stream_data: 147
+ stream_data: 146
  stream_data[0]: "https://listen.181fm.com/181-70s_128k.mp3|181.FM — Super 70s  [USA]|70s, Oldies|EN|128|0"
  stream_data[1]: "https://listen.181fm.com/181-awesome80s_128k.mp3|181.FM — Awesome 80s [USA]|80s, Pop, Rock|EN|128|0"
  stream_data[2]: "https://listen.181fm.com/181-lite80s_128k.mp3|181.FM — Lite 80s [USA]|80s, Soft Pop|EN|128|0"
@@ -148,6 +148,5 @@ live_stream_def : _nameless.1b5.62cc.b6f8 {
  stream_data[143]: "https://streaming.live365.com/a99781|The Edge — Indie, Grunge & Punk [USA]|Indie, Grunge, Punk|EN|128|0"
  stream_data[144]: "https://bigrradio.cdnstream1.com/5182_128?listenerid=ea4ef9d7-dc2d-496b-9f18-5bbd5ca7923a&amp;cb=974096.mp3|Big R Radio — Variety Hits [USA]|Variety|EN|128|0"
  stream_data[145]: "https://streaming.live365.com/a48930|2000 FM — 2000s Hits [USA]|Variety|EN|128|0"
- stream_data[146]: "https://hiwadoio.github.io/AmericanTruckRadio/|TEST TEST|TEST|RU|128|2"
 }
 }
