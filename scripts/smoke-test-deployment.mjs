@@ -39,7 +39,7 @@ if (!byPath.get("admin/").body.includes('id="pageTranslationsEditor"')) throw ne
 const deployedAdminJS = byPath.get("web/admin/admin.js").body;
 const deployedAdminCSS = byPath.get("web/admin/admin.css").body;
 if (!deployedAdminJS.includes('fetchJSON("./stations.json?health=') || deployedAdminJS.includes('fetchJSON("../stations.json?health=')) throw new Error("Admin health checks do not use the GitHub Pages project base path.");
-if (!deployedAdminCSS.includes(".field:focus-within")) throw new Error("The unified admin field design is missing from the deployed stylesheet.");
+if (!deployedAdminCSS.includes("--atr-primary:#315d50") || !deployedAdminCSS.includes(".field>label") || !deployedAdminCSS.includes("input:focus")) throw new Error("The Tabler-based admin design system or field controls are missing from the deployed stylesheet.");
 const catalog = JSON.parse(byPath.get("stations.json").body);
 if (!Array.isArray(catalog) || catalog.length === 0) throw new Error("Station catalog is empty or invalid.");
 const siteContentScript = byPath.get("site-content.js").body;
