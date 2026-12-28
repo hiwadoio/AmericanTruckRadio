@@ -208,7 +208,7 @@ function normalizeTranslations(input: unknown) {
       if(typeof a!=="string"||typeof b!=="string")throw new Error("Структура EN/RU не совпадает: "+path);
       for(const [locale,value] of [["EN",a],["RU",b]] as const){
         if(!value.trim()||value.length>4000)throw new Error("Пустой или слишком длинный перевод: "+locale+" · "+path);
-        if(/<(?!\\/?(?:br|span)>)[^>]*>/i.test(value))throw new Error("В переводе "+path+" разрешены только br и span без атрибутов.");
+        if(/<(?!\/?(?:br|span)>)[^>]*>/i.test(value))throw new Error("В переводе "+path+" разрешены только br и span без атрибутов.");
       }
       if(++count>1500)throw new Error("Словарь превышает лимит 1500 переводов.");
       return [a,b];
@@ -590,7 +590,7 @@ Deno.serve(async (req: Request) => {
       if (mode !== "radio_stations") {
         siteContent = normalizeSiteContent(body.site_content);
         const translations = normalizeTranslations(body.translations);
-        files["web/scripts/translations.js"] = "/* Shared interface dictionaries. Managed from the admin translation editor. */\\nwindow.ATR_I18N = " + JSON.stringify(translations, null, 2) + ";\\n";
+        files["web/scripts/translations.js"] = "/* Shared interface dictionaries. Managed from the admin translation editor. */\nwindow.ATR_I18N = " + JSON.stringify(translations, null, 2) + ";\n";
         const oldFile = await readRepoFile("site-content.json");
         const oldContent = parseSiteContent(oldFile.content);
         const diff = (a: Record<string, any>, b: Record<string, any>, keys: string[]) =>
