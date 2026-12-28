@@ -1370,3 +1370,29 @@ altcha-widget{
  opacity:.8!important;
  transition:none!important;
 }
+
+
+/* Home arrow is real markup, not a pseudo-element, so language updates cannot remove it. */
+.mainnav>a.nav-home::before,
+.mainnav>a.nav-home::after,
+.mainnav>a.nav-home:hover::before,
+.mainnav>a.nav-home:hover::after,
+.mainnav>a.nav-home:focus::before,
+.mainnav>a.nav-home:focus::after{
+ content:none!important;display:none!important;
+}
+.mainnav>a.nav-home .nav-home-arrow{
+ display:inline-block!important;
+ flex:0 0 auto!important;
+ margin-left:2px!important;
+ color:inherit!important;
+ font:700 11px/1 "Manrope",sans-serif!important;
+ opacity:.8!important;
+ text-decoration:none!important;
+ transform:none!important;
+}
+.mainnav>a.nav-home:hover .nav-home-arrow,
+.mainnav>a.nav-home:focus .nav-home-arrow{
+ display:inline-block!important;
+ opacity:.8!important;
+}
