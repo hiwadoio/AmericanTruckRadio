@@ -109,3 +109,4 @@ The base public stylesheet is now maintained in `styles/core/`:
 - `06-responsive-and-accessibility.css` — responsive breakpoints, reduced motion and keyboard focus.
 
 As with the other CSS groups, module concatenation reproduces `styles.css` byte-for-byte. Edit source modules and run `node scripts/build-css.mjs`; CI checks that the checked-in bundle is synchronized.
+
