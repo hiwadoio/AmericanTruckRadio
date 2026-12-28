@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-bs-theme="light" data-bs-layout="boxed">
+<html lang="ru" data-bs-theme="light" data-bs-navbar-position="horizontal">
 <head>
 <base href="/AmericanTruckRadio/">
 <meta charset="utf-8">
@@ -36,8 +36,8 @@
  </div>
 </div>
 <div id="dashboard" class="page d-none">
- <div class="page-wrapper">
   <header class="navbar navbar-expand-md d-print-none">
+   <a class="visually-hidden-focusable skip-link" href="#admin-content">Перейти к содержимому</a>
    <div class="container-xl">
     <a class="navbar-brand navbar-brand-autodark" href="./">American Truck Radio <span class="text-secondary fw-normal">/ Admin</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#admin-navbar" aria-controls="admin-navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
@@ -58,7 +58,8 @@
     </div>
    </div>
   </header>
-  <main class="d-flex flex-column flex-fill">
+ <div class="page-wrapper">
+  <main id="admin-content" class="d-flex flex-column flex-fill">
    <div class="page-header d-print-none">
     <div class="container-xl">
      <div class="row g-2 align-items-center">
@@ -77,14 +78,14 @@
  <div class="page-pretitle">CONTROL ROOM / OVERVIEW</div>
  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><h2>Operations overview</h2><p class="text-secondary small">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn btn-outline-secondary" type="button">↻ REFRESH</button></div>
  <div class="metric-grid row row-deck row-cards">
-  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>RADIO STATIONS</span><strong id="metricStations">—</strong><small>В опубликованном каталоге</small></article>
-  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>ADMIN USERS</span><strong id="metricAdmins">—</strong><small>Учётные записи панели</small></article>
-  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>MOD VERSION</span><strong id="metricVersion">—</strong><small>Текущая версия сайта</small></article>
-  <article class="metric-card card card-body col-sm-6 col-lg-3"><span>LAST DEPLOY</span><strong id="metricDeploy">—</strong><small id="metricDeployDetail">Проверка GitHub Actions</small></article>
+  <div class="col-sm-6 col-lg-3"><article class="metric-card card h-100"><div class="card-body"><div class="subheader">RADIO STATIONS</div><div class="h1 mb-0" id="metricStations">—</div><div class="text-secondary small">В опубликованном каталоге</div></div></article></div>
+  <div class="col-sm-6 col-lg-3"><article class="metric-card card h-100"><div class="card-body"><div class="subheader">ADMIN USERS</div><div class="h1 mb-0" id="metricAdmins">—</div><div class="text-secondary small">Учётные записи панели</div></div></article></div>
+  <div class="col-sm-6 col-lg-3"><article class="metric-card card h-100"><div class="card-body"><div class="subheader">MOD VERSION</div><div class="h1 mb-0" id="metricVersion">—</div><div class="text-secondary small">Текущая версия сайта</div></div></article></div>
+  <div class="col-sm-6 col-lg-3"><article class="metric-card card h-100"><div class="card-body"><div class="subheader">LAST DEPLOY</div><div class="h1 mb-0" id="metricDeploy">—</div><div id="metricDeployDetail" class="text-secondary small">Проверка GitHub Actions</div></div></article></div>
  </div>
  <div class="overview-grid row row-cards">
-  <div class="surface-card card card-body col-lg-6"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><span class="page-pretitle">LIVE STATUS</span><h3>Service pulse</h3></div><span id="overviewChecked" class="text-secondary small">NOT CHECKED</span></div><div id="overviewServices" class="service-list list-group"><div class="empty-state text-secondary text-center p-3">Проверка сервисов ещё не выполнялась.</div></div></div>
-  <div class="surface-card card card-body col-lg-6"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><span class="page-pretitle">LATEST EVENTS</span><h3>Recent activity</h3></div><button class="btn btn-link btn-sm p-0" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview list-group list-group-flush"><div class="empty-state text-secondary text-center p-3">Загрузка журнала…</div></div></div>
+  <div class="col-lg-6"><section class="surface-card card h-100"><div class="card-body"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><div class="page-pretitle">LIVE STATUS</div><h3 class="card-title">Service pulse</h3></div><span id="overviewChecked" class="text-secondary small">NOT CHECKED</span></div><div id="overviewServices" class="service-list list-group"><div class="empty-state text-secondary text-center p-3">Проверка сервисов ещё не выполнялась.</div></div></div></section></div>
+  <div class="col-lg-6"><section class="surface-card card h-100"><div class="card-body"><div class="d-flex justify-content-between align-items-center gap-3 mb-3"><div><div class="page-pretitle">LATEST EVENTS</div><h3 class="card-title">Recent activity</h3></div><button class="btn btn-link btn-sm p-0" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview list-group list-group-flush"><div class="empty-state text-secondary text-center p-3">Загрузка журнала…</div></div></div></section></div>
  </div>
 </section>
 <section class="section card card-body mb-3 d-none" id="monitoringSection">
