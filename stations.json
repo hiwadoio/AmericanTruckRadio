@@ -1458,15 +1458,5 @@
     "language": "EN",
     "bitrate": "128",
     "country": "USA"
-  },
-  {
-    "id": 146,
-    "url": "https://hiwadoio.github.io/AmericanTruckRadio/",
-    "name": "TEST",
-    "displayName": "TEST",
-    "genre": "RRRR",
-    "language": "EN",
-    "bitrate": "128",
-    "country": ""
   }
 ]
