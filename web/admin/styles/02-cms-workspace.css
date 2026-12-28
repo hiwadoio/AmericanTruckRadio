@@ -141,3 +141,6 @@ body{background:#f1f3ef;color:#202b25;font:14px/1.55 Manrope,system-ui,sans-seri
 }
 
 
+
+/* Page-specific SEO controls */
+.page-seo-card{margin-top:20px}.page-seo-card>.seo-help{margin:5px 0 16px;color:var(--muted,#9aa29f);font-size:12px;line-height:1.6}.page-seo-card .seo-grid{align-items:start}.page-seo-card .seo-card{min-width:0}.page-seo-card .field textarea{resize:vertical;min-height:76px}

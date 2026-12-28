@@ -76,6 +76,7 @@ type siteContent struct {
 	Coming       map[string]comingLocale             `json:"coming"`
 	Navigation   []navigationItem                   `json:"navigation"`
 	Meta         siteMeta                            `json:"meta"`
+	PageMeta     map[string]siteMeta                 `json:"pageMeta,omitempty"`
 	Pages        map[string]map[string]map[string]string `json:"pages,omitempty"`
 	ContactLinks map[string]string                   `json:"contactLinks,omitempty"`
 }
@@ -114,6 +115,7 @@ type navigationItem struct {
 
 type pageData struct {
 	Title        string
+	CanonicalURL string
 	Version      string
 	Coming       comingLocale
 	Description  string
@@ -268,6 +270,7 @@ func loadSiteContent(path string) (siteContent, error) {
 	}
 
 	content.Meta = applyMetaDefaults(content.Meta)
+	content.PageMeta = applyPageMetaDefaults(content.PageMeta)
 	if err := validateSiteContent(&content); err != nil { return siteContent{}, err }
 	fmt.Println("Loaded and validated canonical site-content.json")
 	return content, nil
@@ -343,6 +346,11 @@ func validateSiteContent(content *siteContent) error {
 	}
 	if strings.TrimSpace(content.Meta.TitleEN) == "" || len(content.Meta.TitleEN) > 180 || strings.TrimSpace(content.Meta.DescriptionEN) == "" || len(content.Meta.DescriptionEN) > 320 || strings.TrimSpace(content.Meta.TitleRU) == "" || len(content.Meta.TitleRU) > 180 || strings.TrimSpace(content.Meta.DescriptionRU) == "" || len(content.Meta.DescriptionRU) > 320 { return fmt.Errorf("site-content.json must define EN/RU SEO titles (max 180) and descriptions (max 320)") }
 	if len(content.Meta.Keywords) > 500 || len(content.Meta.OGImage) > 500 { return fmt.Errorf("SEO keywords and OG image URL exceed their length limits") }
+	for _, page := range []string{"help","contacts"} {
+		meta := content.PageMeta[page]
+		if strings.TrimSpace(meta.TitleEN)=="" || len(meta.TitleEN)>180 || strings.TrimSpace(meta.TitleRU)=="" || len(meta.TitleRU)>180 || strings.TrimSpace(meta.DescriptionEN)=="" || len(meta.DescriptionEN)>320 || strings.TrimSpace(meta.DescriptionRU)=="" || len(meta.DescriptionRU)>320 || len(meta.Keywords)>500 || len(meta.OGImage)>500 { return fmt.Errorf("page SEO metadata for %s is incomplete or exceeds limits",page) }
+		if meta.OGImage!="" { imageURL,err:=url.Parse(meta.OGImage);if err!=nil||imageURL.Scheme!="https"||imageURL.Host==""||imageURL.User!=nil{return fmt.Errorf("page SEO OG image for %s must be an absolute HTTPS URL without credentials",page)} }
+	}
 	if content.Meta.OGImage != "" { imageURL, err := url.Parse(content.Meta.OGImage); if err != nil || imageURL.Scheme != "https" || imageURL.Host == "" || imageURL.User != nil { return fmt.Errorf("SEO OG image must be an absolute HTTPS URL without credentials") } }
 	if !themeColorPattern.MatchString(content.Meta.ThemeColor) { return fmt.Errorf("SEO theme color must be a six-digit HEX color, for example #18251f") }
 	return nil
@@ -381,6 +389,24 @@ func applyMetaDefaults(meta siteMeta) siteMeta {
 }
 
 
+func applyPageMetaDefaults(pages map[string]siteMeta) map[string]siteMeta {
+ defaults := map[string]siteMeta{
+  "help": {TitleEN:"Help & Guide | American Truck Radio",TitleRU:"Помощь и инструкции | American Truck Radio",DescriptionEN:"Installation instructions, radio troubleshooting and guidance for American Truck Simulator players.",DescriptionRU:"Инструкции по установке радио, устранению проблем и использованию мода American Truck Simulator.",Keywords:"American Truck Radio help, ATS radio installation, troubleshooting"},
+  "contacts": {TitleEN:"Contact | American Truck Radio",TitleRU:"Контакты | American Truck Radio",DescriptionEN:"Contact the American Truck Radio project, send feedback or suggest improvements.",DescriptionRU:"Свяжитесь с проектом American Truck Radio, отправьте отзыв или предложите улучшения.",Keywords:"American Truck Radio contact, support, feedback"},
+ }
+ if pages == nil { pages = map[string]siteMeta{} }
+ for key, fallback := range defaults {
+  value := pages[key]
+  if strings.TrimSpace(value.TitleEN)=="" { value.TitleEN=fallback.TitleEN }
+  if strings.TrimSpace(value.TitleRU)=="" { value.TitleRU=fallback.TitleRU }
+  if strings.TrimSpace(value.DescriptionEN)=="" { value.DescriptionEN=fallback.DescriptionEN }
+  if strings.TrimSpace(value.DescriptionRU)=="" { value.DescriptionRU=fallback.DescriptionRU }
+  if strings.TrimSpace(value.Keywords)=="" { value.Keywords=fallback.Keywords }
+  pages[key]=value
+ }
+ return pages
+}
+
 func cleanNavigationURLs(items []navigationItem) []navigationItem {
 	clean := append([]navigationItem(nil), items...)
 	for i := range clean {
@@ -396,44 +422,35 @@ func cleanNavigationURLs(items []navigationItem) []navigationItem {
 }
 
 func renderPages(output string, content siteContent, stationCount int) error {
-	meta := content.Meta
-	navigation := cleanNavigationURLs(content.Navigation)
-	tmpl, err := templateParse()
-	if err != nil {
-		return err
-	}
-
-	data := pageData{
-		Title:        meta.TitleEN,
-		Version:      content.Version,
-		Coming:       content.Coming["en"],
-		Description:  meta.DescriptionEN,
-		Keywords:     meta.Keywords,
-		ThemeColor:   meta.ThemeColor,
-		OGImage:      meta.OGImage,
-		StationCount: stationCount,
-		Navigation: navigation,
-	}
-	pages := []struct { output, template string; data pageData }{
-		{output:"index.html", template:"index.html", data:pageData{Title:data.Title, Description:data.Description, Keywords:data.Keywords, ThemeColor:data.ThemeColor, OGImage:data.OGImage, StationCount:stationCount, Navigation:navigation, Version:content.Version, Coming:content.Coming["en"]}},
-		{output:"help/index.html", template:"help.html", data:data},
-		{output:"contacts/index.html", template:"contacts.html", data:data},
-		{output:"admin/index.html", template:"admin.html", data:data},
-		{output:"help.html", template:"help.html", data:data},
-		{output:"contacts.html", template:"contacts.html", data:data},
-	}
-	for _, item := range pages {
-		destination := filepath.Join(output, item.output)
-		if err := os.MkdirAll(filepath.Dir(destination), 0o755); err != nil { return fmt.Errorf("create page directory %s: %w", item.output, err) }
-		file, err := os.Create(destination)
-		if err != nil { return fmt.Errorf("create generated page %s: %w", item.output, err) }
-		err = tmpl.ExecuteTemplate(file, item.template, item.data)
-		closeErr := file.Close()
-		if err != nil { return fmt.Errorf("render page %s: %w", item.output, err) }
-		if closeErr != nil { return fmt.Errorf("close page %s: %w", item.output, closeErr) }
-	}
-	fmt.Println("Rendered clean routes /, /help/, /contacts/, /admin/")
-	return nil
+ navigation := cleanNavigationURLs(content.Navigation)
+ tmpl, err := templateParse()
+ if err != nil { return err }
+ const baseURL = "https://hiwadoio.github.io/AmericanTruckRadio"
+ makeData := func(meta siteMeta, canonical string) pageData {
+  return pageData{Title:meta.TitleEN,CanonicalURL:baseURL+canonical,Version:content.Version,Coming:content.Coming["en"],Description:meta.DescriptionEN,Keywords:meta.Keywords,ThemeColor:content.Meta.ThemeColor,OGImage:meta.OGImage,StationCount:stationCount,Navigation:navigation}
+ }
+ homeData := makeData(content.Meta,"/")
+ helpData := makeData(content.PageMeta["help"],"/help/")
+ contactsData := makeData(content.PageMeta["contacts"],"/contacts/")
+ adminData := makeData(content.Meta,"/admin/")
+ pages := []struct{ output, template string; data pageData }{
+  {output:"index.html",template:"index.html",data:homeData},
+  {output:"help/index.html",template:"help.html",data:helpData},
+  {output:"contacts/index.html",template:"contacts.html",data:contactsData},
+  {output:"admin/index.html",template:"admin.html",data:adminData},
+  {output:"help.html",template:"help.html",data:helpData},
+  {output:"contacts.html",template:"contacts.html",data:contactsData},
+ }
+ for _, item := range pages {
+  destination:=filepath.Join(output,item.output)
+  if err:=os.MkdirAll(filepath.Dir(destination),0o755);err!=nil{return fmt.Errorf("create page directory %s: %w",item.output,err)}
+  file,err:=os.Create(destination);if err!=nil{return fmt.Errorf("create generated page %s: %w",item.output,err)}
+  err=tmpl.ExecuteTemplate(file,item.template,item.data);closeErr:=file.Close()
+  if err!=nil{return fmt.Errorf("render page %s: %w",item.output,err)}
+  if closeErr!=nil{return fmt.Errorf("close page %s: %w",item.output,closeErr)}
+ }
+ fmt.Println("Rendered clean routes /, /help/, /contacts/, /admin/ with page-specific SEO metadata")
+ return nil
 }
 
 func templateParse() (*template.Template, error) {

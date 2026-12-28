@@ -94,7 +94,7 @@ async function loadOverview(){await loadHealth();}
 async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="Удалить";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
-let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, activePage="help", activePageLocale="en", pageContentState={}, editableExtras={navigation:[],meta:{},contactLinks:{}};
+let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, activePage="help", activePageLocale="en", pageContentState={}, pageMetaState={}, editableExtras={navigation:[],meta:{},contactLinks:{}};
 const STATIONS_PER_PAGE=20;
 function setContentPanel(name){document.querySelectorAll("[data-content-panel]").forEach(b=>b.classList.toggle("active",b.dataset.contentPanel===name));document.querySelectorAll("[data-content-view]").forEach(p=>{const active=p.dataset.contentView===name;p.classList.toggle("hidden",!active);p.classList.toggle("active",active)})}
 document.querySelectorAll("[data-content-panel]").forEach(b=>b.addEventListener("click",()=>setContentPanel(b.dataset.contentPanel)));
@@ -184,6 +184,12 @@ function renderPageTranslationEditor(){
  document.querySelectorAll("[data-page-select]").forEach(b=>b.classList.toggle("active",b.dataset.pageSelect===activePage));
  document.querySelectorAll("[data-page-locale]").forEach(b=>b.classList.toggle("active",b.dataset.pageLocale===activePageLocale));
 }
+function renderPageSeoEditor(){
+ const root=$("pageSeoEditor");root.replaceChildren();const values=pageMetaState[activePage]||{};
+ const field=(label,key,multiline=false,max=320)=>{const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement(multiline?"textarea":"input");input.maxLength=max;if(multiline)input.rows=3;input.value=values[key]||"";input.addEventListener("input",()=>{pageMetaState[activePage][key]=input.value;syncContentJson();updateDirty()});l.append(input);wrap.append(l);return wrap};
+ for(const [locale,titleKey,descriptionKey] of [["EN","titleEn","descriptionEn"],["RU","titleRu","descriptionRu"]]){const card=document.createElement("article");card.className="seo-card";const kicker=document.createElement("span");kicker.className="seo-card-kicker";kicker.textContent=locale+" / PAGE METADATA";const heading=document.createElement("h4");heading.textContent=locale==="EN"?"English":"Русский";card.append(kicker,heading,field("SEO title · max 180",titleKey,false,180),field("Meta description · max 320",descriptionKey,true,320));root.append(card)}
+ const technical=document.createElement("article");technical.className="seo-card seo-technical";const kicker=document.createElement("span");kicker.className="seo-card-kicker";kicker.textContent="SEARCH TERMS / SOCIAL IMAGE";const heading=document.createElement("h4");heading.textContent="Дополнительные настройки";technical.append(kicker,heading,field("Keywords · max 500","keywords",true,500),field("Open Graph image URL · HTTPS","ogImage",false,500));root.append(technical);
+}
 function readPageLinks(){return Object.fromEntries(Object.keys(pageLinkLabels).map(key=>[key,$("pageLink_"+key).value.trim()]));}
 function renderPageLinks(links){
  const root=$("pageLinksEditor");root.replaceChildren();
@@ -196,7 +202,7 @@ function renderPageLinks(links){
   wrap.append(l,input);root.append(wrap);
  });
 }
-document.querySelectorAll("[data-page-select]").forEach(b=>b.addEventListener("click",()=>{activePage=b.dataset.pageSelect;renderPageTranslationEditor()}));
+document.querySelectorAll("[data-page-select]").forEach(b=>b.addEventListener("click",()=>{activePage=b.dataset.pageSelect;renderPageTranslationEditor();renderPageSeoEditor()}));
 document.querySelectorAll("[data-page-locale]").forEach(b=>b.addEventListener("click",()=>{activePageLocale=b.dataset.pageLocale;renderPageTranslationEditor()}));
 
 function updateMetaCounters(){["metaDescriptionEn","metaDescriptionRu"].forEach(id=>{const field=$(id),counter=document.querySelector('[data-counter-for="'+id+'"]');if(counter)counter.textContent=field.value.length+" / "+field.maxLength});const color=$("metaThemeColor").value.trim(),preview=$("themeColorPreview");if(preview)preview.style.background=/^#[0-9a-f]{6}$/i.test(color)?color:"transparent"}
@@ -217,7 +223,7 @@ function renderContentItems(locale,items=[]){
 function readContentItems(locale){return [...$(locale+"Items").querySelectorAll(".content-item")].map(row=>{const inputs=row.querySelectorAll("input");return {title:inputs[0].value.trim(),status:inputs[1].value.trim()}}).filter(x=>x.title||x.status)}
 function syncContentJson(){
  editableExtras={navigation:readMenuItems(),meta:readMetaForm(),contactLinks:readPageLinks()};
- const site={...editableExtras,pages:pageContentState,version:$("contentVersion").value.trim(),coming:{}};
+ const site={...editableExtras,pageMeta:pageMetaState,pages:pageContentState,version:$("contentVersion").value.trim(),coming:{}};
  ["en","ru"].forEach(locale=>{site.coming[locale]={tag:$(locale+"Tag").value.trim(),description:$(locale+"Description").value.trim(),items:readContentItems(locale)}});
  $("siteContent").value=JSON.stringify(site,null,2);
 }
@@ -225,10 +231,12 @@ function renderContentForm(site){
  const previousPages=pageContentState,previousLinks=editableExtras.contactLinks;
  editableExtras={navigation:Array.isArray(site.navigation)?site.navigation:[],meta:site.meta||{},contactLinks:site.contactLinks||previousLinks||{}};
  pageContentState=JSON.parse(JSON.stringify(site.pages||previousPages||{}));
- for(const page of ["help","contacts"]){pageContentState[page]??={};for(const locale of ["en","ru"])pageContentState[page][locale]??={};}
+ pageMetaState=JSON.parse(JSON.stringify(site.pageMeta||{}));
+ const pageSeoDefaults={"help":{"titleEn":"Help & Guide | American Truck Radio","titleRu":"Помощь и инструкции | American Truck Radio","descriptionEn":"Installation instructions, radio troubleshooting and guidance for American Truck Simulator players.","descriptionRu":"Инструкции по установке радио, устранению проблем и использованию мода American Truck Simulator.","keywords":"American Truck Radio help, ATS radio installation, troubleshooting","ogImage":""},"contacts":{"titleEn":"Contact | American Truck Radio","titleRu":"Контакты | American Truck Radio","descriptionEn":"Contact the American Truck Radio project, send feedback or suggest improvements.","descriptionRu":"Свяжитесь с проектом American Truck Radio, отправьте отзыв или предложите улучшения.","keywords":"American Truck Radio contact, support, feedback","ogImage":""}};
+ for(const page of ["help","contacts"]){pageContentState[page]??={};for(const locale of ["en","ru"])pageContentState[page][locale]??={};pageMetaState[page]={...pageSeoDefaults[page],...(pageMetaState[page]||{})};}
  $("contentVersion").value=site.version||"";
  ["en","ru"].forEach(locale=>{const data=site.coming?.[locale]||{};$(locale+"Tag").value=data.tag||"";$(locale+"Description").value=data.description||"";renderContentItems(locale,data.items||[])});
- renderMenuForm(editableExtras.navigation);renderMetaForm(editableExtras.meta);renderPageLinks(editableExtras.contactLinks);renderPageTranslationEditor();setContentPanel("copy");updateMetaCounters();syncContentJson();
+ renderMenuForm(editableExtras.navigation);renderMetaForm(editableExtras.meta);renderPageLinks(editableExtras.contactLinks);renderPageTranslationEditor();renderPageSeoEditor();setContentPanel("copy");updateMetaCounters();syncContentJson();
 }
 
 function renderMenuForm(items){

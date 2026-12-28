@@ -15,6 +15,11 @@
 <meta property="og:title" content="{{.Title}}">
 <meta property="og:description" content="{{.Description}}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{{.CanonicalURL}}">
+<meta name="twitter:card" content="{{if .OGImage}}summary_large_image{{else}}summary{{end}}">
+<meta name="twitter:title" content="{{.Title}}">
+<meta name="twitter:description" content="{{.Description}}">
+<link rel="canonical" href="{{.CanonicalURL}}">
 {{if .OGImage}}<meta property="og:image" content="{{.OGImage}}">{{end}}
 </head><body><div class="shell">{{template "header" .}}
 <main class="info-page">

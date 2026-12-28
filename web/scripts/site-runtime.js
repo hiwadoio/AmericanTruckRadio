@@ -27,7 +27,8 @@ window.ATR_applyTranslations=function(language){
  window.dispatchEvent(new CustomEvent("atr:languagechange",{detail:{language:lang}}));
 };
 window.ATR_applySiteSettings=function(language){
- const lang=normalizeLanguage(language),data=window.SITE_CONTENT||{},meta=data.meta||{},links=data.contactLinks||{};
+ const lang=normalizeLanguage(language),data=window.SITE_CONTENT||{},globalMeta=data.meta||{},links=data.contactLinks||{};
+ const path=window.location.pathname||"",pageKey=path.includes("/help")?"help":path.includes("/contacts")?"contacts":"home",meta=pageKey==="home"?globalMeta:(data.pageMeta?.[pageKey]||globalMeta);
  document.querySelectorAll("[data-site-href]").forEach(node=>{
   const key=node.dataset.siteHref,value=String(links[key]||"").trim();
   if(key==="email"){
@@ -39,7 +40,7 @@ window.ATR_applySiteSettings=function(language){
   else{node.removeAttribute("href");node.setAttribute("aria-disabled","true")}
  });
  document.querySelectorAll("[data-nav-label]").forEach(node=>{const label=lang==="ru"?node.dataset.ru:node.dataset.en;if(label)node.textContent=label});
- const title=lang==="ru"?meta.titleRu:meta.titleEn,description=lang==="ru"?meta.descriptionRu:meta.descriptionEn;
+ const title=lang==="ru"?(meta.titleRu||globalMeta.titleRu):(meta.titleEn||globalMeta.titleEn),description=lang==="ru"?(meta.descriptionRu||globalMeta.descriptionRu):(meta.descriptionEn||globalMeta.descriptionEn),keywords=meta.keywords||globalMeta.keywords,ogImage=meta.ogImage||globalMeta.ogImage;
  if(title)document.title=title;
  const setMeta=(selector,value,key,keyAttr)=>{
   if(value===undefined||value===null||value==="")return;
@@ -48,12 +49,15 @@ window.ATR_applySiteSettings=function(language){
   node.setAttribute("content",value);
  };
  setMeta('meta[name="description"]',description,"description","name");
- setMeta('meta[name="keywords"]',meta.keywords,"keywords","name");
+ setMeta('meta[name="keywords"]',keywords,"keywords","name");
  setMeta('meta[name="theme-color"]',meta.themeColor,"theme-color","name");
  setMeta('meta[property="og:title"]',title,"og:title","property");
  setMeta('meta[property="og:description"]',description,"og:description","property");
  setMeta('meta[property="og:type"]',"website","og:type","property");
- setMeta('meta[property="og:image"]',meta.ogImage,"og:image","property");
+ setMeta('meta[property="og:image"]',ogImage,"og:image","property");
+ setMeta('meta[name="twitter:title"]',title,"twitter:title","name");
+ setMeta('meta[name="twitter:description"]',description,"twitter:description","name");
+ if(ogImage)setMeta('meta[name="twitter:card"]',"summary_large_image","twitter:card","name");
 };
 window.ATR_initInfoPage=function(){
  const saved=(()=>{try{return localStorage.getItem("atr-lang")==="ru"?"ru":"en"}catch{return"en"}})();

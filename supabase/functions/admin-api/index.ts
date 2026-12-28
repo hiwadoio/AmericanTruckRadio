@@ -170,6 +170,28 @@ function normalizeSiteContent(input: unknown) {
   if(!meta.titleEn||!meta.titleRu||!meta.descriptionEn||!meta.descriptionRu)throw new Error("Title и Description для обоих языков обязательны.");
   if(meta.ogImage){let imageUrl;try{imageUrl=new URL(meta.ogImage)}catch{throw new Error("OG Image должен быть абсолютным HTTPS URL.")}if(imageUrl.protocol!=="https:"||!imageUrl.hostname||imageUrl.username||imageUrl.password)throw new Error("OG Image должен быть абсолютным HTTPS URL без логина и пароля.");}
   if(!/^#[0-9a-f]{6}$/i.test(meta.themeColor))throw new Error("Theme Color должен быть HEX-цветом, например #18251f.");
+  const pageMetaDefaults = {"help":{"titleEn":"Help & Guide | American Truck Radio","titleRu":"Помощь и инструкции | American Truck Radio","descriptionEn":"Installation instructions, radio troubleshooting and guidance for American Truck Simulator players.","descriptionRu":"Инструкции по установке радио, устранению проблем и использованию мода American Truck Simulator.","keywords":"American Truck Radio help, ATS radio installation, troubleshooting","ogImage":""},"contacts":{"titleEn":"Contact | American Truck Radio","titleRu":"Контакты | American Truck Radio","descriptionEn":"Contact the American Truck Radio project, send feedback or suggest improvements.","descriptionRu":"Свяжитесь с проектом American Truck Radio, отправьте отзыв или предложите улучшения.","keywords":"American Truck Radio contact, support, feedback","ogImage":""}};
+  const rawPageMeta = data.pageMeta && typeof data.pageMeta === "object" ? data.pageMeta : {};
+  const pageMeta: Record<string, any> = {};
+  for (const page of ["help", "contacts"]) {
+    const raw = rawPageMeta[page] && typeof rawPageMeta[page] === "object" ? rawPageMeta[page] : {};
+    const fallback = pageMetaDefaults[page];
+    const value = {
+      titleEn: String(raw.titleEn ?? fallback.titleEn).trim().slice(0,180),
+      titleRu: String(raw.titleRu ?? fallback.titleRu).trim().slice(0,180),
+      descriptionEn: String(raw.descriptionEn ?? fallback.descriptionEn).trim().slice(0,320),
+      descriptionRu: String(raw.descriptionRu ?? fallback.descriptionRu).trim().slice(0,320),
+      keywords: String(raw.keywords ?? fallback.keywords).trim().slice(0,500),
+      ogImage: String(raw.ogImage ?? "").trim().slice(0,500),
+    };
+    if (!value.titleEn || !value.titleRu || !value.descriptionEn || !value.descriptionRu) throw new Error("SEO title и description обязательны для страницы " + page + " (EN/RU).");
+    if (value.ogImage) {
+      let imageUrl: URL;
+      try { imageUrl = new URL(value.ogImage); } catch { throw new Error("OG image для страницы " + page + " должен быть абсолютным HTTPS URL."); }
+      if (imageUrl.protocol !== "https:" || !imageUrl.hostname || imageUrl.username || imageUrl.password) throw new Error("OG image для страницы " + page + " должен быть HTTPS URL без логина и пароля.");
+    }
+    pageMeta[page] = value;
+  }
   const pageKeys:Record<string,string[]> = {
     help:["heroTitle","heroDescription","aboutTitle","aboutDescription","aboutOpenMod","aboutOpenRadio","installationTitle","installationStep1","installationStep2","installationStep3","installationNote","reportTitle","reportDescription","reportStations","requestTitle","requestDescription","requestNote","troubleshootingTitle","troubleshootingStep1","troubleshootingStep2","troubleshootingStep3","troubleshootingStep4","contactTitle","contactDescription","contactButton","footerDisclaimer"],
     contacts:["heroTitle","heroDescription","projectTitle","emailDescription","modDescription","githubDescription","telegramDescription","telegramPlaceholder","messageTitle","messageDescription","nameLabel","subjectLabel","messageLabel","sendMessage","privacyNotice","footerDisclaimer","namePlaceholder"],
@@ -195,7 +217,7 @@ function normalizeSiteContent(input: unknown) {
   const validHttps=(value:string)=>{try{const u=new URL(value);return u.protocol==="https:"&&!!u.hostname&&!u.username&&!u.password}catch{return false}};
   for(const key of ["steam","github"] as const)if(!validHttps(contactLinks[key]))throw new Error("Ссылка "+key+" должна быть абсолютным HTTPS URL.");
   if(contactLinks.telegram&&!validHttps(contactLinks.telegram))throw new Error("Ссылка Telegram должна быть абсолютным HTTPS URL.");
-  return {version:data.version.trim(),coming,navigation,meta,pages,contactLinks};
+  return {version:data.version.trim(),coming,navigation,meta,pageMeta,pages,contactLinks};
 }
 
 function normalizeTranslations(input: unknown) {
@@ -640,6 +662,7 @@ Deno.serve(async (req: Request) => {
           locales, navigation: { added: menuAdded, removed: menuRemoved, updated: menuUpdated,
             order_changed: JSON.stringify(oldOrder) !== JSON.stringify(newOrder), before_order: oldOrder, after_order: newOrder },
           meta: diff(oldContent.meta || {}, siteContent.meta || {}, ["titleEn", "titleRu", "descriptionEn", "descriptionRu", "keywords", "ogImage", "themeColor"]),
+          page_meta: Object.fromEntries(["help","contacts"].map((page) => [page, diff(oldContent.pageMeta?.[page] || {}, siteContent.pageMeta?.[page] || {}, ["titleEn","titleRu","descriptionEn","descriptionRu","keywords","ogImage"])])),
           pages: Object.fromEntries(Object.keys(siteContent.pages).map((page) => [page, Object.fromEntries(["en","ru"].map((locale) => [locale, diff(oldContent.pages?.[page]?.[locale] || {}, siteContent.pages[page][locale], Object.keys(siteContent.pages[page][locale]))]))])),
           contact_links: diff(oldContent.contactLinks || {}, siteContent.contactLinks || {}, ["email","steam","github","telegram"]),
         };
