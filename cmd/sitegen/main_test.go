@@ -73,7 +73,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	adminPage, err := os.ReadFile(filepath.Join(output, "admin", "index.html"))
 	if err != nil { t.Fatal(err) }
 	adminHTML := string(adminPage)
-	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="./web/admin/admin.css`, `src="./web/admin/admin.js"`, `id="loginForm"`, `data-tab="overview"`} {
+	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="./web/admin/admin.css`, `src="./web/admin/admin.js`, `id="loginForm"`, `data-tab="overview"`} {
 		if !strings.Contains(adminHTML, expected) { t.Errorf("generated admin page missing %q", expected) }
 	}
 	if strings.Contains(adminHTML, "<style") || strings.Contains(adminHTML, "<script>") { t.Error("admin page still contains inline CSS or JavaScript") }
