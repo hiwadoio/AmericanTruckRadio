@@ -158,15 +158,17 @@ function normalizeSiteContent(input: unknown) {
   const ids=new Set<string>();
   const navigation=raw.map((item:any,i:number)=>{
     if(!item||typeof item!=="object")throw new Error("Проверь пункт меню №"+(i+1)+".");
-    const id=String(item.id||"menu-"+(i+1)).trim().slice(0,40),en=typeof item.en==="string"?item.en.trim():"",ru=typeof item.ru==="string"?item.ru.trim():"",href=typeof item.href==="string"?item.href.trim():"",kind=["link","request","broken"].includes(item.kind)?item.kind:"link";
-    if(!id||ids.has(id)||!en||!ru||en.length>80||ru.length>80||!href||href.length>500)throw new Error("Проверь названия, ссылку и уникальность пункта меню №"+(i+1)+".");
-    if(!/^(https?:\/\/|\.?\.?\/|#)/i.test(href))throw new Error("Ссылка пункта меню должна быть http(s), относительным URL или якорем.");
-    ids.add(id);return {id,en,ru,href,kind,style:["nav-request","nav-report","nav-help","nav-contacts","nav-workshop"].includes(item.style)?item.style:"",visible:item.visible!==false,external:item.external===true};
+    const id=String(item.id||"menu-"+(i+1)).trim().slice(0,40),en=typeof item.en==="string"?item.en.trim():"",ru=typeof item.ru==="string"?item.ru.trim():"",href=typeof item.href==="string"?item.href.trim():"",kind=["link","request","broken"].includes(item.kind)?item.kind:"link",external=item.external===true;
+    if(!id||ids.has(id)||!en||!ru||en.length>80||ru.length>80||!href||href.length>500||/[\r\n]/.test(href))throw new Error("Проверь названия, ссылку и уникальность пункта меню №"+(i+1)+".");
+    let parsedHref;try{parsedHref=new URL(href,"https://atr.invalid/")}catch{throw new Error("Ссылка пункта меню №"+(i+1)+" имеет неверный формат.")}
+    if(external){if(kind!=="link"||parsedHref.protocol!=="https:"||parsedHref.origin==="https://atr.invalid"||!parsedHref.hostname||parsedHref.username||parsedHref.password)throw new Error("Внешняя ссылка пункта меню должна быть абсолютным HTTPS URL без логина и пароля.")}
+    else if(parsedHref.origin!=="https://atr.invalid"||href.startsWith("//"))throw new Error("Внутренняя ссылка пункта меню должна быть относительным URL.");
+    ids.add(id);return {id,en,ru,href,kind,style:["nav-request","nav-report","nav-help","nav-contacts","nav-workshop"].includes(item.style)?item.style:"",visible:item.visible!==false,external};
   });
   const m=data.meta&&typeof data.meta==="object"?data.meta:{};
   const meta={titleEn:String(m.titleEn??"American Truck Radio | The Open Road Radio").trim().slice(0,180),titleRu:String(m.titleRu??"American Truck Radio | Радио открытой дороги").trim().slice(0,180),descriptionEn:String(m.descriptionEn??"American Truck Radio — internet radio stations for the open roads of American Truck Simulator.").trim().slice(0,320),descriptionRu:String(m.descriptionRu??"American Truck Radio — интернет-радиостанции для дорог American Truck Simulator.").trim().slice(0,320),keywords:String(m.keywords??"American Truck Radio, American Truck Simulator, ATS radio, internet radio, truck simulator").trim().slice(0,500),ogImage:String(m.ogImage??"").trim().slice(0,500),themeColor:String(m.themeColor??"#18251f").trim().slice(0,20)};
   if(!meta.titleEn||!meta.titleRu||!meta.descriptionEn||!meta.descriptionRu)throw new Error("Title и Description для обоих языков обязательны.");
-  if(meta.ogImage&&!/^https:\/\//i.test(meta.ogImage))throw new Error("OG Image должен быть HTTPS URL.");
+  if(meta.ogImage){let imageUrl;try{imageUrl=new URL(meta.ogImage)}catch{throw new Error("OG Image должен быть абсолютным HTTPS URL.")}if(imageUrl.protocol!=="https:"||!imageUrl.hostname||imageUrl.username||imageUrl.password)throw new Error("OG Image должен быть абсолютным HTTPS URL без логина и пароля.");}
   if(!/^#[0-9a-f]{6}$/i.test(meta.themeColor))throw new Error("Theme Color должен быть HEX-цветом, например #18251f.");
   return {version:data.version.trim(),coming,navigation,meta};
 }
@@ -186,14 +188,17 @@ function serializeSiteContent(input: unknown) {
   return JSON.stringify(normalizeSiteContent(input), null, 2) + "\n";
 }
 
-async function readRepoFile(path: string) {
-  const file = await gh(`/repos/${GH_REPO}/contents/${path}?ref=${GH_BRANCH}`);
+async function readRepoFile(path: string, ref = GH_BRANCH) {
+  const file = await gh(`/repos/${GH_REPO}/contents/${path}?ref=${ref}`);
   const binary = atob(file.content.replace(/\n/g,""));
   const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
   return { sha: file.sha, content: new TextDecoder().decode(bytes) };
 }
-async function commitFiles(files: Record<string,string>, message: string) {
+async function commitFiles(files: Record<string,string>, message: string, expectedHead: string) {
   const ref = await gh(`/repos/${GH_REPO}/git/ref/heads/${GH_BRANCH}`);
+  if (!expectedHead || ref.object.sha !== expectedHead) {
+    throw new Error("EDITOR_CONFLICT: Ветка main изменилась после загрузки редактора. Обнови данные перед сохранением.");
+  }
   const parent = await gh(`/repos/${GH_REPO}/git/commits/${ref.object.sha}`);
   const blobs = await Promise.all(Object.entries(files).map(async ([path,content]) => {
     const blob = await gh(`/repos/${GH_REPO}/git/blobs`, { method:"POST", body:JSON.stringify({content,encoding:"utf-8"}) });
@@ -485,12 +490,21 @@ Deno.serve(async (req: Request) => {
     };
     console.info(JSON.stringify({ level: "info", event: "admin_save_started", request_id: requestId, actor: actor.profile.username, section: mode }));
     try {
+      const initialRef = await gh(`/repos/${GH_REPO}/git/ref/heads/${GH_BRANCH}`);
       if (action === "editor_get") {
-        const [sii, site] = await Promise.all([readRepoFile("live_streams.sii"), readRepoFile("site-content.json")]);
+        const [sii, site] = await Promise.all([
+          readRepoFile("live_streams.sii", initialRef.object.sha),
+          readRepoFile("site-content.json", initialRef.object.sha),
+        ]);
         const siteContent = parseSiteContent(site.content);
         const parsedStations = requireValidSii(sii.content);
         return json({ live_streams_sii: sii.content, site_content: siteContent, station_count: parsedStations.stations.length,
-          station_warnings: parsedStations.warnings, files: { live_streams_sii: sii.sha, site_content: site.sha } });
+          station_warnings: parsedStations.warnings, head: initialRef.object.sha,
+          files: { live_streams_sii: sii.sha, site_content: site.sha } });
+      }
+      const expectedHead = typeof body.expected_head === "string" ? body.expected_head : "";
+      if (!expectedHead || initialRef.object.sha !== expectedHead) {
+        throw new Error("EDITOR_CONFLICT: Ветка main изменилась после загрузки редактора. Обнови данные перед сохранением.");
       }
       if ((mode === "radio_stations" || mode === "all") && (typeof body.live_streams_sii !== "string" || body.live_streams_sii.length > 2_000_000)) throw new Error("Некорректный live_streams.sii.");
       if ((mode === "site_content" || mode === "all") && (!body.site_content || typeof body.site_content !== "object")) throw new Error("Не передан Site content.");
@@ -553,7 +567,7 @@ Deno.serve(async (req: Request) => {
       }
       if (Object.keys(changedFiles).length === 0) {
         await writeAudit("save_noop", { changes, files: [] });
-        return json({ success: true, no_changes: true, request_id: requestId, commit: null, files: [],
+        return json({ success: true, no_changes: true, request_id: requestId, commit: null, head: initialRef.object.sha, files: [],
           station_count: parsedStations?.stations.length ?? null, normalized_sii: parsedStations?.sii ?? null,
           warnings: parsedStations?.warnings ?? [], site_version: siteContent?.version ?? null });
       }
@@ -561,17 +575,17 @@ Deno.serve(async (req: Request) => {
       Object.assign(files, changedFiles);
       const commitMessage = mode === "site_content" ? "Update site content and SEO metadata from admin"
         : mode === "radio_stations" ? "Update radio station catalog from admin" : "Update site content and radio stations from admin";
-      const commit = await commitFiles(files, commitMessage);
+      const commit = await commitFiles(files, commitMessage, expectedHead);
       const details = { commit, files: Object.keys(files), changes, station_count: parsedStations?.stations.length ?? null, site_version: siteContent?.version ?? null };
       const event = mode === "site_content" ? "site_content_saved" : mode === "radio_stations" ? "radio_stations_saved" : "site_and_stations_saved";
       await writeAudit(event, details);
       console.info(JSON.stringify({ level: "info", event: "admin_save_succeeded", request_id: requestId, actor: actor.profile.username, section: mode, commit, files: Object.keys(files) }));
-      return json({ success: true, request_id: requestId, commit, files: Object.keys(files),
+      return json({ success: true, request_id: requestId, commit, head: commit, files: Object.keys(files),
         station_count: parsedStations?.stations.length ?? null, normalized_sii: parsedStations?.sii ?? null,
         warnings: parsedStations?.warnings ?? [], site_version: siteContent?.version ?? null });
     } catch (error) {
       const raw = error instanceof Error ? error.message : "Не удалось выполнить операцию.";
-      const conflict = /Update is not a fast forward|reference update failed|non-fast-forward/i.test(raw);
+      const conflict = /EDITOR_CONFLICT|Update is not a fast forward|reference update failed|non-fast-forward/i.test(raw);
       const safe = conflict ? "Ветка main изменилась во время сохранения. Обнови данные и повтори попытку." : raw;
       await writeAudit("save_failed", { error: safe, error_name: error instanceof Error ? error.name : "UnknownError" });
       console.error(JSON.stringify({ level: "error", event: "admin_save_failed", request_id: requestId, actor: actor.profile.username, section: mode, error: safe }));

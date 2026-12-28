@@ -45,13 +45,15 @@ async function loadHealth(){
  const button=$("monitorRefresh");if(button)button.disabled=true;message("healthMessage","Выполняю проверки…");
  const checks=await Promise.allSettled([
   call("me"),
-  fetch("https://hiwadoio.github.io/AmericanTruckRadio/?health="+Date.now(),{cache:"no-store"}),
+  fetch("../?health="+Date.now(),{cache:"no-store"}),
   fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio"),
   fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio/actions/runs?per_page=1"),
-  fetchJSON("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/stations.json"),
-  fetchJSON("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/site-content.json"),
+  fetchJSON("../stations.json?health="+Date.now()),
+  fetchJSON("../site-content.json?health="+Date.now()),
   call("audit_list"),
-  role==="super_admin"?call("list_admins"):Promise.resolve(null)
+  role==="super_admin"?call("list_admins"):Promise.resolve(null),
+  fetch("../styles.css?health="+Date.now(),{cache:"no-store"}),
+  fetch("../app.js?health="+Date.now(),{cache:"no-store"})
  ]);
  const ok=i=>checks[i].status==="fulfilled"&&(i===0||checks[i].value.ok!==false);
  const value=i=>checks[i].status==="fulfilled"?checks[i].value:null;
@@ -61,7 +63,9 @@ async function loadHealth(){
   {id:"github",name:"GitHub API",status:ok(2)?"online":"offline",detail:ok(2)?"Репозиторий доступен · "+(value(2).default_branch||"main")+".":(checks[2].reason?.message||"GitHub API недоступен.")},
   {id:"actions",name:"GitHub Actions",status:ok(3)?(value(3).workflow_runs?.[0]?.status==="completed"&&value(3).workflow_runs?.[0]?.conclusion==="success"?"online":value(3).workflow_runs?.[0]?.status==="completed"?"degraded":"warning"):"unknown",detail:ok(3)&&value(3).workflow_runs?.[0]?"Последний запуск #"+value(3).workflow_runs[0].run_number+" · "+(value(3).workflow_runs[0].conclusion||value(3).workflow_runs[0].status)+".":"Не удалось получить статус workflow."},
   {id:"catalog",name:"Station catalog",status:ok(4)&&Array.isArray(value(4))? "online":"offline",detail:ok(4)&&Array.isArray(value(4))?value(4).length+" записей в опубликованном stations.json.":"Каталог не прочитан или имеет неверный формат."},
-  {id:"content",name:"Site content",status:ok(5)&&value(5).version?"online":"offline",detail:ok(5)&&value(5).version?"Контент сайта доступен · версия "+value(5).version+".":"Не удалось прочитать site-content.json."}
+  {id:"content",name:"Published site content",status:ok(5)&&value(5).version?"online":"offline",detail:ok(5)&&value(5).version?"Опубликованный site-content.json доступен · версия "+value(5).version+".":"Не удалось прочитать опубликованный site-content.json."},
+  {id:"css",name:"Published CSS assets",status:ok(8)?"online":"offline",detail:ok(8)?"styles.css загружается с GitHub Pages.":(checks[8].reason?.message||"Опубликованный CSS недоступен.")},
+  {id:"js",name:"Published JavaScript assets",status:ok(9)?"online":"offline",detail:ok(9)?"app.js загружается с GitHub Pages.":(checks[9].reason?.message||"Опубликованный JavaScript недоступен.")}
  ];
  lastHealth={services,checkedAt:new Date().toISOString(),workflow:ok(3)?value(3).workflow_runs?.[0]||null:null,stationCount:ok(4)&&Array.isArray(value(4))?value(4).length:null,version:ok(5)?value(5).version:null,adminCount:ok(7)&&value(7)?.admins?value(7).admins.length:null,logs:ok(6)?value(6).logs||[]:[]};
  renderServices($("healthGrid"),services);
@@ -90,7 +94,7 @@ async function loadOverview(){await loadHealth();}
 async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="Удалить";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
-let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, editableExtras={navigation:[],meta:{}};
+let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, editableExtras={navigation:[],meta:{}};
 const STATIONS_PER_PAGE=20;
 function setContentPanel(name){document.querySelectorAll("[data-content-panel]").forEach(b=>b.classList.toggle("active",b.dataset.contentPanel===name));document.querySelectorAll("[data-content-view]").forEach(p=>{const active=p.dataset.contentView===name;p.classList.toggle("hidden",!active);p.classList.toggle("active",active)})}
 document.querySelectorAll("[data-content-panel]").forEach(b=>b.addEventListener("click",()=>setContentPanel(b.dataset.contentPanel)));
@@ -255,7 +259,7 @@ $("auditFilter").addEventListener("change",renderAudit);
 $("setupForm").addEventListener("submit",async e=>{e.preventDefault();message("setupMessage","");if($("setupPassword").value!==$("setupPassword2").value)return message("setupMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{const out=await call("bootstrap",{token:$("setupToken").value,username:$("setupUsername").value,password:$("setupPassword").value},false);if(out.access_token){token=out.access_token;persistAdminToken(token);showDashboard(out.user)}else{message("setupMessage",out.message||"Администратор создан. Теперь войди.",true);showAuth("login")}}catch(err){message("setupMessage",err.message)}finally{btn.disabled=false}});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const btn=e.submitter;btn.disabled=true;try{const out=await call("login",{username:$("loginUsername").value,password:$("loginPassword").value},false);token=out.access_token;persistAdminToken(token);showDashboard(out.user)}catch(err){message("loginMessage",err.message)}finally{btn.disabled=false}});
 $("logout").addEventListener("click",()=>{token="";clearAdminToken();showAuth("login")});
-async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");$("stationsSource").value=data.live_streams_sii;renderContentForm(data.site_content);serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
+async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");editorHead=data.head||"";$("stationsSource").value=data.live_streams_sii;renderContentForm(data.site_content);serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
 $("reloadEditor").addEventListener("click",loadEditor);
 
 $("validateCatalog").addEventListener("click",async()=>{
@@ -283,8 +287,8 @@ async function publishEditor(mode){
  const formOpen=!$("stationFormWrap").classList.contains("hidden");if((mode==="all"||mode==="stations")&&formOpen)return message(mode==="all"?"globalSaveMessage":"stationSaveMessage","Сначала нажми SAVE STATION или CANCEL в форме станции.");
  const button=$(mode==="all"?"saveAll":mode==="stations"?"saveStations":"saveContent"),messageId=mode==="all"?"globalSaveMessage":mode==="stations"?"stationSaveMessage":"contentMessage";
  message(messageId,mode==="all"?"Публикую оба раздела…":mode==="stations"?"Сохраняю каталог радиостанций…":"Сохраняю Site content…");button.disabled=true;
- try{let payload={},action="";if(mode==="all"){payload={live_streams_sii:$("stationsSource").value,site_content:JSON.parse($("siteContent").value)};action="editor_save"}else if(mode==="stations"){payload={live_streams_sii:$("stationsSource").value};action="editor_save_stations"}else{payload={site_content:JSON.parse($("siteContent").value)};action="editor_save_content"}
- const result=await call(action,payload);if(typeof result.normalized_sii==="string"){$("stationsSource").value=result.normalized_sii;stationRows=parseStations(result.normalized_sii);renderStationFilters();serverSnapshot.sii=$("stationsSource").value}
+ try{if(!editorHead)throw new Error("Не удалось определить версию GitHub. Перезагрузи редактор.");let payload={},action="";if(mode==="all"){payload={live_streams_sii:$("stationsSource").value,site_content:JSON.parse($("siteContent").value),expected_head:editorHead};action="editor_save"}else if(mode==="stations"){payload={live_streams_sii:$("stationsSource").value,expected_head:editorHead};action="editor_save_stations"}else{payload={site_content:JSON.parse($("siteContent").value),expected_head:editorHead};action="editor_save_content"}
+ const result=await call(action,payload);if(result.head)editorHead=result.head;if(typeof result.normalized_sii==="string"){$("stationsSource").value=result.normalized_sii;stationRows=parseStations(result.normalized_sii);renderStationFilters();serverSnapshot.sii=$("stationsSource").value}
  if(mode==="all")serverSnapshot=currentEditorState();else if(mode==="content")serverSnapshot.site=$("siteContent").value;
  if(!editorDirty())clearDraft();else saveDraftSoon();updateDirty();const commit=String(result.commit||"").slice(0,8);
  const resultText=result.no_changes?"Изменений нет — опубликованные данные уже актуальны.":mode==="all"?"Оба раздела опубликованы одним коммитом "+commit+".":mode==="stations"?"Каталог опубликован · "+result.station_count+" станций · коммит "+commit+".":"Site content опубликован · коммит "+commit+".";

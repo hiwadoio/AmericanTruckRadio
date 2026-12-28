@@ -60,7 +60,7 @@ form.addEventListener("submit",async event=>{
    details:String(data.details||"").trim(),website:String(data.website||""),altcha:data.altcha
   })});
   const result=await response.json().catch(()=>({}));
-  if(!response.ok||!result.success)throw new Error(result.error||"Request failed");
+  if(!response.ok||!(result.success===true||result.ok===true))throw new Error(result.error||"Request failed");
   $("issueStatus").textContent=t.success;$("issueStatus").classList.add("success");
   form.reset();resetCaptcha();window.setTimeout(close,1800);
  }catch(error){

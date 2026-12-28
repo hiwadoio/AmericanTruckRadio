@@ -206,7 +206,7 @@ Deno.serve(async (req: Request) => {
       console.error("GitHub issue creation failed", gh.status, result?.message);
       return json(502, { error: "GitHub could not create the issue" });
     }
-    return json(200, { ok: true, issueUrl: result.html_url });
+    return json(200, { ok: true, success: true, issueUrl: result.html_url });
   } catch (error) {
     console.error("Submission error", error);
     return json(400, { error: "Invalid submission" });

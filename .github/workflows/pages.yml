@@ -39,6 +39,7 @@ jobs:
           node --check web/scripts/site-runtime.js
           node --check web/admin/admin.js
           node scripts/check-translations.mjs
+          node scripts/check-api-contracts.mjs
           node scripts/build-css.mjs --check
           node scripts/check-css.mjs
 
@@ -105,3 +106,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Check out smoke-test script
+        uses: actions/checkout@v4
+
+      - name: Smoke-test deployed GitHub Pages
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: node scripts/smoke-test-deployment.mjs "$SITE_URL"
