@@ -1,6 +1,6 @@
 /* Site-editable content: managed from the American Truck Radio admin panel. */
 window.SITE_CONTENT = {
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "coming": {
     "en": {
       "tag": "IN THE WORKS",
@@ -34,7 +34,7 @@ window.SITE_CONTENT = {
         },
         {
           "title": "Заявки из сообщества",
-          "status": "Проверка работоспособности потоков"
+          "status": "Проверка потоков"
         }
       ]
     }
