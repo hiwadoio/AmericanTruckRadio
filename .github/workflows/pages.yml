@@ -33,6 +33,7 @@ jobs:
               'styles.css',
               'app.js',
               'site-content.js',
+              'site-runtime.js',
               'favicon.svg',
               'help.html',
               'contacts.html'
