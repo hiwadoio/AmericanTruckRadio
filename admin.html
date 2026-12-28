@@ -104,8 +104,8 @@ async function loadAdmins(){try{const data=await call("list_admins");$("adminLis
 
 const DRAFT_KEY="atr-admin-draft-v2";
 let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null;
-function currentEditorState(){return {sii:$("stationsSource")?.value||"",site:$("siteContent")?.value||""}}
-function editorDirty(){const now=currentEditorState();return !!serverSnapshot&&(now.sii!==serverSnapshot.sii||now.site!==serverSnapshot.site)}
+function currentEditorState(){const formOpen=$("stationFormWrap")&&!$("stationFormWrap").classList.contains("hidden");return {sii:$("stationsSource")?.value||"",site:$("siteContent")?.value||"",stationForm:formOpen?{editingStation,url:$("stUrl").value,name:$("stName").value,genre:$("stGenre").value,language:$("stLanguage").value,bitrate:$("stBitrate").value,flag:$("stFlag").value}:null}}
+function editorDirty(){const now=currentEditorState();return !!serverSnapshot&&(now.sii!==serverSnapshot.sii||now.site!==serverSnapshot.site||!!now.stationForm)}
 function updateDirty(){
  const dirty=editorDirty();$("dirtyIndicator").textContent=dirty?"● UNSAVED CHANGES":"";
  if(dirty)saveDraftSoon();
@@ -121,6 +121,7 @@ function recoverDraft(){
  if(confirm("Найден локальный черновик от "+new Date(draft.savedAt).toLocaleString()+". Восстановить несохранённые изменения?")){
   if(typeof draft.sii==="string")$("stationsSource").value=draft.sii;
   if(typeof draft.site==="string")$("siteContent").value=draft.site;
+  if(draft.stationForm){openStationForm(Number.isInteger(draft.stationForm.editingStation)?draft.stationForm.editingStation:-1);[["stUrl","url"],["stName","name"],["stGenre","genre"],["stLanguage","language"],["stBitrate","bitrate"],["stFlag","flag"]].forEach(([id,key])=>$(id).value=draft.stationForm[key]??"")}
  }
 }
 window.addEventListener("beforeunload",e=>{if(editorDirty()){e.preventDefault();e.returnValue=""}});
@@ -180,6 +181,7 @@ $("cancelStation").addEventListener("click",()=>$("stationFormWrap").classList.a
 $("stationSearch").addEventListener("input",renderStationFilters);
 $("stationLanguage").addEventListener("change",renderStationFilters);
 $("stationGenre").addEventListener("change",renderStationFilters);
+["stUrl","stName","stGenre","stLanguage","stBitrate","stFlag"].forEach(id=>$(id).addEventListener("input",updateDirty));
 $("stationForm").addEventListener("submit",e=>{
  e.preventDefault();const row={url:$("stUrl").value.trim(),name:$("stName").value.trim(),genre:$("stGenre").value.trim(),language:$("stLanguage").value.trim().toUpperCase(),bitrate:$("stBitrate").value.trim(),flag:$("stFlag").value.trim()};
  const next=stationRows.slice();if(editingStation>=0)next[editingStation]=row;else next.push(row);
