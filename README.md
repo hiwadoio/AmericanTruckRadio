@@ -70,7 +70,9 @@ deno check --no-lock supabase/functions/submit-station-report/index.ts
 go run ./cmd/sitegen --source . --output dist
 ```
 
-Canonical sources are `live_streams.sii`, `stations.json` and `site-content.json`. The Go builder validates them and generates the static routes, `station-catalog.json` and `site-content.js` in `dist/`. Do not edit generated output directly. See [the architecture guide](docs/architecture.md) and [Supabase backend notes](supabase/README.md).
+Canonical sources are `live_streams.sii`, `stations.json` and `site-content.json`. The Go builder validates them and generates the static routes, `station-catalog.json` and `site-content.js` in `dist/`. Do not edit generated output directly. The pinned Deno dependencies are recorded in `deno.lock` and checked in CI with `--frozen`.
+
+See [the architecture guide](docs/architecture.md) and [Supabase backend notes](supabase/README.md).
 
 ## Разработка
 
