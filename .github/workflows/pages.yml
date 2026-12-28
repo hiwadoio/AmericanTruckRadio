@@ -30,6 +30,10 @@ jobs:
             --output "${RUNNER_TEMP}/source.tar.gz"
           tar -xzf "${RUNNER_TEMP}/source.tar.gz" --strip-components=1 -C source
 
+      - name: Check admin JavaScript syntax
+        working-directory: source
+        run: node --check web/admin/admin.js
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
