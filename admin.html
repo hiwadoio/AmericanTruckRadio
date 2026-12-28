@@ -77,6 +77,14 @@
 <div class="field"><label for="contentVersion">Версия мода</label><input id="contentVersion" maxlength="40" placeholder="v1.0.0"></div>
 <div class="content-locale" data-locale="en"><h3>English · EN</h3><div class="field"><label for="enTag">Метка блока</label><input id="enTag"></div><div class="field"><label for="enDescription">Описание</label><textarea id="enDescription"></textarea></div><div class="row" style="justify-content:space-between"><strong>Пункты</strong><button id="addEnItem" class="btn ghost" type="button">+ ADD ITEM</button></div><div id="enItems" class="content-items"></div></div>
 <div class="content-locale" data-locale="ru"><h3>Русский · RU</h3><div class="field"><label for="ruTag">Метка блока</label><input id="ruTag"></div><div class="field"><label for="ruDescription">Описание</label><textarea id="ruDescription"></textarea></div><div class="row" style="justify-content:space-between"><strong>Пункты</strong><button id="addRuItem" class="btn ghost" type="button">+ ДОБАВИТЬ ПУНКТ</button></div><div id="ruItems" class="content-items"></div></div>
+
+<div class="divider"></div><h2>Header menu</h2><p class="sub">Добавляй, редактируй, удаляй и переставляй пункты меню. Названия задаются отдельно для EN и RU.</p>
+<div class="row" style="justify-content:space-between"><strong>Пункты меню</strong><button id="addMenuItem" class="btn ghost" type="button">+ ADD MENU ITEM</button></div><div id="menuEditor" class="content-items"></div>
+<div class="divider"></div><h2>SEO & site meta</h2>
+<div class="field"><label for="metaTitleEn">Title · EN</label><input id="metaTitleEn" maxlength="180"></div><div class="field"><label for="metaTitleRu">Title · RU</label><input id="metaTitleRu" maxlength="180"></div>
+<div class="field"><label for="metaDescriptionEn">Description · EN</label><textarea id="metaDescriptionEn" maxlength="320"></textarea></div><div class="field"><label for="metaDescriptionRu">Description · RU</label><textarea id="metaDescriptionRu" maxlength="320"></textarea></div>
+<div class="field"><label for="metaKeywords">Keywords</label><textarea id="metaKeywords" maxlength="500"></textarea><span class="hint">Meta keywords почти не влияют на ранжирование Google, но поле доступно для совместимости.</span></div>
+<div class="field"><label for="metaOgImage">Open Graph image URL</label><input id="metaOgImage" type="url" placeholder="https://example.com/preview.jpg"></div><div class="field"><label for="metaThemeColor">Theme color</label><input id="metaThemeColor" maxlength="7" placeholder="#18251f"></div>
 <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
 <div class="row"><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT</button><span id="contentMessage" class="message" aria-live="polite"></span></div></section>
 <section class="section hidden" id="stationsSection">
@@ -124,7 +132,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
-let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0;
+let serverSnapshot="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, editableExtras={navigation:[],meta:{}};
 const STATIONS_PER_PAGE=20;
 function renderContentItems(locale,items=[]){
  const root=$(locale+"Items");root.replaceChildren();
@@ -138,15 +146,44 @@ function renderContentItems(locale,items=[]){
 }
 function readContentItems(locale){return [...$(locale+"Items").querySelectorAll(".content-item")].map(row=>{const inputs=row.querySelectorAll("input");return {title:inputs[0].value.trim(),status:inputs[1].value.trim()}}).filter(x=>x.title||x.status)}
 function syncContentJson(){
- const site={version:$("contentVersion").value.trim(),coming:{}};
+ editableExtras={navigation:readMenuItems(),meta:readMetaForm()};
+ const site={...editableExtras,version:$("contentVersion").value.trim(),coming:{}};
  ["en","ru"].forEach(locale=>{site.coming[locale]={tag:$(locale+"Tag").value.trim(),description:$(locale+"Description").value.trim(),items:readContentItems(locale)}});
  $("siteContent").value=JSON.stringify(site,null,2);
 }
 function renderContentForm(site){
+ editableExtras={navigation:Array.isArray(site.navigation)?site.navigation:[],meta:site.meta||{}};
  $("contentVersion").value=site.version||"";
  ["en","ru"].forEach(locale=>{const data=site.coming?.[locale]||{};$(locale+"Tag").value=data.tag||"";$(locale+"Description").value=data.description||"";renderContentItems(locale,data.items||[])});
- syncContentJson();
+ renderMenuForm(editableExtras.navigation);renderMetaForm(editableExtras.meta);syncContentJson();
 }
+
+function renderMenuForm(items){
+ const root=$("menuEditor");root.replaceChildren();
+ items.forEach((item,index)=>{
+  const card=document.createElement("div");card.className="content-locale";
+  const head=document.createElement("div");head.className="row";head.style.justifyContent="space-between";
+  const heading=document.createElement("strong");heading.textContent="MENU ITEM "+(index+1);
+  const actions=document.createElement("div");actions.className="row";
+  const move=(label,delta,disabled)=>{const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent=label;b.disabled=disabled;b.addEventListener("click",()=>{const a=readMenuItems();[a[index],a[index+delta]]=[a[index+delta],a[index]];renderMenuForm(a);syncContentJson();updateDirty()});return b};
+  const del=document.createElement("button");del.type="button";del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",()=>{if(!confirm("Удалить пункт меню?"))return;const a=readMenuItems();a.splice(index,1);renderMenuForm(a);syncContentJson();updateDirty()});
+  actions.append(move("↑",-1,index===0),move("↓",1,index===items.length-1),del);head.append(heading,actions);card.append(head);
+  const fields=document.createElement("div");fields.className="station-fields";
+  const inputField=(label,key,value)=>{const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.dataset.key=key;input.value=value||"";input.addEventListener("input",()=>{syncContentJson();updateDirty()});l.append(input);wrap.append(l);fields.append(wrap)};
+  inputField("Label · EN","en",item.en);inputField("Название · RU","ru",item.ru);inputField("URL / HREF","href",item.href);inputField("Internal ID","id",item.id);
+  const selectField=(label,key,value,options)=>{const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const select=document.createElement("select");select.dataset.key=key;options.forEach(pair=>{const o=document.createElement("option");o.value=pair[0];o.textContent=pair[1];select.append(o)});select.value=value||"";select.addEventListener("change",()=>{syncContentJson();updateDirty()});l.append(select);wrap.append(l);fields.append(wrap)};
+  selectField("Action","kind",item.kind||"link",[["link","Ordinary link"],["request","Request station"],["broken","Report broken station"]]);
+  selectField("Style","style",item.style,[["","Default"],["nav-request","Request"],["nav-report","Report"],["nav-help","Help"],["nav-contacts","Contacts"],["nav-workshop","Workshop"]]);
+  const flags=document.createElement("div");flags.className="field";
+  [["visible","Visible",item.visible!==false],["external","Open in new tab",item.external===true]].forEach(row=>{const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.dataset.key=row[0];input.checked=row[2];input.addEventListener("change",()=>{syncContentJson();updateDirty()});label.append(input,document.createTextNode(" "+row[1]));flags.append(label,document.createElement("br"))});fields.append(flags);
+  card.append(fields);root.append(card);
+ });
+}
+function readMenuItems(){return [...$("menuEditor").querySelectorAll(".content-locale")].map(card=>{const item={};card.querySelectorAll("[data-key]").forEach(el=>item[el.dataset.key]=el.type==="checkbox"?el.checked:el.value);return item})}
+function renderMetaForm(m){const ids={metaTitleEn:"titleEn",metaTitleRu:"titleRu",metaDescriptionEn:"descriptionEn",metaDescriptionRu:"descriptionRu",metaKeywords:"keywords",metaOgImage:"ogImage",metaThemeColor:"themeColor"};Object.entries(ids).forEach(pair=>$(pair[0]).value=m[pair[1]]||"")}
+function readMetaForm(){return {titleEn:$("metaTitleEn").value.trim(),titleRu:$("metaTitleRu").value.trim(),descriptionEn:$("metaDescriptionEn").value.trim(),descriptionRu:$("metaDescriptionRu").value.trim(),keywords:$("metaKeywords").value.trim(),ogImage:$("metaOgImage").value.trim(),themeColor:$("metaThemeColor").value.trim()}}
+$("addMenuItem").addEventListener("click",()=>{const items=readMenuItems();items.push({id:"menu-"+Date.now().toString(36),en:"New item",ru:"Новый пункт",href:"./index.html",kind:"link",style:"",visible:true,external:false});renderMenuForm(items);syncContentJson();updateDirty()});
+["metaTitleEn","metaTitleRu","metaDescriptionEn","metaDescriptionRu","metaKeywords","metaOgImage","metaThemeColor"].forEach(id=>$(id).addEventListener("input",()=>{syncContentJson();updateDirty()}));
 ["contentVersion","enTag","enDescription","ruTag","ruDescription"].forEach(id=>$(id).addEventListener("input",()=>{syncContentJson();updateDirty()}));
 $("addEnItem").addEventListener("click",()=>{const items=readContentItems("en");items.push({title:"",status:""});renderContentItems("en",items);syncContentJson();updateDirty()});
 $("addRuItem").addEventListener("click",()=>{const items=readContentItems("ru");items.push({title:"",status:""});renderContentItems("ru",items);syncContentJson();updateDirty()});
