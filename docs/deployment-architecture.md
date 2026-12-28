@@ -43,3 +43,4 @@ Scheduled health checks download their source archive through the GitHub API and
 - The admin Edge Function and Go generator validate required translation keys, field lengths, safe title markup and HTTPS destinations before accepting or publishing changes.
 - No database migration or additional server is required; publishing remains a GitHub commit followed by the Pages workflow.
 
+Help and Contacts translations are versioned together with the site content in Git.
