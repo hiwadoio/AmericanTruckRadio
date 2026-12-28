@@ -72,3 +72,4 @@ Token substitutions in this pass preserve the exact original color values and do
 ## Keyboard focus visibility
 
 The admin workspace provides a dedicated `:focus-visible` outline for buttons and links. It appears for keyboard navigation without changing the default, hover, or pointer interaction appearance. The CSS integration check asserts that both interactive element types retain this rule and that it declares an outline; this prevents later component cleanup from silently removing the keyboard focus indicator.
+
