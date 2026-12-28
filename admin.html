@@ -231,9 +231,9 @@ function openStationForm(index=-1){
 }
 $("addStation").addEventListener("click",()=>openStationForm());
 $("cancelStation").addEventListener("click",()=>{$("stationFormWrap").classList.add("hidden");updateDirty()});
-$("stationSearch").addEventListener("input",renderStationFilters);
-$("stationLanguage").addEventListener("change",renderStationFilters);
-$("stationGenre").addEventListener("change",renderStationFilters);
+$("stationSearch").addEventListener("input",()=>{stationPage=0;renderStationFilters()});
+$("stationLanguage").addEventListener("change",()=>{stationPage=0;renderStationFilters()});
+$("stationGenre").addEventListener("change",()=>{stationPage=0;renderStationFilters()});
 ["stUrl","stName","stGenre","stLanguage","stBitrate","stFlag"].forEach(id=>$(id).addEventListener("input",updateDirty));
 $("stationForm").addEventListener("submit",e=>{
  e.preventDefault();const row={url:$("stUrl").value.trim(),name:$("stName").value.trim(),genre:$("stGenre").value.trim(),language:$("stLanguage").value.trim().toUpperCase(),bitrate:$("stBitrate").value.trim(),flag:$("stFlag").value.trim()};
