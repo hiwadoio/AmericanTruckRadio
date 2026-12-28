@@ -7,8 +7,8 @@ import (
 	"flag"
 	"fmt"
 	"io"
-	"net/url"
-	"os"
+	"reflect"
+		"os"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -109,13 +109,12 @@ func build(source, output string) error {
 	if err != nil {
 		return err
 	}
-	siiInfo, err := os.Stat(filepath.Join(sourceAbs, "live_streams.sii"))
-	if err != nil {
-		return fmt.Errorf("live_streams.sii is unavailable: %w", err)
-	}
-	if siiInfo.Size() == 0 {
-		return fmt.Errorf("live_streams.sii is empty")
-	}
+	siiData, err := os.ReadFile(filepath.Join(sourceAbs, "live_streams.sii"))
+	if err != nil { return fmt.Errorf("read live_streams.sii: %w", err) }
+	siiStations, siiWarnings, err := parseSIIStations(string(siiData))
+	if err != nil { return fmt.Errorf("live_streams.sii validation failed: %w", err) }
+	for _, warning := range siiWarnings { fmt.Fprintln(os.Stderr, "WARNING:", warning) }
+	if !reflect.DeepEqual(stations, siiStations) { return fmt.Errorf("stations.json does not match live_streams.sii; regenerate the catalog from the admin panel before publishing") }
 
 	if err := os.RemoveAll(outputAbs); err != nil {
 		return fmt.Errorf("clean output directory: %w", err)
@@ -149,40 +148,15 @@ func build(source, output string) error {
 
 func loadStations(path string) ([]station, error) {
 	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, fmt.Errorf("read stations.json: %w", err)
-	}
-
+	if err != nil { return nil, fmt.Errorf("read stations.json: %w", err) }
 	var stations []station
-	if err := json.Unmarshal(data, &stations); err != nil {
-		return nil, fmt.Errorf("stations.json is not a valid station array: %w", err)
-	}
-	if len(stations) == 0 {
-		return nil, fmt.Errorf("stations.json contains no stations")
-	}
-
-	ids := make(map[int]struct{}, len(stations))
-	for i, item := range stations {
-		if _, exists := ids[item.ID]; exists {
-			return nil, fmt.Errorf("stations.json: duplicate station id %d at item %d", item.ID, i+1)
-		}
-		ids[item.ID] = struct{}{}
-		if strings.TrimSpace(item.Name) == "" {
-			return nil, fmt.Errorf("stations.json: station at item %d has no name", i+1)
-		}
-		if strings.TrimSpace(item.URL) == "" {
-			return nil, fmt.Errorf("stations.json: station at item %d has no stream URL", i+1)
-		}
-		parsedURL, err := url.ParseRequestURI(strings.TrimSpace(item.URL))
-		if err != nil || (parsedURL.Scheme != "http" && parsedURL.Scheme != "https") || parsedURL.Host == "" {
-			return nil, fmt.Errorf("stations.json: station at item %d has an invalid HTTP(S) stream URL", i+1)
-		}
-	}
-
-	fmt.Printf("Validated stations.json: %d stations\n", len(stations))
-	return stations, nil
+	if err := json.Unmarshal(data, &stations); err != nil { return nil, fmt.Errorf("stations.json is not a valid station array: %w", err) }
+	normalized, warnings, err := normalizeStations(stations)
+	if err != nil { return nil, fmt.Errorf("stations.json validation failed: %w", err) }
+	for _, warning := range warnings { fmt.Fprintln(os.Stderr, "WARNING:", warning) }
+	fmt.Printf("Validated stations.json: %d stations\n", len(normalized))
+	return normalized, nil
 }
-
 func buildStationCatalog(stations []station) stationCatalog {
 	countries := make(map[string]struct{})
 	genres := make(map[string]struct{})

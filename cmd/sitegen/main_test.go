@@ -11,16 +11,15 @@ import (
 func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	source := t.TempDir()
 	output := filepath.Join(t.TempDir(), "dist")
-	stations, err := json.Marshal([]station{{ID: 1, URL: "https://radio.example/stream", Name: "Test Radio", Country: "USA"}})
+	stations, err := json.Marshal([]station{{ID: 0, URL: "https://radio.example/stream", Name: "Test Radio [USA]", DisplayName: "Test Radio", Genre: "Rock", Language: "EN", Bitrate: "128", Country: "USA"}})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(source, "stations.json"), stations, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(source, "live_streams.sii"), []byte("SiiNunit {}"), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	siiFixture := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 1\n stream_data[0]: \"https://radio.example/stream|Test Radio [USA]|Rock|EN|128|0\"\n}\n}"
+	if err := os.WriteFile(filepath.Join(source, "live_streams.sii"), []byte(siiFixture), 0o644); err != nil { t.Fatal(err) }
 	for _, name := range siteFiles {
 		if name == "stations.json" || name == "live_streams.sii" {
 			continue
@@ -116,5 +115,54 @@ func TestLoadSiteContentAppliesSEOSettings(t *testing.T) {
 	}
 	if content.Version != "v2.0.0" || content.Meta.TitleEN != "ATR test" || content.Meta.ThemeColor != "#123456" {
 		t.Fatalf("unexpected site content: %#v", content)
+	}
+}
+
+func TestNormalizeStationsCanonicalizesFields(t *testing.T) {
+	input := []station{{ID: 1, URL: " https://radio.example/live ", Name: "Radio [USA]", Genre: " Rock , rock, Jazz ", Language: "en", Bitrate: "0128"}}
+	got, warnings, err := normalizeStations(input)
+	if err != nil { t.Fatal(err) }
+	if got[0].URL != "https://radio.example/live" || got[0].Genre != "Rock, Jazz" || got[0].Language != "EN" || got[0].Bitrate != "128" || got[0].Country != "USA" || got[0].DisplayName != "Radio" { t.Fatalf("unexpected normalized station: %#v", got[0]) }
+	if len(warnings) != 0 { t.Fatalf("unexpected warnings: %#v", warnings) }
+}
+
+func TestNormalizeStationsReportsOptionalCountryAndHTTPWarning(t *testing.T) {
+	input := []station{{ID: 0, URL: "http://radio.example/live", Name: "Test Radio", Genre: "Rock", Language: "EN", Bitrate: "128"}}
+	_, warnings, err := normalizeStations(input)
+	if err != nil { t.Fatal(err) }
+	if len(warnings) != 2 { t.Fatalf("expected country and HTTP warnings, got %#v", warnings) }
+}
+
+func TestParseSIIStationsValidatesAndNormalizesFields(t *testing.T) {
+	source := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 1\n stream_data[0]: \"https://radio.example/live|Radio [USA]| Rock , Jazz |en|0128|0\"\n}\n}"
+	stations, warnings, err := parseSIIStations(source)
+	if err != nil { t.Fatal(err) }
+	if len(stations) != 1 || stations[0].Language != "EN" || stations[0].Genre != "Rock, Jazz" || stations[0].Bitrate != "128" { t.Fatalf("unexpected stations: %#v", stations) }
+	if len(warnings) != 0 { t.Fatalf("unexpected warnings: %#v", warnings) }
+}
+
+func TestParseSIIStationsRejectsDuplicateURLs(t *testing.T) {
+	source := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 2\n stream_data[0]: \"https://radio.example/live|Radio A [USA]|Rock|EN|128|0\"\n stream_data[1]: \"https://radio.example/live|Radio B [USA]|Jazz|EN|128|0\"\n}\n}"
+	_, _, err := parseSIIStations(source)
+	if err == nil || !strings.Contains(err.Error(), "duplicate stream URL") { t.Fatalf("expected duplicate URL error, got %v", err) }
+}
+
+func TestParseSIIStationsRejectsIndexGaps(t *testing.T) {
+	source := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 1\n stream_data[1]: \"https://radio.example/live|Radio [USA]|Rock|EN|128|0\"\n}\n}"
+	_, _, err := parseSIIStations(source)
+	if err == nil || !strings.Contains(err.Error(), "indices must be sequential") { t.Fatalf("expected index validation error, got %v", err) }
+}
+
+func TestBuildRejectsStationsJSONThatDiffersFromSII(t *testing.T) {
+	source := t.TempDir()
+	output := filepath.Join(t.TempDir(), "dist")
+	stations, _ := json.Marshal([]station{{ID: 0, URL: "https://radio.example/stream", Name: "Radio [USA]", DisplayName: "Radio", Genre: "Rock", Language: "EN", Bitrate: "128", Country: "USA"}})
+	_ = os.WriteFile(filepath.Join(source, "stations.json"), stations, 0o644)
+	sii := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 1\n stream_data[0]: \"https://radio.example/other|Radio [USA]|Rock|EN|128|0\"\n}\n}"
+	_ = os.WriteFile(filepath.Join(source, "live_streams.sii"), []byte(sii), 0o644)
+	content := []byte("{"version":"v1.0.0","meta":{"titleEn":"Test","descriptionEn":"Test"}}")
+	_ = os.WriteFile(filepath.Join(source, "site-content.json"), content, 0o644)
+	if err := build(source, output); err == nil || !strings.Contains(err.Error(), "does not match live_streams.sii") {
+		t.Fatalf("expected source-of-truth mismatch error, got %v", err)
 	}
 }
