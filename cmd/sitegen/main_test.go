@@ -26,8 +26,8 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 			continue
 		}
 		body := "asset:" + name
-		if name == "site-content.js" {
-			body = `window.SITE_CONTENT = {"version":"v1.0.0","meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}};`
+		if name == "site-content.json" {
+			body = `{"version":"v1.0.0","meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
 		}
 		if err := os.WriteFile(filepath.Join(source, name), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
@@ -57,7 +57,14 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	if !strings.Contains(string(index), "1 hand-picked internet radio stations") {
 		t.Error("index.html does not use the station count from stations.json")
 	}
-	for _, name := range []string{"admin.html", "live_streams.sii", "stations.json", "site-content.js"} {
+	browserContent, err := os.ReadFile(filepath.Join(output, "site-content.js"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(browserContent), "window.SITE_CONTENT =") || !strings.Contains(string(browserContent), "Test ATR") {
+		t.Error("site-content.js was not generated from site-content.json")
+	}
+	for _, name := range []string{"admin.html", "live_streams.sii", "stations.json", "site-content.json", "site-content.js"} {
 		if _, err := os.Stat(filepath.Join(output, name)); err != nil {
 			t.Errorf("%s was not copied: %v", name, err)
 		}
@@ -87,8 +94,8 @@ func TestLoadStationsRejectsNonHTTPStreamURL(t *testing.T) {
 }
 
 func TestLoadSiteContentAppliesSEOSettings(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "site-content.js")
-	body := `window.SITE_CONTENT = {"version":"v2.0.0","meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}};`
+	path := filepath.Join(t.TempDir(), "site-content.json")
+	body := `{"version":"v2.0.0","meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
