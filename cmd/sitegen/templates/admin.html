@@ -106,7 +106,7 @@
 <section class="section card card-body mb-3" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list list-group"></div><div class="hr my-4"></div><h2>Добавить администратора</h2>
 <form id="createAdminForm"><div class="mb-3 "><label class="form-label" for="newUsername">Логин</label><input class="form-control" id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="mb-3 "><label class="form-label" for="newPassword">Временный пароль</label><input class="form-control" id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn btn-primary" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message small" aria-live="polite"></p></form></section>
 <section class="section card card-body mb-3 d-none" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="mb-3 "><label class="form-label" for="changePassword">Новый пароль</label><input class="form-control" id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="mb-3 "><label class="form-label" for="changePassword2">Повтор пароля</label><input class="form-control" id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn btn-primary" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message small" aria-live="polite"></p></form></section>
-<section class="section card card-body mb-3 d-none content-workspace" id="contentSection">
+<section class="section card mb-3 d-none content-workspace" id="contentSection"><div class="card-header">
  <div class="content-heading d-flex justify-content-between align-items-start flex-wrap gap-3"><div><div class="page-pretitle">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="text-secondary small">Тексты главной, Help и Contacts, переводы, навигация и SEO.</p></div><div class="content-version-box"><label class="form-label" for="contentVersion">MOD VERSION</label><input class="form-control" id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
  <nav class="content-nav nav nav-tabs card-header-tabs" aria-label="Site content sections">
   <button type="button" class="content-nav-button nav-link active" data-content-panel="copy"><span>01</span><b>Тексты сайта</b><small>COMING TO THE DIAL</small></button>
@@ -114,7 +114,7 @@
   <button type="button" class="content-nav-button nav-link" data-content-panel="seo"><span>03</span><b>SEO и метаданные</b><small>SEARCH / SOCIAL</small></button>
   <button type="button" class="content-nav-button nav-link" data-content-panel="pages"><span>04</span><b>Help & Contacts</b><small>PAGE CONTENT / EN · RU</small></button>
   <button type="button" class="content-nav-button nav-link" data-content-panel="translations"><span>05</span><b>Интерфейс</b><small>TRANSLATION DICTIONARY</small></button>
- </nav>
+ </nav></div><div class="card-body">
  <div class="content-panel" data-content-view="copy">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="badge bg-secondary-lt text-secondary">2 LANGUAGES</span></div>
   <div class="content-locales-grid row row-cards">
@@ -140,7 +140,7 @@
   </div>
   <article class="seo-card card card-body seo-technical col-12"><span class="text-secondary small text-uppercase mb-2">03 / SHARING & BROWSER</span><h4>Технические метаданные</h4><div class="seo-grid seo-grid-technical">
    <div class="mb-3 "><label class="form-label" for="metaOgImage">Open Graph image URL</label><input class="form-control" id="metaOgImage" type="url" placeholder="https://example.com/preview.jpg"><small>Изображение предпросмотра при публикации ссылки.</small></div>
-   <div class="mb-3 "><label class="form-label" for="metaThemeColor">Theme color</label><div class="color-input-row"><input class="form-control" id="metaThemeColor" maxlength="7" placeholder="#18251f"><span class="color-preview" id="themeColorPreview"></span></div><small>Цвет панели браузера на поддерживаемых устройствах.</small></div>
+   <div class="mb-3 "><label class="form-label" for="metaThemeColor">Theme color</label><div class="input-group"><input class="form-control" id="metaThemeColor" maxlength="7" placeholder="#18251f"><span class="input-group-text" id="themeColorPreview">#18251f</span></div><small>Цвет панели браузера на поддерживаемых устройствах.</small></div>
    <div class="seo-full"><label class="form-label" for="metaKeywords">Keywords</label><textarea class="form-control" id="metaKeywords" maxlength="500" rows="2" placeholder="american truck simulator, radio, stations…"></textarea><small>Meta keywords почти не влияют на ранжирование Google, поле оставлено для совместимости.</small></div>
   </div></article>
  </div>
@@ -161,7 +161,7 @@
  <textarea id="translationContent" class="d-none" aria-hidden="true" tabindex="-1"></textarea>
  <textarea id="siteContent" class="d-none" aria-hidden="true" tabindex="-1"></textarea>
  <div class="content-savebar card card-body mt-3"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="d-flex align-items-center gap-2 flex-wrap"><span id="contentMessage" class="message small" aria-live="polite"></span><button id="saveContent" class="btn btn-primary" type="button">SAVE SITE CONTENT ↗</button></div></div>
-</section>
+</div></section>
 <section class="section card card-body mb-3 d-none" id="stationsSection">
 <h2>Радиостанции</h2>
 <p class="text-secondary small">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
