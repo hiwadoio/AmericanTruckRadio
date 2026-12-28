@@ -45,7 +45,7 @@ for(const [label,path] of pages){
 const homepage=await readFile("cmd/sitegen/templates/index.html","utf8");
 for(const match of homepage.matchAll(/data-(?:t|thtml|ph)="([^"]+)"/g)){referenced.add(match[1]);for(const language of ["en","ru"]){const value=catalog[language]?.[match[1]];if(typeof value!=="string"||!value.trim())errors.push(`homepage: missing ${language} key ${match[1]}`)}checked++}
 const app=await readFile("web/scripts/app.js","utf8");
-for(const match of app.matchAll(/\\bt\\(\\s*["'`]([^"'`]+)["'`]\\s*\\)/g))referenced.add(match[1]);
+for(const match of app.matchAll(/\bt\(\s*["'`]([^"'`]+)["'`]\s*\)/g))referenced.add(match[1]);
 referenced.add("countryNames");
 for(const key of referenced)for(const language of ["en","ru"])if(typeof catalog[language]?.[key]!=="string"&&!catalog[language]?.[key]||key!=="countryNames"&&typeof catalog[language]?.[key]!=="string")errors.push(`runtime reference missing ${language} common.${key}`);
 const commonKeys=Object.keys(catalog.en??{}),unused=commonKeys.filter(key=>!referenced.has(key));
