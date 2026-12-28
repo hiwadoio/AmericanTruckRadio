@@ -266,4 +266,9 @@ func TestIssueFormUsesSharedBrowserScript(t *testing.T) {
 	if !strings.Contains(strings.Join(siteFiles, "\n"), "issue-form.js") {
 		t.Fatal("issue-form.js must be copied into the generated site")
 	}
+	for _, asset := range []string{"translations.js", "styles-refinements.css", "styles-pages.css"} {
+		if !strings.Contains(strings.Join(siteFiles, "\n"), asset) {
+			t.Fatalf("%s must be copied into the generated site", asset)
+		}
+	}
 }
