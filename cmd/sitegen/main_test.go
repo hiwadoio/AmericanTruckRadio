@@ -73,12 +73,12 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	adminPage, err := os.ReadFile(filepath.Join(output, "admin", "index.html"))
 	if err != nil { t.Fatal(err) }
 	adminHTML := string(adminPage)
-	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="./web/admin/admin.css`, `src="./web/admin/admin.js`, `id="loginForm"`, `data-tab="overview"`} {
+	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"`, `src="./web/admin/admin.js`, `id="loginForm"`, `data-tab="overview"`, `navbar-vertical`, `nav-section-title`, `page-header`} {
 		if !strings.Contains(adminHTML, expected) { t.Errorf("generated admin page missing %q", expected) }
 	}
 	if strings.Contains(adminHTML, "<style") || strings.Contains(adminHTML, "<script>") { t.Error("admin page still contains inline CSS or JavaScript") }
 	if _, err := os.Stat(filepath.Join(output, "admin.html")); !os.IsNotExist(err) { t.Error("legacy root admin.html should not be published") }
-	for _, asset := range []string{"web/admin/admin.css", "web/admin/admin.js"} {
+	for _, asset := range []string{"web/admin/admin.js"} {
 		if _, err := os.Stat(filepath.Join(output, asset)); err != nil { t.Errorf("admin asset %s missing: %v", asset, err) }
 	}
 for _,route:=range []string{"help/index.html","contacts/index.html"}{p,err:=os.ReadFile(filepath.Join(output,route));if err!=nil{t.Fatal(err)};if !strings.Contains(string(p),`id="issueModal"`){t.Errorf("%s missing issue modal",route)};if !strings.Contains(string(p),`<base href="/AmericanTruckRadio/">`){t.Errorf("%s missing base href",route)}}
@@ -116,7 +116,7 @@ index, err := os.ReadFile(filepath.Join(output, "index.html"))
 	if catalog.StationCount != 1 || catalog.CountryCount != 1 || len(catalog.Genres) != 1 || catalog.Genres[0] != "Rock" {
 		t.Fatalf("unexpected generated catalog metadata: %#v", catalog)
 	}
-	for _, name := range []string{"live_streams.sii", "stations.json", "site-content.json", "site-content.js", "station-catalog.json", "web/admin/admin.css", "web/admin/admin.js"} {
+	for _, name := range []string{"live_streams.sii", "stations.json", "site-content.json", "site-content.js", "station-catalog.json", "web/admin/admin.js"} {
 		if _, err := os.Stat(filepath.Join(output, name)); err != nil {
 			t.Errorf("%s was not copied: %v", name, err)
 		}
@@ -352,8 +352,11 @@ func TestPublicTemplatesUseConsistentStylesheetOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(admin), `href="./web/admin/admin.css?v=`) {
-		t.Error("admin template must load the dedicated admin stylesheet")
+	if !strings.Contains(string(admin), `href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"`) {
+		t.Error("admin template must load the official Tabler Core stylesheet")
+	}
+	if strings.Contains(string(admin), "web/admin/admin.css") || strings.Contains(string(admin), "<style") {
+		t.Error("admin template must not load custom admin styles")
 	}
 }
 
