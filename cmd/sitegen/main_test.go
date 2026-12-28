@@ -26,7 +26,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 		}
 		body := "asset:" + name
 		if name == "site-content.json" {
-			body = `{"version":"v1.0.0","meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
+			body = `{"version":"v1.0.0","navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
 		}
 		if err := os.WriteFile(filepath.Join(source, name), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
@@ -52,6 +52,9 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	index, err := os.ReadFile(filepath.Join(output, "index.html"))
 	if err != nil {
 		t.Fatal(err)
+	}
+	if !strings.Contains(string(index), `data-nav-label data-en="Home" data-ru="Главная"`) {
+		t.Error("index.html does not render editable navigation from site-content.json")
 	}
 	if !strings.Contains(string(index), "1 hand-picked internet radio stations") {
 		t.Error("index.html does not use the station count from stations.json")
