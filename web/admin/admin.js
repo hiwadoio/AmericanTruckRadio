@@ -284,7 +284,7 @@ async function publishEditor(mode){
  const result=await call(action,payload);if(typeof result.normalized_sii==="string"){$("stationsSource").value=result.normalized_sii;stationRows=parseStations(result.normalized_sii);renderStationFilters();serverSnapshot.sii=$("stationsSource").value}
  if(mode==="all")serverSnapshot=currentEditorState();else if(mode==="content")serverSnapshot.site=$("siteContent").value;
  if(!editorDirty())clearDraft();else saveDraftSoon();updateDirty();const commit=String(result.commit||"").slice(0,8);
- const resultText=mode==="all"?"Оба раздела опубликованы одним коммитом "+commit+".":mode==="stations"?"Каталог опубликован · "+result.station_count+" станций · коммит "+commit+".":"Site content опубликован · коммит "+commit+".";
+ const resultText=result.no_changes?"Изменений нет — опубликованные данные уже актуальны.":mode==="all"?"Оба раздела опубликованы одним коммитом "+commit+".":mode==="stations"?"Каталог опубликован · "+result.station_count+" станций · коммит "+commit+".":"Site content опубликован · коммит "+commit+".";
  message(messageId,resultText,true);if(mode==="all")message("editorMessage",resultText,true);if(!$("auditSection").classList.contains("hidden"))loadAudit();
  }catch(e){message(messageId,e.message);if(mode==="all")message("editorMessage",e.message)}finally{button.disabled=false}
 }

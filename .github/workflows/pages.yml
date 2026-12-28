@@ -18,33 +18,41 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Download repository archive
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p source
-          curl --fail --location --retry 3 \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
-            --output "${RUNNER_TEMP}/source.tar.gz"
-          tar -xzf "${RUNNER_TEMP}/source.tar.gz" --strip-components=1 -C source
+      - name: Check out source
+        uses: actions/checkout@v4
 
-      - name: Check admin JavaScript syntax
-        working-directory: source
-        run: node --check web/admin/admin.js
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check app.js
+          node --check site-runtime.js
+          node --check web/admin/admin.js
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check Supabase Edge Functions
+        run: |
+          deno check --no-lock supabase/functions/admin-api/index.ts
+          deno check --no-lock supabase/functions/contact-message/index.ts
+          deno check --no-lock supabase/functions/submit-station-report/index.ts
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: source/go.mod
+          go-version-file: go.mod
+
+      - name: Check Go formatting
+        run: test -z "$(gofmt -l cmd/sitegen/*.go)"
+
+      - name: Vet Go code
+        run: go vet ./...
 
       - name: Test Go site builder
-        working-directory: source
         run: go test ./...
 
       - name: Build static site with Go
-        working-directory: source
         run: go run ./cmd/sitegen --source . --output dist
 
       - name: Configure Pages
@@ -53,7 +61,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: source/dist
+          path: dist
 
   deploy:
     environment:

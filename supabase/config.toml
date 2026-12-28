@@ -1,2 +1,10 @@
+project_id = "ygifibsoyknneonuufba"
+
+[functions.admin-api]
+verify_jwt = false
+
+[functions.contact-message]
+verify_jwt = false
+
 [functions.submit-station-report]
 verify_jwt = false

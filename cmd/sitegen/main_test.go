@@ -131,7 +131,7 @@ func TestLoadStationsRejectsNonHTTPStreamURL(t *testing.T) {
 
 func TestLoadSiteContentAppliesSEOSettings(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "site-content.json")
-	body := `{"version":"v2.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
+	body := `{"version":"v2.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[{"title":"Example","status":"Pending"}]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[{"title":"Example","status":"Pending"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -195,7 +195,7 @@ func TestBuildRejectsStationsJSONThatDiffersFromSII(t *testing.T) {
 
 
 func TestLoadSiteContentRejectsUnsafeOrDuplicateNavigation(t *testing.T) {
-	base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true},{"id":"home","en":"Again","ru":"Снова","href":"javascript:alert(1)","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
+	base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[{"title":"Example","status":"Pending"}]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[{"title":"Example","status":"Pending"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true},{"id":"home","en":"Again","ru":"Снова","href":"javascript:alert(1)","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
 	path := filepath.Join(t.TempDir(), "site-content.json")
 	if err := os.WriteFile(path, []byte(base), 0o600); err != nil { t.Fatal(err) }
 	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), "duplicate id") { t.Fatalf("expected duplicate navigation id error, got %v", err) }
@@ -206,7 +206,7 @@ func TestLoadSiteContentRejectsUnsafeOrDuplicateNavigation(t *testing.T) {
 
 func TestLoadSiteContentRequiresBothComingLocales(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "site-content.json")
-	body := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
+	body := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[{"title":"Example","status":"Pending"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil { t.Fatal(err) }
 	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), `coming content for "ru"`) { t.Fatalf("expected missing Russian coming content error, got %v", err) }
 }
@@ -220,4 +220,22 @@ func TestInfoTemplatesUseSharedRuntimeAndValidDocumentEnding(t *testing.T) {
 		if strings.Count(html, "</html>") != 1 || strings.Index(html, "</html>") < strings.Index(html, `<script src="./site-runtime.js"></script>`) { t.Errorf("%s has scripts outside the document or an invalid closing sequence", name) }
 		if strings.Contains(html, `form.addEventListener("submit"`) { t.Errorf("%s duplicates contact form logic instead of using site-runtime.js", name) }
 	}
+}
+
+func TestLoadSiteContentRejectsInvalidVersionAndSEO(t *testing.T) {
+    base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[{"title":"One","status":"Pending"}]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[{"title":"Один","status":"Ожидает"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский","keywords":"radio","ogImage":"","themeColor":"#18251f"}}`
+    cases := []struct { name, input, want string }{
+        {"invalid version", strings.Replace(base, `"version":"v1.0.0"`, `"version":"release"`, 1), "semantic version"},
+        {"invalid theme color", strings.Replace(base, `"themeColor":"#18251f"`, `"themeColor":"orange"`, 1), "HEX color"},
+        {"insecure OG image", strings.Replace(base, `"ogImage":""`, `"ogImage":"http://example.com/preview.png"`, 1), "HTTPS URL"},
+    }
+    path := filepath.Join(t.TempDir(), "site-content.json")
+    for _, tc := range cases {
+        t.Run(tc.name, func(t *testing.T) {
+            if err := os.WriteFile(path, []byte(tc.input), 0o600); err != nil { t.Fatal(err) }
+            if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), tc.want) {
+                t.Fatalf("expected %q validation error, got %v", tc.want, err)
+            }
+        })
+    }
 }
