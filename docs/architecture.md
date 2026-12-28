@@ -2,7 +2,7 @@
 
 ## Static site
 
-- `cmd/sitegen/main.go` — Go build entry point, site-content validation, route generation and asset copying.
+- `cmd/sitegen/main.go` — Go build entry point, site-content validation, route generation and asset copying. Files under `assets/` are copied recursively to `dist/assets/`.
 - `cmd/sitegen/station_validation.go` — station normalization, URL validation and parsing of the SII source.
 - `cmd/sitegen/templates/` — HTML templates for the home, help, contacts and admin pages; `header.html` and `issue-form.html` are shared partials.
 - `live_streams.sii` — canonical in-game station list.
