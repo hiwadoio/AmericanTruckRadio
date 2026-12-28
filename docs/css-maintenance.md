@@ -29,9 +29,9 @@ It also enforces a non-increasing `!important` budget based on the current basel
 | Stylesheet | Current ceiling |
 | --- | ---: |
 | `styles.css` | 4 |
-| `styles-refinements.css` | 1,405 |
+| `styles-refinements.css` | 1,273 |
 | `styles-pages.css` | 69 |
-| `web/admin/admin.css` | 33 |
+| `web/admin/admin.css` | 32 |
 
 The ceilings should only be lowered after deliberate cleanup. Do not raise them to silence a failed check. The checker also rejects repeated identical declarations inside one rule; repeated selectors across separate rules remain allowed because their cascade positions and media contexts may be intentional.
 
@@ -51,3 +51,10 @@ The latest organization pass changed comments only; the CSS declarations and the
 ## Whole-stylesheet cleanup
 
 The four stylesheets are audited together: the shared public layers and the separate admin layer. CI preserves nested at-rule context and rejects repeated identical declaration blocks when both selector and at-rule context match. Obsolete selectors may be removed only after checking current templates, browser scripts, generated content inputs, and admin markup. Repeated selectors with different declarations are retained because they may intentionally represent cascade stages or responsive states. Do not reduce `!important` mechanically; change precedence only with computed-style and visual-regression evidence.
+
+
+## Design-token architecture
+
+The public palette is defined once in `:root` in `styles.css`. Public-page rules should consume these semantic tokens (`--ink`, `--pine`, `--cream`, `--paper`, `--orange`, and the supporting palette) instead of repeating their literal hex values. The admin workspace has its own independent `--atr-*` palette in the final admin refinement layer; rules in that layer should use those tokens. Do not share admin and public tokens by aliasing one page's theme to the other: the two surfaces intentionally have distinct palettes and independent stylesheets.
+
+This pass replaces exact palette literals in declaration values only; it does not rewrite selectors, media queries, state rules, shadows with alpha colors, or the historical cascade order. The duplicate initial admin `:root` block was removed because the next root block repeats every one of its variables with the same values and adds `--shadow`; the computed global token values are unchanged. CI budgets now match the reduced `!important` counts and will prevent regressions.

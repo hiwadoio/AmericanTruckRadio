@@ -17,9 +17,9 @@ const errors = [];
 const summaries = [];
 const importantBudget = {
   "styles.css": 4,
-  "styles-refinements.css": 1405,
+  "styles-refinements.css": 1273,
   "styles-pages.css": 69,
-  "web/admin/admin.css": 33,
+  "web/admin/admin.css": 32,
 };
 
 function fail(message) {

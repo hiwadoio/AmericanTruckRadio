@@ -95,7 +95,7 @@ a {
 }
 .mainnav a.nav-workshop {
   background:var(--orange);
-  color:#fffdf6;
+  color:var(--white);
   padding:11px 17px;
   border:1px solid #d7652c;
   box-shadow:0 3px 0 #a74620;
@@ -143,7 +143,7 @@ a {
   opacity:1
 }
 .locale button.active {
-  background:#fffdf6;
+  background:var(--white);
   border-color:#a9a795;
   filter:none;
   opacity:1;
@@ -215,7 +215,7 @@ a {
   left:clamp(24px,5vw,76px);
   bottom:clamp(28px,5vw,70px);
   max-width:680px;
-  color:#fffdf6
+  color:var(--white)
 }
 .eyebrow {
   display:flex;
@@ -477,7 +477,7 @@ a {
   min-width:0
 }
 .station:hover {
-  background:#fffdf6;
+  background:var(--white);
   border-color:#9b9d8d;
   transform:translateY(-1px)
 }
@@ -638,7 +638,7 @@ a {
 .wave i {
   width:3px;
   height:6px;
-  background:#e8b96d;
+  background:var(--gold);
   border-radius:2px;
   opacity:.8
 }
@@ -699,8 +699,8 @@ a {
   cursor:pointer
 }
 .transport button:hover {
-  border-color:#e8b96d;
-  color:#e8b96d
+  border-color:var(--gold);
+  color:var(--gold)
 }
 .transport .main-play {
   width:58px;
@@ -780,7 +780,7 @@ a {
 .timer-row select {
   flex:1;
   min-width:0;
-  background:#f4f0e5;
+  background:var(--paper);
   border:1px solid #bbb8aa;
   padding:9px;
   font-size:10px
