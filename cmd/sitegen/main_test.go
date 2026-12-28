@@ -16,6 +16,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(source, "stations.json"), stations, 0o644); err != nil { t.Fatal(err) }
 	if err := os.WriteFile(filepath.Join(source, "live_streams.sii"), []byte("SiiNunit {}"), 0o644); err != nil { t.Fatal(err) }
 	for _, name := range siteFiles {
+		if name == "stations.json" || name == "live_streams.sii" { continue }
 		if err := os.WriteFile(filepath.Join(source, name), []byte("asset:"+name), 0o644); err != nil { t.Fatal(err) }
 	}
 	if err := build(source, output); err != nil { t.Fatalf("build failed: %v", err) }
