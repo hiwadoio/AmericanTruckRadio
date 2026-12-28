@@ -29,6 +29,7 @@ var siteFiles = []string{
 	"styles.css",
 	"app.js",
 	"site-runtime.js",
+	"issue-form.js",
 	"site-content.json",
 	"favicon.svg",
 	"live_streams.sii",

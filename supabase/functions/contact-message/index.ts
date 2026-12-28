@@ -4,6 +4,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
+  "Cache-Control": "no-store",
 };
 
 const json = (body: Record<string, unknown>, status = 200) =>
@@ -12,7 +13,11 @@ const json = (body: Record<string, unknown>, status = 200) =>
     headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
   });
 
-const recentByIp = new Map<string, number[]>();
+
+const sha256 = async (value: string) => {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+};
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
@@ -22,15 +27,20 @@ Deno.serve(async (req: Request) => {
 
   const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
   const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
-  if (!botToken || !chatId) {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const pepper = Deno.env.get("RATE_LIMIT_PEPPER");
+  if (!botToken || !chatId || !supabaseUrl || !serviceKey || !pepper) {
     return json({ success: false, error: "Telegram delivery is not configured yet" }, 503);
   }
 
   let body: Record<string, unknown>;
   try {
     const raw = await req.text();
-    if (raw.length > 12000) return json({ success: false, error: "Message is too large" }, 413);
+    if (new TextEncoder().encode(raw).byteLength > 12000) return json({ success: false, error: "Message is too large" }, 413);
     body = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ success: false, error: "Invalid request" }, 400);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return json({ success: false, error: "Invalid request" }, 400);
   } catch {
     return json({ success: false, error: "Invalid request" }, 400);
   }
@@ -47,12 +57,26 @@ Deno.serve(async (req: Request) => {
     return json({ success: false, error: "Please check the form fields" }, 400);
   }
 
-  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const recent = (recentByIp.get(forwarded) || []).filter((stamp) => now - stamp < 10 * 60 * 1000);
-  if (recent.length >= 5) return json({ success: false, error: "Too many messages. Please try again later." }, 429);
-  recent.push(now);
-  recentByIp.set(forwarded, recent);
+  const forwarded = req.headers.get("cf-connecting-ip")?.trim() ||
+    req.headers.get("x-real-ip")?.trim() ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const fingerprint = await sha256(forwarded + ":" + pepper);
+  const rateResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/atr_check_contact_message`, {
+    method: "POST",
+    headers: {
+      "apikey": serviceKey,
+      "Authorization": `Bearer ${serviceKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_fingerprint: fingerprint }),
+  });
+  if (!rateResponse.ok) {
+    console.error("Contact rate-limit RPC failed", rateResponse.status);
+    return json({ success: false, error: "Message protection is temporarily unavailable" }, 503);
+  }
+  const rate = await rateResponse.json().catch(() => null);
+  if (rate === "rate_limited") return json({ success: false, error: "Too many messages. Please try again later." }, 429);
+  if (rate !== "allowed") return json({ success: false, error: "Message protection rejected the request" }, 503);
 
   const textBody = [
     "📨 New message — American Truck Radio",

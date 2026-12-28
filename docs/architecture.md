@@ -1,0 +1,40 @@
+# Architecture and source-of-truth map
+
+## Static site
+
+- `cmd/sitegen/main.go` — Go build entry point, site-content validation, route generation and asset copying.
+- `cmd/sitegen/station_validation.go` — station normalization, URL validation and parsing of the SII source.
+- `cmd/sitegen/templates/` — HTML templates for the home, help, contacts and admin pages; `header.html` and `issue-form.html` are shared partials.
+- `live_streams.sii` — canonical in-game station list.
+- `stations.json` — structured station representation; the Go build verifies that it matches the parsed SII list.
+- `site-content.json` — canonical editable site content, navigation and SEO metadata.
+- `app.js` — main radio UI, playback, filtering, favorites, recent stations and language strings.
+- `issue-form.js` — one shared request/report modal controller for the home and information pages.
+- `site-runtime.js` — shared browser behaviour and translations for help/contacts pages.
+- `styles.css` and `web/admin/admin.css` — public and admin presentation.
+- `web/admin/admin.js` — admin UI and Supabase API client.
+
+## Generated output
+
+The Go builder creates `dist/` and owns these generated files/routes:
+
+- `index.html`, `help/index.html`, `contacts/index.html`, `admin/index.html`.
+- Legacy `help.html` and `contacts.html` aliases.
+- `station-catalog.json` from the validated station sources.
+- `site-content.js` from `site-content.json`.
+
+Do not hand-edit generated files. Edit their canonical source or template instead. `dist/` is disposable and is rebuilt on every Pages workflow.
+
+## Supabase
+
+Edge Function source is versioned under `supabase/functions/`. The functions use service-role credentials only on the server. Public database tables intentionally have RLS enabled and no client policies: access is through narrowly scoped Edge Function/RPC paths.
+
+## Verification
+
+The Pages workflow checks browser JavaScript syntax, type-checks all Edge Functions with Deno, runs Go formatting/vet/tests, builds the static output and deploys it only after a successful build.
+
+## Known maintenance work
+
+- The public stylesheet has accumulated a large override cascade and excessive `!important` usage. Consolidate it incrementally with browser visual regression checks; do not delete override blocks blindly.
+- Main-page and information-page translations still use different source formats (`app.js` dictionaries vs. `data-en/data-ru`). The issue-form controller is shared now, but a future migration to one locale catalog would simplify translation maintenance.
+- Historical Supabase migration SQL predates repository tracking; see `supabase/migrations/README.md`.

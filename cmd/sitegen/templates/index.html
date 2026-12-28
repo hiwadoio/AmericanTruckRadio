@@ -73,12 +73,13 @@
   <altcha-widget id="altchaWidget" name="altcha" type="checkbox" language="en" theme="light" challenge="https://ygifibsoyknneonuufba.supabase.co/functions/v1/submit-station-report?action=challenge"></altcha-widget>
   <p class="issue-status" id="issueStatus" role="status" aria-live="polite"></p>
   <div class="issue-actions"><button class="issue-cancel" type="button" data-close-issue data-t="issueCancel">Cancel</button><button class="issue-submit" type="submit" data-t="issueSubmit">Send request</button></div>
-  <p class="issue-privacy">No GitHub account required. Do not include personal or sensitive information.</p>
+  <p class="issue-privacy" id="issuePrivacy" data-t="issuePrivacy">No GitHub account required. Do not include personal or sensitive information.</p>
  </form>
 </div>
 <audio id="audio" preload="none"></audio>
 <script type="module" src="https://unpkg.com/altcha@3/dist/main/altcha.min.js"></script>
 <script src="./site-content.js" defer></script>
 <script src="./site-runtime.js" defer></script>
+<script src="./issue-form.js" defer></script>
 <script src="./app.js" defer></script>
 </body></html>

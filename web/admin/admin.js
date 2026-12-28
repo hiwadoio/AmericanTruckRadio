@@ -2,7 +2,10 @@
 const API="https://ygifibsoyknneonuufba.supabase.co/functions/v1/admin-api";
 const KEY="sb_publishable_iZJuHgQwuXrTxS09_McJLA_FMF4GBr3";
 const $=id=>document.getElementById(id);
-let token=sessionStorage.getItem("atr-admin-token")||"",role="";
+let token="",role="";
+try{token=sessionStorage.getItem("atr-admin-token")||""}catch{}
+const persistAdminToken=value=>{try{sessionStorage.setItem("atr-admin-token",value)}catch{}};
+const clearAdminToken=()=>{try{sessionStorage.removeItem("atr-admin-token")}catch{}};
 async function call(action,data={},auth=true){const headers={"Content-Type":"application/json","apikey":KEY};if(auth&&token)headers.Authorization="Bearer "+token;const res=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});const out=await res.json().catch(()=>({error:"Invalid server response"}));if(!res.ok)throw new Error(out.error||"Request failed");return out}
 function message(id,text,ok=false){$(id).textContent=text;$(id).classList.toggle("ok",ok)}
 function showAuth(which){$("authView").classList.remove("hidden");$("dashboard").classList.add("hidden");$("setupPanel").classList.toggle("hidden",which!=="setup");$("loginPanel").classList.toggle("hidden",which!=="login")}
@@ -249,9 +252,9 @@ $("reloadAudit").addEventListener("click",loadAudit);
 $("auditSearch").addEventListener("input",renderAudit);
 $("auditFilter").addEventListener("change",renderAudit);
 
-$("setupForm").addEventListener("submit",async e=>{e.preventDefault();message("setupMessage","");if($("setupPassword").value!==$("setupPassword2").value)return message("setupMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{const out=await call("bootstrap",{token:$("setupToken").value,username:$("setupUsername").value,password:$("setupPassword").value},false);if(out.access_token){token=out.access_token;sessionStorage.setItem("atr-admin-token",token);showDashboard(out.user)}else{message("setupMessage",out.message||"Администратор создан. Теперь войди.",true);showAuth("login")}}catch(err){message("setupMessage",err.message)}finally{btn.disabled=false}});
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const btn=e.submitter;btn.disabled=true;try{const out=await call("login",{username:$("loginUsername").value,password:$("loginPassword").value},false);token=out.access_token;sessionStorage.setItem("atr-admin-token",token);showDashboard(out.user)}catch(err){message("loginMessage",err.message)}finally{btn.disabled=false}});
-$("logout").addEventListener("click",()=>{token="";sessionStorage.removeItem("atr-admin-token");showAuth("login")});
+$("setupForm").addEventListener("submit",async e=>{e.preventDefault();message("setupMessage","");if($("setupPassword").value!==$("setupPassword2").value)return message("setupMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{const out=await call("bootstrap",{token:$("setupToken").value,username:$("setupUsername").value,password:$("setupPassword").value},false);if(out.access_token){token=out.access_token;persistAdminToken(token);showDashboard(out.user)}else{message("setupMessage",out.message||"Администратор создан. Теперь войди.",true);showAuth("login")}}catch(err){message("setupMessage",err.message)}finally{btn.disabled=false}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const btn=e.submitter;btn.disabled=true;try{const out=await call("login",{username:$("loginUsername").value,password:$("loginPassword").value},false);token=out.access_token;persistAdminToken(token);showDashboard(out.user)}catch(err){message("loginMessage",err.message)}finally{btn.disabled=false}});
+$("logout").addEventListener("click",()=>{token="";clearAdminToken();showAuth("login")});
 async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");$("stationsSource").value=data.live_streams_sii;renderContentForm(data.site_content);serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
 $("reloadEditor").addEventListener("click",loadEditor);
 
@@ -293,5 +296,5 @@ $("saveStations").addEventListener("click",()=>publishEditor("stations"));
 $("saveContent").addEventListener("click",()=>publishEditor("content"));
 $("createAdminForm").addEventListener("submit",async e=>{e.preventDefault();message("createAdminMessage","");const btn=e.submitter;btn.disabled=true;try{await call("create_admin",{username:$("newUsername").value,password:$("newPassword").value});$("createAdminForm").reset();message("createAdminMessage","Администратор создан.",true);await loadAdmins()}catch(err){message("createAdminMessage",err.message)}finally{btn.disabled=false}});
 $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();message("passwordMessage","");if($("changePassword").value!==$("changePassword2").value)return message("passwordMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{await call("change_password",{new_password:$("changePassword").value});$("passwordForm").reset();message("passwordMessage","Пароль изменён.",true)}catch(err){message("passwordMessage",err.message)}finally{btn.disabled=false}});
-(async()=>{try{if(token){const out=await call("me");showDashboard(out.user);return}}catch{token="";sessionStorage.removeItem("atr-admin-token")}try{const s=await call("status",{},false);showAuth(s.initialized?"login":"setup")}catch(e){showAuth("login");message("loginMessage","Не удалось связаться с сервером: "+e.message)}})();
+(async()=>{try{if(token){const out=await call("me");showDashboard(out.user);return}}catch{token="";clearAdminToken()}try{const s=await call("status",{},false);showAuth(s.initialized?"login":"setup")}catch(e){showAuth("login");message("loginMessage","Не удалось связаться с сервером: "+e.message)}})();
 })();

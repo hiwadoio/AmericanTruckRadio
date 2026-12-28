@@ -222,16 +222,48 @@ func TestInfoTemplatesUseSharedRuntimeAndValidDocumentEnding(t *testing.T) {
 	}
 }
 
+
 func TestLoadSiteContentRejectsInvalidVersionAndSEO(t *testing.T) {
-    base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[{"title":"One","status":"Pending"}]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[{"title":"Один","status":"Ожидает"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский","keywords":"radio","ogImage":"","themeColor":"#18251f"}}`
-    cases := []struct { name, input, want string }{
-        {"invalid version", strings.Replace(base, `"version":"v1.0.0"`, `"version":"release"`, 1), "semantic version"},
-        {"invalid theme color", strings.Replace(base, `"themeColor":"#18251f"`, `"themeColor":"orange"`, 1), "HEX color"},
-        {"insecure OG image", strings.Replace(base, `"ogImage":""`, `"ogImage":"http://example.com/preview.png"`, 1), "HTTPS URL"},
-    }
-    path := filepath.Join(t.TempDir(), "site-content.json")
-    for _, tc := range cases { t.Run(tc.name, func(t *testing.T) {
-        if err := os.WriteFile(path, []byte(tc.input), 0o600); err != nil { t.Fatal(err) }
-        if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), tc.want) { t.Fatalf("expected %q validation error, got %v", tc.want, err) }
-    }) }
+	base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[{"title":"One","status":"Pending"}]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[{"title":"Один","status":"Ожидает"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский","keywords":"radio","ogImage":"","themeColor":"#18251f"}}`
+	cases := []struct {
+		name, input, want string
+	}{
+		{"invalid version", strings.Replace(base, `"version":"v1.0.0"`, `"version":"release"`, 1), "semantic version"},
+		{"invalid theme color", strings.Replace(base, `"themeColor":"#18251f"`, `"themeColor":"orange"`, 1), "HEX color"},
+		{"insecure OG image", strings.Replace(base, `"ogImage":""`, `"ogImage":"http://example.com/preview.png"`, 1), "HTTPS URL"},
+	}
+	path := filepath.Join(t.TempDir(), "site-content.json")
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if err := os.WriteFile(path, []byte(tc.input), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("expected %q validation error, got %v", tc.want, err)
+			}
+		})
+	}
+}
+
+func TestIssueFormUsesSharedBrowserScript(t *testing.T) {
+	partial, err := pageTemplates.ReadFile("templates/issue-form.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(partial), `<script src="./issue-form.js" defer></script>`) {
+		t.Fatal("issue form partial must load the shared issue-form.js controller")
+	}
+	if strings.Contains(string(partial), `form.addEventListener("submit"`) {
+		t.Fatal("issue form logic must not be duplicated inline in the template")
+	}
+	index, err := pageTemplates.ReadFile("templates/index.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(index), `<script src="./issue-form.js" defer></script>`) {
+		t.Fatal("homepage must load the shared issue-form.js controller")
+	}
+	if !strings.Contains(strings.Join(siteFiles, "\n"), "issue-form.js") {
+		t.Fatal("issue-form.js must be copied into the generated site")
+	}
 }
