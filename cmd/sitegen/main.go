@@ -259,7 +259,7 @@ func validateSiteContent(content *siteContent) error {
 		seenIDs[item.ID] = struct{}{}
 		if item.Kind == "" { item.Kind = "link" }
 		if item.Kind != "link" && item.Kind != "request" && item.Kind != "broken" { return fmt.Errorf("navigation item %q has unsupported kind %q", item.ID, item.Kind) }
-		if item.Href == "" || strings.ContainsAny(item.Href, "\\r\\n") { return fmt.Errorf("navigation item %q must define a valid href", item.ID) }
+		if item.Href == "" || strings.ContainsAny(item.Href, "\r\n") { return fmt.Errorf("navigation item %q must define a valid href", item.ID) }
 		parsed, err := url.Parse(item.Href)
 		if err != nil { return fmt.Errorf("navigation item %q has an invalid href: %w", item.ID, err) }
 		if item.External {
