@@ -11,3 +11,5 @@ This directory contains browser-side source code and maintainable style modules.
 The root-level public CSS files (`styles.css`, `styles-refinements.css`, and `styles-pages.css`) are generated bundles. Edit modules under `web/styles/`, then run `node scripts/build-css.mjs`.
 
 Canonical station data and editable site configuration remain at the repository root because the admin publishing API addresses those exact GitHub paths. They are not duplicated under this directory.
+
+All source moves are internal to the repository. Published asset URLs remain stable; only the Go builder's source-path mapping changed.
