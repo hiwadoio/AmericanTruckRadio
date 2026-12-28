@@ -38,6 +38,7 @@ func siteSourcePath(name string) string {
 
 var siteFiles = []string{
 	"web/admin/admin.js",
+	"web/admin/admin-theme.css",
 	"stations.json",
 	"styles.css",
 	"styles-refinements.css",
