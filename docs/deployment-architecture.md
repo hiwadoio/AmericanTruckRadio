@@ -31,3 +31,5 @@ American Truck Radio is intentionally hosted without a VPS or a self-managed app
 The Pages workflow validates source code before deployment and probes the published pages and core assets after deployment. A separate scheduled workflow probes the public deployment periodically. Neither workflow requires a self-hosted runner.
 
 The scheduled GitHub Pages health workflow runs every six hours and can also be started manually.
+
+Scheduled health checks download their source archive through the GitHub API and do not require a Git checkout or self-hosted runner.

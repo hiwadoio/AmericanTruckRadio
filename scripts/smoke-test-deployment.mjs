@@ -4,7 +4,7 @@ const paths = [
   "", "help/", "contacts/", "admin/", "stations.json", "live_streams.sii",
   "site-content.js", "styles.css", "styles-refinements.css", "styles-pages.css",
   "app.js", "translations.js", "site-runtime.js", "issue-form.js",
-  "admin/admin.css", "admin/admin.js",
+  "web/admin/admin.css", "web/admin/admin.js",
 ];
 
 async function request(path) {
