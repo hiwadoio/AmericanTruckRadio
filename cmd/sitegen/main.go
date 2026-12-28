@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"html/template"
 	"io"
+	"net/url"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -238,23 +239,44 @@ func loadSiteContent(path string) (siteContent, error) {
 	}
 
 	content.Meta = applyMetaDefaults(content.Meta)
-	if len(content.Navigation) == 0 {
-		return siteContent{}, fmt.Errorf("site-content.json must define at least one navigation item")
-	}
+	if err := validateSiteContent(&content); err != nil { return siteContent{}, err }
+	fmt.Println("Loaded and validated canonical site-content.json")
+	return content, nil
+}
+
+// validateSiteContent rejects incomplete or unsafe editable content before publication.
+func validateSiteContent(content *siteContent) error {
+	content.Version = strings.TrimSpace(content.Version)
+	if content.Version == "" || len(content.Version) > 40 { return fmt.Errorf("site-content.json must define a mod version of 1–40 characters") }
+	if len(content.Navigation) == 0 { return fmt.Errorf("site-content.json must define at least one navigation item") }
+	seenIDs := make(map[string]struct{}, len(content.Navigation))
 	for i := range content.Navigation {
 		item := &content.Navigation[i]
-		item.ID = strings.TrimSpace(item.ID)
-		item.EN = strings.TrimSpace(item.EN)
-		item.RU = strings.TrimSpace(item.RU)
-		if item.ID == "" || item.EN == "" || item.RU == "" {
-			return siteContent{}, fmt.Errorf("navigation item %d must define id, en and ru", i)
+		item.ID, item.EN, item.RU = strings.TrimSpace(item.ID), strings.TrimSpace(item.EN), strings.TrimSpace(item.RU)
+		item.Href, item.Kind, item.Style = strings.TrimSpace(item.Href), strings.TrimSpace(item.Kind), strings.TrimSpace(item.Style)
+		if item.ID == "" || item.EN == "" || item.RU == "" { return fmt.Errorf("navigation item %d must define id, en and ru", i+1) }
+		if _, exists := seenIDs[item.ID]; exists { return fmt.Errorf("navigation item %q has a duplicate id", item.ID) }
+		seenIDs[item.ID] = struct{}{}
+		if item.Kind == "" { item.Kind = "link" }
+		if item.Kind != "link" && item.Kind != "request" && item.Kind != "broken" { return fmt.Errorf("navigation item %q has unsupported kind %q", item.ID, item.Kind) }
+		if item.Href == "" || strings.ContainsAny(item.Href, "\\r\\n") { return fmt.Errorf("navigation item %q must define a valid href", item.ID) }
+		parsed, err := url.Parse(item.Href)
+		if err != nil { return fmt.Errorf("navigation item %q has an invalid href: %w", item.ID, err) }
+		if item.External {
+			if parsed.Scheme != "https" || parsed.Host == "" { return fmt.Errorf("external navigation item %q must use an absolute HTTPS URL", item.ID) }
+		} else if parsed.Scheme != "" || strings.HasPrefix(item.Href, "//") {
+			return fmt.Errorf("internal navigation item %q must use a relative URL", item.ID)
 		}
+		if item.Kind != "link" && item.External { return fmt.Errorf("action navigation item %q cannot be external", item.ID) }
 	}
-	if strings.TrimSpace(content.Meta.TitleEN) == "" || strings.TrimSpace(content.Meta.DescriptionEN) == "" {
-		return siteContent{}, fmt.Errorf("site-content.json must define an English SEO title and description")
+	for _, locale := range []string{"en", "ru"} {
+		coming, ok := content.Coming[locale]
+		if !ok { return fmt.Errorf("site-content.json must define coming content for %q", locale) }
+		if strings.TrimSpace(coming.Tag) == "" || strings.TrimSpace(coming.Description) == "" { return fmt.Errorf("coming content for %q must define tag and description", locale) }
+		for i, item := range coming.Items { if strings.TrimSpace(item.Title) == "" || strings.TrimSpace(item.Status) == "" { return fmt.Errorf("coming item %d for %q must define title and status", i+1, locale) } }
 	}
-	fmt.Println("Loaded canonical site-content.json")
-	return content, nil
+	if strings.TrimSpace(content.Meta.TitleEN) == "" || strings.TrimSpace(content.Meta.DescriptionEN) == "" || strings.TrimSpace(content.Meta.TitleRU) == "" || strings.TrimSpace(content.Meta.DescriptionRU) == "" { return fmt.Errorf("site-content.json must define English and Russian SEO titles and descriptions") }
+	return nil
 }
 
 func writeBrowserSiteContent(output string, content siteContent) error {

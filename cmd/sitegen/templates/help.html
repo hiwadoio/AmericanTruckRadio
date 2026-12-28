@@ -44,9 +44,5 @@
 </div></main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-en="INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE" data-ru="НЕЗАВИСИМЫЙ ФАНАТСКИЙ ПРОЕКТ · НЕ СВЯЗАН С SCS SOFTWARE ИЛИ VALVE">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
 <script src="./site-content.js"></script>
 <script src="./site-runtime.js"></script>
-<script>
-(()=>{const saved=(()=>{try{return localStorage.getItem("atr-lang")==="ru"?"ru":"en"}catch{return"en"}})();
-function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-ru]").forEach(el=>{if(el.dataset.html==="true")el.innerHTML=el.dataset[lang];else el.textContent=el.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));if(window.ATR_applySiteSettings)window.ATR_applySiteSettings(lang);try{localStorage.setItem("atr-lang",lang)}catch{}}
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));setLang(saved);})();
-</script>
+<script>window.ATR_initInfoPage();</script>
 </body></html>

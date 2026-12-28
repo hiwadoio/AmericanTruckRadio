@@ -39,25 +39,7 @@
 </form></section></div>
 <div class="info-callout" data-en="Please do not send passwords, payment details or other sensitive information through this form." data-ru="Не отправляй через эту форму пароли, платёжные данные и другую конфиденциальную информацию.">Please do not send passwords, payment details or other sensitive information through this form.</div>
 </main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-en="INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE" data-ru="НЕЗАВИСИМЫЙ ФАНАТСКИЙ ПРОЕКТ · НЕ СВЯЗАН С SCS SOFTWARE ИЛИ VALVE">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
-<script>
-(()=>{const saved=(()=>{try{return localStorage.getItem("atr-lang")==="ru"?"ru":"en"}catch{return"en"}})();
-function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-en][data-ru]").forEach(el=>{if(el.dataset.html==="true")el.innerHTML=el.dataset[lang];else el.textContent=el.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));try{localStorage.setItem("atr-lang",lang)}catch{}}
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));setLang(saved);})();
-</script>
-</body></html>
 <script src="./site-content.js"></script>
 <script src="./site-runtime.js"></script>
-<script>
-(()=>{if(window.ATR_applySiteSettings)window.ATR_applySiteSettings(document.documentElement.lang||"en");const form=document.getElementById("contactForm"),status=document.getElementById("contactStatus"),button=document.getElementById("contactSubmit");
-const copy={en:{sending:"Sending…",success:"Message sent. Thank you for contacting us.",error:"Could not send the message. Please try again later."},ru:{sending:"Отправка…",success:"Сообщение отправлено. Спасибо за обращение.",error:"Не удалось отправить сообщение. Попробуй позже."}};
-function currentLang(){return document.documentElement.lang==="ru"?"ru":"en"}
-form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const lang=currentLang();button.disabled=true;status.className="contact-status";status.textContent=copy[lang].sending;
-const payload=Object.fromEntries(new FormData(form).entries());
-try{const response=await fetch("https://ygifibsoyknneonuufba.supabase.co/functions/v1/contact-message",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-const result=await response.json().catch(()=>({}));if(!response.ok||!result.success)throw new Error(result.error||"Request failed");
-status.className="contact-status success";status.textContent=copy[lang].success;form.reset();
-}catch(error){console.error(error);status.className="contact-status error";status.textContent=copy[lang].error}
-finally{button.disabled=false}
-});
-})();
-</script></body></html>
+<script>window.ATR_initInfoPage();</script>
+</body></html>

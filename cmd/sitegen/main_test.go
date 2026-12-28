@@ -114,7 +114,7 @@ func TestLoadStationsRejectsNonHTTPStreamURL(t *testing.T) {
 
 func TestLoadSiteContentAppliesSEOSettings(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "site-content.json")
-	body := `{"version":"v2.0.0","navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
+	body := `{"version":"v2.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -173,5 +173,34 @@ func TestBuildRejectsStationsJSONThatDiffersFromSII(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(source, "site-content.json"), content, 0o644)
 	if err := build(source, output); err == nil || !strings.Contains(err.Error(), "does not match live_streams.sii") {
 		t.Fatalf("expected source-of-truth mismatch error, got %v", err)
+	}
+}
+
+
+func TestLoadSiteContentRejectsUnsafeOrDuplicateNavigation(t *testing.T) {
+	base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","visible":true},{"id":"home","en":"Again","ru":"Снова","href":"javascript:alert(1)","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
+	path := filepath.Join(t.TempDir(), "site-content.json")
+	if err := os.WriteFile(path, []byte(base), 0o600); err != nil { t.Fatal(err) }
+	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), "duplicate id") { t.Fatalf("expected duplicate navigation id error, got %v", err) }
+	unsafe := strings.Replace(base, `"id":"home","en":"Again"`, `"id":"unsafe","en":"Again"`, 1)
+	if err := os.WriteFile(path, []byte(unsafe), 0o600); err != nil { t.Fatal(err) }
+	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), "relative URL") { t.Fatalf("expected unsafe navigation URL error, got %v", err) }
+}
+
+func TestLoadSiteContentRequiresBothComingLocales(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "site-content.json")
+	body := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil { t.Fatal(err) }
+	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), `coming content for "ru"`) { t.Fatalf("expected missing Russian coming content error, got %v", err) }
+}
+
+func TestInfoTemplatesUseSharedRuntimeAndValidDocumentEnding(t *testing.T) {
+	for _, name := range []string{"templates/help.html", "templates/contacts.html"} {
+		body, err := pageTemplates.ReadFile(name)
+		if err != nil { t.Fatal(err) }
+		html := string(body)
+		if !strings.Contains(html, `<script src="./site-content.js"></script>`) || !strings.Contains(html, `<script src="./site-runtime.js"></script>`) || !strings.Contains(html, `window.ATR_initInfoPage();</script>`) { t.Errorf("%s does not initialize the shared browser runtime", name) }
+		if strings.Count(html, "</html>") != 1 || strings.Index(html, "</html>") < strings.Index(html, `<script src="./site-runtime.js"></script>`) { t.Errorf("%s has scripts outside the document or an invalid closing sequence", name) }
+		if strings.Contains(html, `form.addEventListener("submit"`) { t.Errorf("%s duplicates contact form logic instead of using site-runtime.js", name) }
 	}
 }
