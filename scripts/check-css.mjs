@@ -86,7 +86,178 @@ function validateCSS(path) {
   if (important > importantBudget[path]) {
     fail(`${path}: !important count increased from baseline ${importantBudget[path]} to ${important}`);
   }
-  summaries.push({ path, bytes: Buffer.byteLength(source), important });
+  const ruleCount = parseStyleRules(source).length;
+  summaries.push({ path, bytes: Buffer.byteLength(source), important, ruleCount, redundantDeclarations });
+}
+
+
+// Parse style rules without dependencies. At-rules (for example @media) are
+// traversed recursively so declarations are checked in their real rule block.
+function matchingBrace(source, openIndex) {
+  let depth = 1;
+  let quote = "";
+  let comment = false;
+  let escaped = false;
+  for (let i = openIndex + 1; i < source.length; i += 1) {
+    const char = source[i];
+    const next = source[i + 1];
+    if (comment) {
+      if (char === "*" && next === "/") {
+        comment = false;
+        i += 1;
+      }
+      continue;
+    }
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\\\") escaped = true;
+      else if (char === quote) quote = "";
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      comment = true;
+      i += 1;
+    } else if (char === "'" || char === '"') {
+      quote = char;
+    } else if (char === "{") {
+      depth += 1;
+    } else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function parseStyleRules(source, output = []) {
+  let cursor = 0;
+  while (cursor < source.length) {
+    while (cursor < source.length) {
+      if (/\\s/.test(source[cursor])) {
+        cursor += 1;
+      } else if (source.startsWith("/*", cursor)) {
+        const end = source.indexOf("*/", cursor + 2);
+        cursor = end < 0 ? source.length : end + 2;
+      } else {
+        break;
+      }
+    }
+    if (cursor >= source.length) break;
+    const start = cursor;
+    let quote = "";
+    let comment = false;
+    let parentheses = 0;
+    let open = -1;
+    while (cursor < source.length) {
+      const char = source[cursor];
+      const next = source[cursor + 1];
+      if (comment) {
+        if (char === "*" && next === "/") {
+          comment = false;
+          cursor += 2;
+        } else cursor += 1;
+        continue;
+      }
+      if (quote) {
+        if (char === "\\\\") cursor += 2;
+        else {
+          if (char === quote) quote = "";
+          cursor += 1;
+        }
+        continue;
+      }
+      if (char === "/" && next === "*") {
+        comment = true;
+        cursor += 2;
+      } else if (char === "'" || char === '"') {
+        quote = char;
+        cursor += 1;
+      } else if (char === "(") {
+        parentheses += 1;
+        cursor += 1;
+      } else if (char === ")") {
+        parentheses -= 1;
+        cursor += 1;
+      } else if (parentheses === 0 && char === ";") {
+        cursor += 1;
+        break;
+      } else if (parentheses === 0 && char === "{") {
+        open = cursor;
+        break;
+      } else cursor += 1;
+    }
+    if (open < 0) continue;
+    const close = matchingBrace(source, open);
+    if (close < 0) break;
+    const prelude = source.slice(start, open).trim();
+    const body = source.slice(open + 1, close);
+    if (prelude.startsWith("@")) {
+      parseStyleRules(body, output);
+    } else if (prelude) {
+      output.push({ selector: prelude, body });
+    }
+    cursor = close + 1;
+  }
+  return output;
+}
+
+function declarationsIn(ruleBody) {
+  const declarations = [];
+  let start = 0;
+  let quote = "";
+  let comment = false;
+  let parentheses = 0;
+  for (let i = 0; i <= ruleBody.length; i += 1) {
+    const char = ruleBody[i];
+    const next = ruleBody[i + 1];
+    if (comment) {
+      if (char === "*" && next === "/") {
+        comment = false;
+        i += 1;
+      }
+      continue;
+    }
+    if (quote) {
+      if (char === "\\\\") i += 1;
+      else if (char === quote) quote = "";
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      comment = true;
+      i += 1;
+    } else if (char === "'" || char === '"') {
+      quote = char;
+    } else if (char === "(") {
+      parentheses += 1;
+    } else if (char === ")") {
+      parentheses -= 1;
+    } else if ((char === ";" || i === ruleBody.length) && parentheses === 0) {
+      const raw = ruleBody.slice(start, i).trim();
+      const colon = raw.indexOf(":");
+      if (colon > 0) {
+        const property = raw.slice(0, colon).trim().toLowerCase();
+        const value = raw.slice(colon + 1).trim().replace(/\\s+/g, " ");
+        if (property && value) declarations.push({ property, value });
+      }
+      start = i + 1;
+    }
+  }
+  return declarations;
+}
+
+function checkRedundantDeclarations(path, source) {
+  let redundant = 0;
+  for (const rule of parseStyleRules(source)) {
+    const previous = new Map();
+    for (const declaration of declarationsIn(rule.body)) {
+      if (previous.get(declaration.property) === declaration.value) {
+        redundant += 1;
+        fail(`${path}: repeated identical "${declaration.property}" declaration in ${rule.selector}`);
+      }
+      previous.set(declaration.property, declaration.value);
+    }
+  }
+  return redundant;
 }
 
 function stylesheetLinks(html) {
@@ -147,7 +318,7 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   for (const item of summaries) {
-    console.log(`CSS OK: ${item.path} (${item.bytes} bytes; ${item.important} !important)`);
+    console.log(`CSS OK: ${item.path} (${item.bytes} bytes; ${item.ruleCount} rules; ${item.important} !important; no repeated declarations)`);
   }
   console.log("CSS integration check passed: syntax, generated assets, shared order and cache versions.");
 }
