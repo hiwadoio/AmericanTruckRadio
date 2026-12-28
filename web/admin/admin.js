@@ -276,7 +276,7 @@ function renderPageLinks(links){
 document.querySelectorAll("[data-page-select]").forEach(b=>b.addEventListener("click",()=>{activePage=b.dataset.pageSelect;renderPageTranslationEditor();renderPageSeoEditor()}));
 document.querySelectorAll("[data-page-locale]").forEach(b=>b.addEventListener("click",()=>{activePageLocale=b.dataset.pageLocale;renderPageTranslationEditor()}));
 
-function updateMetaCounters(){["metaDescriptionEn","metaDescriptionRu"].forEach(id=>{const field=$(id),counter=document.querySelector('[data-counter-for="'+id+'"]');if(counter)counter.textContent=field.value.length+" / "+field.maxLength});const color=$("metaThemeColor").value.trim(),preview=$("themeColorPreview");if(preview)preview.style.background=/^#[0-9a-f]{6}$/i.test(color)?color:"transparent"}
+function updateMetaCounters(){["metaDescriptionEn","metaDescriptionRu"].forEach(id=>{const field=$(id),counter=document.querySelector('[data-counter-for="'+id+'"]');if(counter)counter.textContent=field.value.length+" / "+field.maxLength});const color=$("metaThemeColor").value.trim(),preview=$("themeColorPreview");if(preview)preview.textContent=/^#[0-9a-f]{6}$/i.test(color)?color:"—"}
 function renderContentItems(locale,items=[]){
  const root=$(locale+"Items");root.replaceChildren();
  items.forEach((item,index)=>{
@@ -454,12 +454,12 @@ $("validateCatalog").addEventListener("click",async()=>{
   const heading=document.createElement("strong");
   heading.textContent=result.valid?"Проверка пройдена · "+result.station_count+" станций":"Найдены ошибки · "+result.errors.length;
   root.append(heading);
-  const renderList=(title,items)=>{if(!items?.length)return;const label=document.createElement("div");label.textContent=title;label.style.marginTop="8px";root.append(label);const list=document.createElement("ul");list.style.margin="4px 0 0 18px";items.forEach(value=>{const li=document.createElement("li");li.textContent=value;list.append(li)});root.append(list)};
+  const renderList=(title,items)=>{if(!items?.length)return;const label=document.createElement("div");label.className="mt-2 fw-semibold";label.textContent=title;root.append(label);const list=document.createElement("ul");list.className="mt-1 ps-4";items.forEach(value=>{const li=document.createElement("li");li.textContent=value;list.append(li)});root.append(list)};
   renderList("Предупреждения:",result.warnings);renderList("Ошибки:",result.errors);
   root.classList.toggle("ok",result.valid);
   if(result.valid&&typeof result.normalized_sii==="string"&&result.normalized_sii!==$("stationsSource").value){
    $("stationsSource").value=result.normalized_sii;stationRows=parseStations(result.normalized_sii);renderStationFilters();updateDirty();
-   const note=document.createElement("div");note.textContent="Форматирование и значения нормализованы. Сохрани изменения.";note.style.marginTop="8px";root.append(note);
+   const note=document.createElement("div");note.className="mt-2";note.textContent="Форматирование и значения нормализованы. Сохрани изменения.";root.append(note);
   }
   message("editorMessage",result.valid?"Каталог корректен. Предупреждений: "+(result.warnings?.length||0)+".":"Исправь ошибки перед сохранением.",result.valid);
  }catch(e){message("editorMessage",e.message)}
