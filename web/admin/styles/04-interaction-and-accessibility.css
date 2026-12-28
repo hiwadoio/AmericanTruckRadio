@@ -68,3 +68,16 @@ textarea:focus-visible {
   outline: 2px solid var(--atr-orange);
   outline-offset: 2px;
 }
+
+/* Help and Contacts translation editor */
+.page-editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}
+.page-editor-toolbar .btn.active{background:var(--atr-green);border-color:var(--atr-green);color:#fff}
+.page-translations-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.page-translation-field{min-width:0;padding:13px;margin:0;background:var(--atr-surface-raised);border:1px solid var(--atr-line-soft);border-radius:6px}
+.page-translation-field textarea{min-height:76px;resize:vertical;font:12px/1.5 Manrope,sans-serif}
+.page-translation-field label{display:block;overflow-wrap:anywhere}
+.page-links-card{padding:18px 20px!important;margin-top:18px}
+.page-links-card .seo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.page-links-card .field{min-width:0}
+@media(max-width:850px){.page-translations-editor{grid-template-columns:1fr}}
+@media(max-width:680px){.content-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.page-editor-toolbar{align-items:flex-start;flex-direction:column}.page-links-card .seo-grid{grid-template-columns:1fr}}

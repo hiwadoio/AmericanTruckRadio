@@ -356,3 +356,19 @@ func TestPublicTemplatesUseConsistentStylesheetOrder(t *testing.T) {
 		t.Error("admin template must load the dedicated admin stylesheet")
 	}
 }
+
+func TestWriteBrowserSiteContentIncludesPageTranslationsAndContactLinks(t *testing.T) {
+	output := t.TempDir()
+	content := siteContent{
+		Pages: map[string]map[string]map[string]string{
+			"help": {"en": {"heroTitle": "HELP"}, "ru": {"heroTitle": "ПОМОЩЬ"}},
+		},
+		ContactLinks: map[string]string{"email": "test@example.com", "steam": "https://steamcommunity.com/example"},
+	}
+	if err := writeBrowserSiteContent(output, content); err != nil { t.Fatal(err) }
+	data, err := os.ReadFile(filepath.Join(output, "site-content.js"))
+	if err != nil { t.Fatal(err) }
+	for _, expected := range []string{"\"pages\"", "\"contactLinks\"", "test@example.com", "ПОМОЩЬ"} {
+		if !strings.Contains(string(data), expected) { t.Errorf("generated site content missing %q", expected) }
+	}
+}

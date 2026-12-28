@@ -170,7 +170,32 @@ function normalizeSiteContent(input: unknown) {
   if(!meta.titleEn||!meta.titleRu||!meta.descriptionEn||!meta.descriptionRu)throw new Error("Title и Description для обоих языков обязательны.");
   if(meta.ogImage){let imageUrl;try{imageUrl=new URL(meta.ogImage)}catch{throw new Error("OG Image должен быть абсолютным HTTPS URL.")}if(imageUrl.protocol!=="https:"||!imageUrl.hostname||imageUrl.username||imageUrl.password)throw new Error("OG Image должен быть абсолютным HTTPS URL без логина и пароля.");}
   if(!/^#[0-9a-f]{6}$/i.test(meta.themeColor))throw new Error("Theme Color должен быть HEX-цветом, например #18251f.");
-  return {version:data.version.trim(),coming,navigation,meta};
+  const pageKeys:Record<string,string[]> = {
+    help:["heroTitle","heroDescription","aboutTitle","aboutDescription","aboutOpenMod","aboutOpenRadio","installationTitle","installationStep1","installationStep2","installationStep3","installationNote","reportTitle","reportDescription","reportStations","requestTitle","requestDescription","requestNote","troubleshootingTitle","troubleshootingStep1","troubleshootingStep2","troubleshootingStep3","troubleshootingStep4","contactTitle","contactDescription","contactButton","footerDisclaimer"],
+    contacts:["heroTitle","heroDescription","projectTitle","emailDescription","modDescription","githubDescription","telegramDescription","telegramPlaceholder","messageTitle","messageDescription","nameLabel","subjectLabel","messageLabel","sendMessage","privacyNotice","footerDisclaimer","namePlaceholder"],
+  };
+  const pages:Record<string,Record<string,Record<string,string>>>={};
+  for(const [page,keys] of Object.entries(pageKeys)){
+    const source=data.pages?.[page];if(!source||typeof source!=="object")throw new Error("Не найдены переводы страницы "+page+".");
+    pages[page]={};
+    for(const locale of ["en","ru"]){
+      const values=source[locale];if(!values||typeof values!=="object")throw new Error("Не найдены переводы "+page+" / "+locale+".");
+      pages[page][locale]={};
+      for(const key of keys){
+        const value=values[key];
+        if(typeof value!=="string"||!value.trim()||value.length>2000)throw new Error("Проверь перевод "+page+"."+locale+"."+key+" (обязательное поле, максимум 2000 символов).");
+        if(key==="heroTitle"&&/<(?!\/?span>)[^>]*>/i.test(value))throw new Error("В заголовке "+page+" разрешён только тег <span> без атрибутов.");
+        pages[page][locale][key]=value.trim();
+      }
+    }
+  }
+  const rawLinks=data.contactLinks&&typeof data.contactLinks==="object"?data.contactLinks:{};
+  const contactLinks={email:String(rawLinks.email??"").trim(),steam:String(rawLinks.steam??"").trim(),github:String(rawLinks.github??"").trim(),telegram:String(rawLinks.telegram??"").trim()};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactLinks.email))throw new Error("Укажи корректный Email.");
+  const validHttps=(value:string)=>{try{const u=new URL(value);return u.protocol==="https:"&&!!u.hostname&&!u.username&&!u.password}catch{return false}};
+  for(const key of ["steam","github"] as const)if(!validHttps(contactLinks[key]))throw new Error("Ссылка "+key+" должна быть абсолютным HTTPS URL.");
+  if(contactLinks.telegram&&!validHttps(contactLinks.telegram))throw new Error("Ссылка Telegram должна быть абсолютным HTTPS URL.");
+  return {version:data.version.trim(),coming,navigation,meta,pages,contactLinks};
 }
 function parseSiteContent(source: string) {
   const trimmed = source.trim();
@@ -557,6 +582,8 @@ Deno.serve(async (req: Request) => {
           locales, navigation: { added: menuAdded, removed: menuRemoved, updated: menuUpdated,
             order_changed: JSON.stringify(oldOrder) !== JSON.stringify(newOrder), before_order: oldOrder, after_order: newOrder },
           meta: diff(oldContent.meta || {}, siteContent.meta || {}, ["titleEn", "titleRu", "descriptionEn", "descriptionRu", "keywords", "ogImage", "themeColor"]),
+          pages: Object.fromEntries(Object.keys(siteContent.pages).map((page) => [page, Object.fromEntries(["en","ru"].map((locale) => [locale, diff(oldContent.pages?.[page]?.[locale] || {}, siteContent.pages[page][locale], Object.keys(siteContent.pages[page][locale]))]))])),
+          contact_links: diff(oldContent.contactLinks || {}, siteContent.contactLinks || {}, ["email","steam","github","telegram"]),
         };
         files["site-content.json"] = serializeSiteContent(siteContent);
       }

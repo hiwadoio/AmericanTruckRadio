@@ -15,4 +15,11 @@ assert.match(adminClient, /expected_head:\s*editorHead/, "admin client must send
 assert.match(adminApi, /ref\.object\.sha\s*!==\s*expectedHead/, "admin API must reject stale editor revisions");
 assert.match(adminApi, /commitFiles\(files,\s*commitMessage,\s*expectedHead\)/, "commit must recheck the expected head immediately before publishing");
 
-console.log("API contract checks passed: station submissions and optimistic editor locking.");
+assert.match(adminApi, /contactLinks\.email/, "admin API must validate editable contact destinations");
+assert.match(adminApi, /pageKeys/, "admin API must validate the Help and Contacts translation schema");
+assert.match(adminClient, /pageContentState/, "admin client must expose editable per-page translations");
+const runtime = await readFile("web/scripts/site-runtime.js", "utf8");
+assert.match(runtime, /SITE_CONTENT\?\.pages/, "public runtime must apply CMS-managed page translations");
+assert.match(runtime, /data-site-href/, "public runtime must apply CMS-managed contact links");
+
+console.log("API contract checks passed: station submissions, optimistic locking and page localization.");

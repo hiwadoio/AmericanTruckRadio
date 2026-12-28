@@ -94,10 +94,45 @@ async function loadOverview(){await loadHealth();}
 async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="Удалить";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
-let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, editableExtras={navigation:[],meta:{}};
+let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, activePage="help", activePageLocale="en", pageContentState={}, editableExtras={navigation:[],meta:{},contactLinks:{}};
 const STATIONS_PER_PAGE=20;
 function setContentPanel(name){document.querySelectorAll("[data-content-panel]").forEach(b=>b.classList.toggle("active",b.dataset.contentPanel===name));document.querySelectorAll("[data-content-view]").forEach(p=>{const active=p.dataset.contentView===name;p.classList.toggle("hidden",!active);p.classList.toggle("active",active)})}
 document.querySelectorAll("[data-content-panel]").forEach(b=>b.addEventListener("click",()=>setContentPanel(b.dataset.contentPanel)));
+
+const pageTranslationLabels={
+ help:{heroTitle:"Заголовок страницы",heroDescription:"Описание страницы",aboutTitle:"Заголовок «О моде»",aboutDescription:"Описание мода",aboutOpenMod:"Кнопка Steam Workshop",aboutOpenRadio:"Кнопка перехода к радио",installationTitle:"Заголовок «Установка»",installationStep1:"Шаг установки 1",installationStep2:"Шаг установки 2",installationStep3:"Шаг установки 3",installationNote:"Примечание по установке",reportTitle:"Заголовок «Сообщить о проблеме»",reportDescription:"Инструкция по сообщению о проблеме",reportStations:"Кнопка каталога станций",requestTitle:"Заголовок «Предложить станцию»",requestDescription:"Инструкция по добавлению станции",requestNote:"Примечание по заявкам",troubleshootingTitle:"Заголовок «Решение проблем»",troubleshootingStep1:"Совет 1",troubleshootingStep2:"Совет 2",troubleshootingStep3:"Совет 3",troubleshootingStep4:"Совет 4",contactTitle:"Заголовок блока контактов",contactDescription:"Описание блока контактов",contactButton:"Кнопка контактов",footerDisclaimer:"Текст в подвале"},
+ contacts:{heroTitle:"Заголовок страницы",heroDescription:"Описание страницы",projectTitle:"Заголовок проекта и сообщества",emailDescription:"Описание Email",modDescription:"Описание Steam Workshop",githubDescription:"Описание GitHub",telegramDescription:"Описание Telegram",telegramPlaceholder:"Текст ссылки Telegram без URL",messageTitle:"Заголовок формы",messageDescription:"Описание формы",nameLabel:"Подпись имени",subjectLabel:"Подпись темы",messageLabel:"Подпись сообщения",sendMessage:"Кнопка отправки",privacyNotice:"Уведомление о конфиденциальности",footerDisclaimer:"Текст в подвале",namePlaceholder:"Placeholder имени"}
+};
+const pageLinkLabels={email:"Email",steam:"Steam Workshop URL",github:"GitHub URL",telegram:"Telegram URL (необязательно)"};
+function renderPageTranslationEditor(){
+ const root=$("pageTranslationsEditor");root.replaceChildren();
+ const values=pageContentState[activePage]?.[activePageLocale]||{};
+ Object.entries(pageTranslationLabels[activePage]).forEach(([key,label])=>{
+  const wrap=document.createElement("div");wrap.className="field page-translation-field";
+  const l=document.createElement("label");l.textContent=label+" · "+key;
+  const area=document.createElement("textarea");area.rows=key==="heroTitle"?2:3;area.maxLength=2000;area.value=values[key]||"";area.dataset.pageKey=key;
+  if(key==="heroTitle")area.placeholder="Можно использовать только <span>...</span> для акцентного текста.";
+  area.addEventListener("input",()=>{pageContentState[activePage][activePageLocale][key]=area.value;syncContentJson();updateDirty()});
+  wrap.append(l,area);root.append(wrap);
+ });
+ document.querySelectorAll("[data-page-select]").forEach(b=>b.classList.toggle("active",b.dataset.pageSelect===activePage));
+ document.querySelectorAll("[data-page-locale]").forEach(b=>b.classList.toggle("active",b.dataset.pageLocale===activePageLocale));
+}
+function readPageLinks(){return Object.fromEntries(Object.keys(pageLinkLabels).map(key=>[key,$("pageLink_"+key).value.trim()]));}
+function renderPageLinks(links){
+ const root=$("pageLinksEditor");root.replaceChildren();
+ Object.entries(pageLinkLabels).forEach(([key,label])=>{
+  const wrap=document.createElement("div");wrap.className="field";
+  const l=document.createElement("label");l.textContent=label;
+  const input=document.createElement("input");input.type=key==="email"?"email":"url";input.id="pageLink_"+key;input.maxLength=500;input.value=links?.[key]||"";
+  input.placeholder=key==="email"?"contact@example.com":"https://…";
+  input.addEventListener("input",()=>{syncContentJson();updateDirty()});
+  wrap.append(l,input);root.append(wrap);
+ });
+}
+document.querySelectorAll("[data-page-select]").forEach(b=>b.addEventListener("click",()=>{activePage=b.dataset.pageSelect;renderPageTranslationEditor()}));
+document.querySelectorAll("[data-page-locale]").forEach(b=>b.addEventListener("click",()=>{activePageLocale=b.dataset.pageLocale;renderPageTranslationEditor()}));
+
 function updateMetaCounters(){["metaDescriptionEn","metaDescriptionRu"].forEach(id=>{const field=$(id),counter=document.querySelector('[data-counter-for="'+id+'"]');if(counter)counter.textContent=field.value.length+" / "+field.maxLength});const color=$("metaThemeColor").value.trim(),preview=$("themeColorPreview");if(preview)preview.style.background=/^#[0-9a-f]{6}$/i.test(color)?color:"transparent"}
 function renderContentItems(locale,items=[]){
  const root=$(locale+"Items");root.replaceChildren();
@@ -115,16 +150,19 @@ function renderContentItems(locale,items=[]){
 }
 function readContentItems(locale){return [...$(locale+"Items").querySelectorAll(".content-item")].map(row=>{const inputs=row.querySelectorAll("input");return {title:inputs[0].value.trim(),status:inputs[1].value.trim()}}).filter(x=>x.title||x.status)}
 function syncContentJson(){
- editableExtras={navigation:readMenuItems(),meta:readMetaForm()};
- const site={...editableExtras,version:$("contentVersion").value.trim(),coming:{}};
+ editableExtras={navigation:readMenuItems(),meta:readMetaForm(),contactLinks:readPageLinks()};
+ const site={...editableExtras,pages:pageContentState,version:$("contentVersion").value.trim(),coming:{}};
  ["en","ru"].forEach(locale=>{site.coming[locale]={tag:$(locale+"Tag").value.trim(),description:$(locale+"Description").value.trim(),items:readContentItems(locale)}});
  $("siteContent").value=JSON.stringify(site,null,2);
 }
 function renderContentForm(site){
- editableExtras={navigation:Array.isArray(site.navigation)?site.navigation:[],meta:site.meta||{}};
+ const previousPages=pageContentState,previousLinks=editableExtras.contactLinks;
+ editableExtras={navigation:Array.isArray(site.navigation)?site.navigation:[],meta:site.meta||{},contactLinks:site.contactLinks||previousLinks||{}};
+ pageContentState=JSON.parse(JSON.stringify(site.pages||previousPages||{}));
+ for(const page of ["help","contacts"]){pageContentState[page]??={};for(const locale of ["en","ru"])pageContentState[page][locale]??={};}
  $("contentVersion").value=site.version||"";
  ["en","ru"].forEach(locale=>{const data=site.coming?.[locale]||{};$(locale+"Tag").value=data.tag||"";$(locale+"Description").value=data.description||"";renderContentItems(locale,data.items||[])});
- renderMenuForm(editableExtras.navigation);renderMetaForm(editableExtras.meta);setContentPanel("copy");updateMetaCounters();syncContentJson();
+ renderMenuForm(editableExtras.navigation);renderMetaForm(editableExtras.meta);renderPageLinks(editableExtras.contactLinks);renderPageTranslationEditor();setContentPanel("copy");updateMetaCounters();syncContentJson();
 }
 
 function renderMenuForm(items){

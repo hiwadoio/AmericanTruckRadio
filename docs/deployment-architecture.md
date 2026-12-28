@@ -33,3 +33,13 @@ The Pages workflow validates source code before deployment and probes the publis
 The scheduled GitHub Pages health workflow runs every six hours and can also be started manually.
 
 Scheduled health checks download their source archive through the GitHub API and do not require a Git checkout or self-hosted runner.
+
+## CMS-managed page content
+
+- `site-content.json` stores editable Home metadata, navigation, Help/Contacts page translations and contact destinations.
+- Help and Contacts text is edited per page and per language (EN/RU) in the admin panel.
+- Public pages read these overrides from the generated `site-content.js`; the fallback UI dictionaries remain in `translations.js`.
+- Contact email, Steam Workshop, GitHub and optional Telegram destinations are managed from the same CMS record.
+- The admin Edge Function and Go generator validate required translation keys, field lengths, safe title markup and HTTPS destinations before accepting or publishing changes.
+- No database migration or additional server is required; publishing remains a GitHub commit followed by the Pages workflow.
+

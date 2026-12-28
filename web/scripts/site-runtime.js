@@ -4,7 +4,10 @@
 const normalizeLanguage=value=>value==="ru"?"ru":"en";
 const resolveTranslation=(key,language)=>{
  const [namespace,...parts]=String(key||"").split(".");
- let value=window.ATR_I18N?.[namespace]?.[language];
+ let value=window.SITE_CONTENT?.pages?.[namespace]?.[language];
+ for(const part of parts)value=value?.[part];
+ if(typeof value==="string")return value;
+ value=window.ATR_I18N?.[namespace]?.[language];
  for(const part of parts)value=value?.[part];
  return value;
 };
@@ -24,7 +27,17 @@ window.ATR_applyTranslations=function(language){
  window.dispatchEvent(new CustomEvent("atr:languagechange",{detail:{language:lang}}));
 };
 window.ATR_applySiteSettings=function(language){
- const lang=normalizeLanguage(language),data=window.SITE_CONTENT||{},meta=data.meta||{};
+ const lang=normalizeLanguage(language),data=window.SITE_CONTENT||{},meta=data.meta||{},links=data.contactLinks||{};
+ document.querySelectorAll("[data-site-href]").forEach(node=>{
+  const key=node.dataset.siteHref,value=String(links[key]||"").trim();
+  if(key==="email"){
+   if(value){node.href="mailto:"+value;if(node.hasAttribute("data-site-email"))node.textContent=value}
+   else{node.removeAttribute("href");node.setAttribute("aria-disabled","true")}
+   return;
+  }
+  if(value){node.href=value;node.removeAttribute("aria-disabled");node.target="_blank";node.rel="noopener noreferrer";if(key==="telegram")node.textContent=lang==="ru"?"ОТКРЫТЬ TELEGRAM ↗":"OPEN TELEGRAM ↗"}
+  else{node.removeAttribute("href");node.setAttribute("aria-disabled","true")}
+ });
  document.querySelectorAll("[data-nav-label]").forEach(node=>{const label=lang==="ru"?node.dataset.ru:node.dataset.en;if(label)node.textContent=label});
  const title=lang==="ru"?meta.titleRu:meta.titleEn,description=lang==="ru"?meta.descriptionRu:meta.descriptionEn;
  if(title)document.title=title;

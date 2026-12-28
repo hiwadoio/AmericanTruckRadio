@@ -67,11 +67,12 @@
 <form id="createAdminForm"><div class="field"><label for="newUsername">Логин</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="field"><label for="newPassword">Временный пароль</label><input id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message" aria-live="polite"></p></form></section>
 <section class="section hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
 <section class="section hidden content-workspace" id="contentSection">
- <div class="content-heading"><div><div class="section-kicker">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="sub">Тексты главной страницы, навигация и поисковое представление сайта.</p></div><div class="content-version-box"><label for="contentVersion">MOD VERSION</label><input id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
+ <div class="content-heading"><div><div class="section-kicker">SITE CONFIGURATION / CONTENT STUDIO</div><h2>Site content</h2><p class="sub">Тексты главной, Help и Contacts, переводы, навигация и SEO.</p></div><div class="content-version-box"><label for="contentVersion">MOD VERSION</label><input id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
  <nav class="content-nav" aria-label="Site content sections">
   <button type="button" class="content-nav-button active" data-content-panel="copy"><span>01</span><b>Тексты сайта</b><small>COMING TO THE DIAL</small></button>
   <button type="button" class="content-nav-button" data-content-panel="navigation"><span>02</span><b>Навигация</b><small>HEADER MENU</small></button>
   <button type="button" class="content-nav-button" data-content-panel="seo"><span>03</span><b>SEO и метаданные</b><small>SEARCH / SOCIAL</small></button>
+  <button type="button" class="content-nav-button" data-content-panel="pages"><span>04</span><b>Help & Contacts</b><small>PAGE CONTENT / EN · RU</small></button>
  </nav>
  <div class="content-panel active" data-content-view="copy">
   <div class="content-panel-heading"><div><span class="section-kicker">HOMEPAGE CONTENT</span><h3>Блок Coming to the dial</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="content-count">2 LANGUAGES</span></div>
@@ -101,6 +102,15 @@
    <div class="field"><label for="metaThemeColor">Theme color</label><div class="color-input-row"><input id="metaThemeColor" maxlength="7" placeholder="#18251f"><span class="color-preview" id="themeColorPreview"></span></div><small>Цвет панели браузера на поддерживаемых устройствах.</small></div>
    <div class="field seo-full"><label for="metaKeywords">Keywords</label><textarea id="metaKeywords" maxlength="500" rows="2" placeholder="american truck simulator, radio, stations…"></textarea><small>Meta keywords почти не влияют на ранжирование Google, поле оставлено для совместимости.</small></div>
   </div></article>
+ </div>
+ <div class="content-panel hidden" data-content-view="pages">
+  <div class="content-panel-heading"><div><span class="section-kicker">PAGE CONTENT / LOCALIZATION</span><h3>Тексты страниц Help и Contacts</h3><p>Изменения сразу попадают в обе языковые версии. HTML разрешён только в заголовках и ограничен тегом span.</p></div><span class="content-count">2 PAGES · EN / RU</span></div>
+  <div class="page-editor-toolbar">
+   <div class="row"><button type="button" class="btn ghost active" data-page-select="help">HELP</button><button type="button" class="btn ghost" data-page-select="contacts">CONTACTS</button></div>
+   <div class="row"><button type="button" class="btn ghost active" data-page-locale="en">ENGLISH</button><button type="button" class="btn ghost" data-page-locale="ru">РУССКИЙ</button></div>
+  </div>
+  <div id="pageTranslationsEditor" class="page-translations-editor"></div>
+  <article class="seo-card page-links-card"><span class="seo-card-kicker">CONTACT DESTINATIONS</span><h4>Контактные ссылки</h4><div id="pageLinksEditor" class="seo-grid"></div></article>
  </div>
  <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
  <div class="content-savebar"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="row"><span id="contentMessage" class="message" aria-live="polite"></span><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT ↗</button></div></div>

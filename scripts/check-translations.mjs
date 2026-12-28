@@ -31,6 +31,28 @@ function compareKeys(left, right, path) {
 }
 
 compareKeys(catalog.en, catalog.ru, "common");
+const siteContent = JSON.parse(await readFile("site-content.json", "utf8"));
+for (const namespace of ["help", "contacts"]) {
+  for (const language of ["en", "ru"]) {
+    const dictionaryKeys = Object.keys(catalog[namespace]?.[language] ?? {}).sort();
+    const page = siteContent.pages?.[namespace]?.[language] ?? {};
+    const pageKeys = Object.keys(page).sort();
+    if (dictionaryKeys.join("|") !== pageKeys.join("|")) errors.push(`site-content pages.${namespace}.${language} keys do not match the page translation dictionary`);
+    for (const key of dictionaryKeys) {
+      if (typeof page[key] !== "string" || !page[key].trim()) errors.push(`site-content missing pages.${namespace}.${language}.${key}`);
+    }
+  }
+}
+const links = siteContent.contactLinks ?? {};
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(links.email ?? "")) errors.push("site-content contactLinks.email is invalid");
+for (const key of ["steam", "github"]) {
+  try { const url = new URL(links[key]); if (url.protocol !== "https:") errors.push(`site-content contactLinks.${key} must use HTTPS`); }
+  catch { errors.push(`site-content contactLinks.${key} is invalid`); }
+}
+if (links.telegram) {
+  try { const url = new URL(links.telegram); if (url.protocol !== "https:") errors.push("site-content contactLinks.telegram must use HTTPS"); }
+  catch { errors.push("site-content contactLinks.telegram is invalid"); }
+}
 for (const namespace of ["help", "contacts", "issueForm", "issueModal", "contactForm"]) {
   compareKeys(catalog[namespace]?.en, catalog[namespace]?.ru, namespace);
 }
