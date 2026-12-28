@@ -75,7 +75,17 @@ function openIssueForm(type,station){
  resetFeedbackCaptcha();setTimeout(()=>$("issueNameInput").focus(),250);
 }
 function closeIssueForm(){issueModal.hidden=true;document.body.style.overflow=""}
-document.querySelectorAll("[data-open-issue]").forEach(b=>b.addEventListener("click",()=>openIssueForm(b.dataset.openIssue)));
+document.addEventListener("click",e=>{
+ const trigger=e.target.closest("[data-open-issue]");
+ if(!trigger)return;
+ e.preventDefault();
+ if(!issueModal||!issueForm)return;
+ openIssueForm(trigger.dataset.openIssue);
+});
+const requestedIssue=new URLSearchParams(location.search).get("open");
+if(requestedIssue==="request"||requestedIssue==="broken"){
+ setTimeout(()=>openIssueForm(requestedIssue),0);
+}
 document.querySelectorAll("[data-close-issue]").forEach(b=>b.addEventListener("click",closeIssueForm));
 const siiDownload=document.querySelector("[data-download-sii]");
 if(siiDownload)siiDownload.addEventListener("click",async e=>{
