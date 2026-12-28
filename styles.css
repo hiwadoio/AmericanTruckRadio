@@ -1033,3 +1033,14 @@ footer span:last-child {
     scroll-behavior:auto!important
   }
 }
+
+
+/* Shared keyboard focus treatment; pointer interactions retain their current appearance. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}

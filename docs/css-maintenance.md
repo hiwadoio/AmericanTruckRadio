@@ -73,3 +73,8 @@ Token substitutions in this pass preserve the exact original color values and do
 
 The admin workspace provides a dedicated `:focus-visible` outline for buttons and links. It appears for keyboard navigation without changing the default, hover, or pointer interaction appearance. The CSS integration check asserts that both interactive element types retain this rule and that it declares an outline; this prevents later component cleanup from silently removing the keyboard focus indicator.
 
+
+
+## Accessibility and interaction-state baseline
+
+The public bundle provides a shared `:focus-visible` outline for links, buttons, and form controls. The admin bundle provides matching keyboard focus for links, buttons, and its form controls using the admin semantic color token. Pointer-driven styling is unchanged. Both primary bundles must honor `prefers-reduced-motion` by disabling animations and transitions and turning off smooth scrolling. The CSS CI check validates these rules in addition to syntax, duplicate declarations, duplicate rules, generated assets, and cache versions. Help and Contacts inherit the public baseline through the shared stylesheet loaded first.

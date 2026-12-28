@@ -318,6 +318,40 @@ if (!keyboardFocusRule) {
   fail("web/admin/admin.css: buttons and links must retain a visible keyboard focus indicator");
 }
 
+const publicCSS = readFileSync(resolve(root, "styles.css"), "utf8");
+const publicRules = parseStyleRules(publicCSS);
+const publicFocusRule = publicRules.find((rule) => {
+  const selectors = rule.selector.split(",").map((selector) => selector.trim());
+  return ["a:focus-visible", "button:focus-visible", "input:focus-visible", "select:focus-visible", "textarea:focus-visible"]
+    .every((selector) => selectors.includes(selector))
+    && declarationsIn(rule.body).some(({ property }) => property === "outline");
+});
+if (!publicFocusRule) fail("styles.css: shared keyboard focus outline is missing");
+const publicMotionRule = publicRules.find((rule) =>
+  rule.context.toLowerCase().includes("prefers-reduced-motion")
+  && ["animation", "transition", "scroll-behavior"].every((property) =>
+    declarationsIn(rule.body).some((declaration) => declaration.property === property)
+  )
+);
+if (!publicMotionRule) fail("styles.css: reduced-motion support must disable animation, transitions, and smooth scrolling");
+
+const adminCSS = readFileSync(resolve(root, "web/admin/admin.css"), "utf8");
+const adminRules = parseStyleRules(adminCSS);
+const adminFormFocusRule = adminRules.find((rule) => {
+  const selectors = rule.selector.split(",").map((selector) => selector.trim());
+  return ["input:focus-visible", "select:focus-visible", "textarea:focus-visible"]
+    .every((selector) => selectors.includes(selector))
+    && declarationsIn(rule.body).some(({ property }) => property === "outline");
+});
+if (!adminFormFocusRule) fail("web/admin/admin.css: keyboard focus outline for form controls is missing");
+const adminMotionRule = adminRules.find((rule) =>
+  rule.context.toLowerCase().includes("prefers-reduced-motion")
+  && ["animation", "transition", "scroll-behavior"].every((property) =>
+    declarationsIn(rule.body).some((declaration) => declaration.property === property)
+  )
+);
+if (!adminMotionRule) fail("web/admin/admin.css: reduced-motion support must disable animation, transitions, and smooth scrolling");
+
 const generator = readFileSync(resolve(root, "cmd/sitegen/main.go"), "utf8");
 for (const asset of [
   "styles.css",
