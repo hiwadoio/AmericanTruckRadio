@@ -19,7 +19,6 @@ const importantBudget = {
   "styles.css": 4,
   "styles-refinements.css": 1273,
   "styles-pages.css": 69,
-  "web/admin/admin.css": 32,
 };
 
 function fail(message) {
@@ -303,19 +302,11 @@ for (const page of publicPages) {
 }
 
 const adminHTML = readFileSync(resolve(root, adminPage), "utf8");
-const adminLinks = stylesheetLinks(adminHTML).filter((href) => href?.startsWith("./web/admin/admin.css"));
-if (adminLinks.length !== 1) {
-  fail(`${adminPage}: expected exactly one admin.css stylesheet link`);
+if (!adminHTML.includes("@tabler/core@1.8.6/dist/css/tabler.min.css")) {
+  fail(`${adminPage}: official Tabler Core stylesheet is missing`);
 }
-
-const adminRules = parseStyleRules(readFileSync(resolve(root, "web/admin/admin.css"), "utf8"));
-const keyboardFocusRule = adminRules.find((rule) => {
-  const selectors = rule.selector.split(",").map((selector) => selector.trim());
-  return selectors.includes("button:focus-visible") && selectors.includes("a:focus-visible")
-    && declarationsIn(rule.body).some(({ property }) => property === "outline");
-});
-if (!keyboardFocusRule) {
-  fail("web/admin/admin.css: buttons and links must retain a visible keyboard focus indicator");
+if (stylesheetLinks(adminHTML).some((href) => href?.includes("web/admin/admin.css"))) {
+  fail(`${adminPage}: custom admin stylesheet must not be loaded`);
 }
 
 const publicCSS = readFileSync(resolve(root, "styles.css"), "utf8");
@@ -335,29 +326,11 @@ const publicMotionRule = publicRules.find((rule) =>
 );
 if (!publicMotionRule) fail("styles.css: reduced-motion support must disable animation, transitions, and smooth scrolling");
 
-const adminCSS = readFileSync(resolve(root, "web/admin/admin.css"), "utf8");
-const adminAccessibilityRules = parseStyleRules(adminCSS);
-const adminFormFocusRule = adminAccessibilityRules.find((rule) => {
-  const selectors = rule.selector.split(",").map((selector) => selector.trim());
-  return ["input:focus-visible", "select:focus-visible", "textarea:focus-visible"]
-    .every((selector) => selectors.includes(selector))
-    && declarationsIn(rule.body).some(({ property }) => property === "outline");
-});
-if (!adminFormFocusRule) fail("web/admin/admin.css: keyboard focus outline for form controls is missing");
-const adminMotionRule = adminAccessibilityRules.find((rule) =>
-  rule.context.toLowerCase().includes("prefers-reduced-motion")
-  && ["animation", "transition", "scroll-behavior"].every((property) =>
-    declarationsIn(rule.body).some((declaration) => declaration.property === property)
-  )
-);
-if (!adminMotionRule) fail("web/admin/admin.css: reduced-motion support must disable animation, transitions, and smooth scrolling");
-
 const generator = readFileSync(resolve(root, "cmd/sitegen/main.go"), "utf8");
 for (const asset of [
   "styles.css",
   "styles-refinements.css",
   "styles-pages.css",
-  "web/admin/admin.css",
 ]) {
   if (!generator.includes('"' + asset + '"')) {
     fail(`cmd/sitegen/main.go: generated asset list is missing ${asset}`);
@@ -368,7 +341,6 @@ for (const stylesheet of [
   "styles.css",
   "styles-refinements.css",
   "styles-pages.css",
-  "web/admin/admin.css",
 ]) {
   validateCSS(stylesheet);
 }
