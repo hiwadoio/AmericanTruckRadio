@@ -1309,3 +1309,18 @@ altcha-widget{
  display:none!important;
  transform:none!important;
 }
+
+
+/* Normalize header control boxes so Home sits on the same vertical center as every other item. */
+.mainnav>a:not(.nav-workshop),
+.mainnav>button{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ box-sizing:border-box!important;
+ min-height:31px!important;
+ line-height:1.2!important;
+ vertical-align:middle!important;
+}
+.mainnav>a:not(.nav-workshop){padding-top:7px!important;padding-bottom:7px!important}
+.mainnav>button{margin:0!important}
