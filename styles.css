@@ -1283,3 +1283,15 @@ altcha-widget{
 @media(max-width:800px){
  .mainnav>a.nav-help,.mainnav>a.nav-contacts{display:inline-flex!important}
 }
+
+
+/* Header navigation: Home label and a text-only Workshop control on every page. */
+.mainnav>a.nav-workshop .steam-mark,
+.mainnav>a.nav-workshop::before,
+.mainnav>a.nav-workshop::after{
+ display:none!important;
+ content:none!important;
+}
+.mainnav>a.nav-workshop{
+ background-image:none!important;
+}
