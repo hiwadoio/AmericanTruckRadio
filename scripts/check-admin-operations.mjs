@@ -19,11 +19,11 @@ for (const path of [
   "./site-content.json?health=",
   "./styles.css?health=",
   "./app.js?health=",
-  "./web/admin/admin.css?health=",
   "./web/admin/admin.js?health=",
 ]) {
   assert.ok(health.includes(path), "Missing project-root health check: " + path);
 }
+assert.ok(health.includes("https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css?health="), "Tabler Core stylesheet must be checked from its official CDN");
 assert.ok(!health.includes("../"), "Health checks must respect the GitHub Pages project base path");
 
 for (const id of [
@@ -44,7 +44,6 @@ for (const path of [
   "./site-content.json",
   "./styles.css",
   "./app.js",
-  "./web/admin/admin.css",
   "./web/admin/admin.js",
 ]) {
   assert.ok(
