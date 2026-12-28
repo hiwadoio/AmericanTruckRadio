@@ -47,7 +47,7 @@
 <div class="field"><label for="setupPassword2">Повтори пароль</label><input id="setupPassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
 <button class="btn" type="submit">CREATE SUPER ADMIN</button><p id="setupMessage" class="message" aria-live="polite"></p>
 </form></section>
-<section id="loginPanel" class="panel hidden">
+<section id="loginPanel" class="panel">
 <h2>Вход в админку</h2><form id="loginForm" autocomplete="on">
 <div class="field"><label for="loginUsername">Логин</label><input id="loginUsername" required autocomplete="username"></div>
 <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
@@ -64,6 +64,7 @@
 <section class="section hidden" id="stationsSection">
 <h2>Радиостанции</h2>
 <p class="sub">Управляй станциями через формы. SII и stations.json формируются автоматически при сохранении.</p>
+<textarea id="stationsSource" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
 <div class="row" style="justify-content:space-between;margin-bottom:12px"><span id="stationCount" class="eyebrow">LOADING STATIONS</span><div class="row"><button id="reloadEditor" class="btn ghost" type="button">RELOAD FROM GITHUB</button><button id="addStation" class="btn" type="button">+ ADD STATION</button></div></div>
 <div class="station-tools">
  <input id="stationSearch" type="search" placeholder="Поиск по названию, URL, жанру…" aria-label="Поиск станций">
