@@ -77,6 +77,34 @@ function openIssueForm(type,station){
 function closeIssueForm(){issueModal.hidden=true;document.body.style.overflow=""}
 document.querySelectorAll("[data-open-issue]").forEach(b=>b.addEventListener("click",()=>openIssueForm(b.dataset.openIssue)));
 document.querySelectorAll("[data-close-issue]").forEach(b=>b.addEventListener("click",closeIssueForm));
+const siiDownload=document.querySelector("[data-download-sii]");
+if(siiDownload)siiDownload.addEventListener("click",async e=>{
+ e.preventDefault();
+ const button=siiDownload;
+ if(button.dataset.downloading==="1")return;
+ button.dataset.downloading="1";
+ const originalText=button.textContent;
+ button.setAttribute("aria-busy","true");
+ try{
+  const response=await fetch("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/live_streams.sii",{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const blob=await response.blob();
+  const objectUrl=URL.createObjectURL(new Blob([blob],{type:"application/octet-stream"}));
+  const link=document.createElement("a");
+  link.href=objectUrl;
+  link.download="live_streams.sii";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+ }catch(error){
+  console.error("Could not download live_streams.sii:",error);
+  window.open("https://github.com/hiwadoio/AmericanTruckRadio/raw/refs/heads/main/live_streams.sii?download=1","_blank","noopener");
+ }finally{
+  button.dataset.downloading="0";
+  button.removeAttribute("aria-busy");
+ }
+});
 $("stationGrid").addEventListener("click",e=>{const b=e.target.closest("[data-report-station]");if(!b)return;const station=stations.find(x=>String(x.id)===b.dataset.reportStation);if(station)openIssueForm("broken",station)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!issueModal.hidden)closeIssueForm()});
 issueForm.addEventListener("submit",async e=>{
