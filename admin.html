@@ -44,6 +44,98 @@
 .content-locale textarea{min-height:74px;resize:vertical}
 .content-item .btn{padding:8px 10px}
 @media(max-width:650px){.content-item{grid-template-columns:1fr}.station-pagination{position:sticky;bottom:8px;background:var(--paper);padding:8px;border:1px solid var(--line)}}
+
+/* ATR CONTROL ROOM — complete admin workspace redesign */
+:root{--ink:#18231e;--ink2:#25352d;--pine:#31473b;--cream:#e9e4d6;--paper:#f4f0e5;--muted:#778076;--orange:#e8793d;--line:#c4c0b1;--white:#fffdf6;--shadow:0 18px 50px #0b130f16}
+body{background:#e9e4d6;color:var(--ink);font:14px/1.55 Manrope,sans-serif}
+.shell{width:min(1500px,94vw)}
+.top{height:76px;border-bottom:1px solid #a9a795;position:sticky;top:0;z-index:30;background:#e9e4d6ed;backdrop-filter:blur(14px)}
+.brand{font:700 22px/.95 Oswald,sans-serif;letter-spacing:.035em;color:var(--ink)}
+.brand span{color:var(--orange)}
+.top a{padding:9px 12px;border:1px solid #c4c0b1;color:#536157;transition:.18s}
+.top a:hover{border-color:var(--orange);color:var(--ink)}
+.main{max-width:480px;margin:clamp(38px,8vh,90px) auto}
+.eyebrow,.section-kicker{font:600 10px "IBM Plex Mono",monospace;letter-spacing:.17em;color:#9a623f;text-transform:uppercase}
+.heading{font:700 clamp(42px,6vw,64px)/.92 Oswald,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.sub{color:#72796f;font-size:12px}
+.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,4vw,36px);box-shadow:var(--shadow)}
+.panel h2,.section h2{font:600 27px/1 Oswald,sans-serif;letter-spacing:.015em;color:var(--ink)}
+.field label{font:600 10px "IBM Plex Mono",monospace;letter-spacing:.08em;color:#687268}
+.field input,.field textarea,.station-tools input,.station-tools select,.content-item input,.content-locale input,.content-locale textarea{border:1px solid #c4c0b1;background:#fffdf6;color:var(--ink);border-radius:2px;min-height:42px}
+.field input:focus,.field textarea:focus,.station-tools input:focus,.station-tools select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #e8793d20}
+.btn{border:1px solid var(--orange);background:var(--orange);color:#fffdf6;border-radius:2px;min-height:40px;padding:11px 16px;font:700 10px "IBM Plex Mono",monospace;letter-spacing:.09em;transition:.18s}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.btn.secondary{background:var(--ink2)}
+.btn.ghost{background:transparent;border-color:#b9b6a7;color:#455449}
+.btn.ghost:hover{background:#e7e1d3;border-color:#8d9689}
+.btn.danger,.danger{color:#a34e31}
+.dash{width:100%;max-width:none;margin:30px auto 80px;display:grid;grid-template-columns:226px minmax(0,1fr);column-gap:26px;row-gap:20px;align-items:start}
+.dashhead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 0 18px;border-bottom:1px solid #b9b6a7;margin:0}
+.dashhead .heading{font-size:clamp(34px,4vw,48px);margin:7px 0 5px}
+.dashhead .sub{margin:0}
+.dirty-indicator{color:#a34e31;font:10px "IBM Plex Mono",monospace}
+.tabs{grid-column:1;grid-row:2;position:sticky;top:96px;display:flex;flex-direction:column;gap:5px;padding:12px;background:#1d2c24;border:1px solid #31473b;box-shadow:var(--shadow);margin:0}
+.tab{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:43px;padding:10px 12px;border:1px solid transparent;background:transparent;color:#c7d0c5;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.055em;text-transform:uppercase;transition:.16s}
+.tab:hover{background:#2b3e33;color:#fff}
+.tab.active{background:#e8793d;color:#fff;border-color:#f19a67;box-shadow:0 3px 0 #a74620}
+.tab-icon{width:19px;text-align:center;font-size:16px;color:#e8b96d}
+.tab.active .tab-icon{color:#fff}
+.nav-foot{display:flex;align-items:center;gap:8px;padding:16px 10px 5px;margin-top:8px;border-top:1px solid #405247;color:#9eac9f;font:9px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:#77b581;box-shadow:0 0 0 4px #77b58122}
+.section{grid-column:2;grid-row:2;min-width:0;margin:0;padding:clamp(18px,2.4vw,30px);background:var(--paper);border:1px solid #c4c0b1;box-shadow:var(--shadow)}
+.section h2{font-size:clamp(25px,3vw,34px);margin:5px 0 9px}
+.section-title-row{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:4px 0 22px}
+.section-title-row .sub{margin:0}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.metric-card{padding:17px 18px;background:#e9e4d6;border:1px solid #d0cbbb;min-width:0}
+.metric-card span{display:block;color:#778076;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.metric-card strong{display:block;margin:12px 0 5px;font:700 clamp(24px,3vw,36px)/.9 Oswald,sans-serif;overflow-wrap:anywhere}
+.metric-card small{font-size:10px;color:#7d857a}
+.overview-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px}
+.surface-card{padding:18px;background:#fffdf6;border:1px solid #d4d0c3;min-width:0}
+.surface-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.surface-head h3{font:600 21px Oswald,sans-serif;text-transform:uppercase;margin:4px 0 0}
+.muted-mono{font:9px "IBM Plex Mono",monospace;color:#8b9288}
+.service-list{display:grid;gap:7px}
+.service-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 11px;background:#f1eee5;border:1px solid #e0dccf}
+.service-mark{width:8px;height:8px;border-radius:50%;background:#8b9288}
+.service-mark.online{background:#57916a;box-shadow:0 0 0 4px #57916a1b}
+.service-mark.degraded,.service-mark.warning{background:#d69a43;box-shadow:0 0 0 4px #d69a431b}
+.service-mark.offline{background:#c65f49;box-shadow:0 0 0 4px #c65f491b}
+.service-copy{min-width:0}.service-copy strong{display:block;font-size:11px}.service-copy small{display:block;margin-top:2px;color:#82877e;font-size:10px;overflow-wrap:anywhere}
+.status-pill{display:inline-flex;align-items:center;justify-content:center;padding:5px 7px;border:1px solid #d2cec1;color:#788176;background:#f3f0e7;font:600 8px "IBM Plex Mono",monospace;letter-spacing:.04em;white-space:nowrap}
+.status-pill.online{color:#467a54;border-color:#b8ceb9;background:#edf4eb}
+.status-pill.degraded,.status-pill.warning{color:#986d2d;border-color:#e4d1aa;background:#faf2df}
+.status-pill.offline{color:#a24e3c;border-color:#e2bdb2;background:#faece8}
+.status-pill.unknown{color:#788176}
+.activity-preview{display:grid;gap:0}
+.activity-row{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #e5e1d7}
+.activity-row:last-child{border-bottom:0}
+.activity-dot{width:7px;height:7px;margin:5px 1px 0;border-radius:50%;background:var(--orange);flex:0 0 auto}
+.activity-copy strong{display:block;font-size:11px}.activity-copy small{display:block;margin-top:3px;color:#83887e;font-size:9px}
+.text-action{border:0;background:transparent;color:#b75d31;font:700 9px "IBM Plex Mono",monospace;letter-spacing:.07em;cursor:pointer}
+.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.health-grid .service-row{min-height:86px;padding:14px;background:#fffdf6}
+.deploy-card{margin-top:12px}
+.deployment-details{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#667168;font-size:11px}
+.deployment-details p{margin:0}
+.admin-list{gap:9px}
+.admin-item,.station-card,.audit-item{background:#e9e4d6;border:1px solid #d0cbbb;padding:14px}
+.admin-item strong,.station-card strong{font-size:12px}
+.admin-item small,.station-meta,.station-url,.audit-item time{color:#7a8278}
+.status{font:600 9px "IBM Plex Mono",monospace}
+.content-locale{background:#ebe6d9;border:1px solid #d0cbbb;padding:18px}
+.content-locale h3,.station-form h3{font:600 20px Oswald,sans-serif}
+.content-item{background:#e9e4d6;border-color:#d0cbbb}
+.station-form{background:#f9f5eb;border-color:var(--orange)}
+.audit-item{grid-template-columns:170px minmax(0,1fr)}
+.empty-state{background:#f3f0e7;border:1px dashed #c4c0b1;color:#7b8378;padding:18px}
+.message{font-size:11px;min-height:18px}
+.footer{color:#858c82;border-top:1px solid #c7c3b6;padding-top:18px}
+@media(max-width:900px){.dash{grid-template-columns:190px minmax(0,1fr);gap:14px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.shell{width:92vw}.top{height:64px}.brand{font-size:18px}.dash{display:block;margin:20px auto 55px}.dashhead{margin-bottom:14px}.tabs{position:sticky;top:64px;z-index:15;display:flex;flex-direction:row;overflow-x:auto;margin-bottom:12px;padding:7px;gap:4px}.tab{width:auto;flex:0 0 auto;min-height:38px;padding:8px 10px}.tab span:last-child{white-space:nowrap}.tab-icon{display:none}.nav-foot{display:none}.section{padding:18px;margin:0 0 12px}.section-title-row{align-items:flex-start;flex-direction:column}.metric-grid{gap:7px}.metric-card{padding:13px}.metric-card strong{font-size:27px}.health-grid{grid-template-columns:1fr}.overview-grid{grid-template-columns:1fr}.admin-item{align-items:flex-start}.station-tools{grid-template-columns:1fr 1fr}.station-tools input{grid-column:1/-1}.audit-item{grid-template-columns:1fr;gap:3px}.deployment-details{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -68,7 +160,37 @@
 </main>
 <main id="dashboard" class="dash hidden">
 <div class="dashhead"><div><div class="eyebrow">CONTROL ROOM / AUTHENTICATED</div><h1 class="heading">DASHBOARD</h1><p class="sub" id="whoami"></p><div id="dirtyIndicator" class="dirty-indicator" aria-live="polite"></div></div><button id="logout" class="btn ghost">SIGN OUT</button></div>
-<div class="tabs"><button class="tab active" data-tab="admins">ADMIN USERS</button><button class="tab" data-tab="password">PASSWORD</button><button class="tab" data-tab="content">SITE CONTENT</button><button class="tab" data-tab="stations">STATIONS</button><button class="tab" data-tab="audit">ACTIVITY LOG</button></div>
+<nav class="tabs" aria-label="Admin sections">
+<button class="tab active" data-tab="overview"><span class="tab-icon">⌂</span><span>Overview</span></button>
+<button class="tab" data-tab="monitoring"><span class="tab-icon">◉</span><span>Service monitoring</span></button>
+<button class="tab" data-tab="admins"><span class="tab-icon">♙</span><span>Users & access</span></button>
+<button class="tab" data-tab="content"><span class="tab-icon">▤</span><span>Site content</span></button>
+<button class="tab" data-tab="stations"><span class="tab-icon">♫</span><span>Radio stations</span></button>
+<button class="tab" data-tab="audit"><span class="tab-icon">◷</span><span>Activity log</span></button>
+<button class="tab" data-tab="password"><span class="tab-icon">⚿</span><span>Security</span></button>
+<div class="nav-foot"><span class="nav-dot"></span><span>CONTROL ROOM · ATR</span></div>
+</nav>
+<section class="section overview-section" id="overviewSection">
+ <div class="section-kicker">CONTROL ROOM / OVERVIEW</div>
+ <div class="section-title-row"><div><h2>Operations overview</h2><p class="sub">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn ghost" type="button">↻ REFRESH</button></div>
+ <div class="metric-grid">
+  <article class="metric-card"><span>RADIO STATIONS</span><strong id="metricStations">—</strong><small>В опубликованном каталоге</small></article>
+  <article class="metric-card"><span>ADMIN USERS</span><strong id="metricAdmins">—</strong><small>Учётные записи панели</small></article>
+  <article class="metric-card"><span>MOD VERSION</span><strong id="metricVersion">—</strong><small>Текущая версия сайта</small></article>
+  <article class="metric-card"><span>LAST DEPLOY</span><strong id="metricDeploy">—</strong><small id="metricDeployDetail">Проверка GitHub Actions</small></article>
+ </div>
+ <div class="overview-grid">
+  <div class="surface-card"><div class="surface-head"><div><span class="section-kicker">LIVE STATUS</span><h3>Service pulse</h3></div><span id="overviewChecked" class="muted-mono">NOT CHECKED</span></div><div id="overviewServices" class="service-list"><div class="empty-state">Проверка сервисов ещё не выполнялась.</div></div></div>
+  <div class="surface-card"><div class="surface-head"><div><span class="section-kicker">LATEST EVENTS</span><h3>Recent activity</h3></div><button class="text-action" type="button" data-tab-jump="audit">VIEW ALL ↗</button></div><div id="overviewActivity" class="activity-preview"><div class="empty-state">Загрузка журнала…</div></div></div>
+ </div>
+</section>
+<section class="section hidden" id="monitoringSection">
+ <div class="section-kicker">CONTROL ROOM / MONITORING</div>
+ <div class="section-title-row"><div><h2>Service monitoring</h2><p class="sub">Проверки выполняются при запросе из панели. Данные не имитируются.</p></div><button id="monitorRefresh" class="btn" type="button">↻ RUN CHECKS</button></div>
+ <div id="healthGrid" class="health-grid"><div class="empty-state">Нажми RUN CHECKS для проверки сервисов.</div></div>
+ <div class="surface-card deploy-card"><div class="surface-head"><div><span class="section-kicker">CI / CD</span><h3>Latest deployment</h3></div><span id="deploymentStatus" class="status-pill">UNKNOWN</span></div><div class="deployment-details" id="deploymentDetails">Нет данных о последнем запуске.</div></div>
+ <p id="healthMessage" class="message" aria-live="polite"></p>
+</section>
 <section class="section" id="adminsSection"><h2>Администраторы</h2><div id="adminList" class="admin-list"></div><div class="divider"></div><h2>Добавить администратора</h2>
 <form id="createAdminForm"><div class="field"><label for="newUsername">Логин</label><input id="newUsername" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,31}"></div><div class="field"><label for="newPassword">Временный пароль</label><input id="newPassword" type="password" required minlength="12" maxlength="128"></div><button class="btn" type="submit">ADD ADMIN</button><p id="createAdminMessage" class="message" aria-live="polite"></p></form></section>
 <section class="section hidden" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="field"><label for="changePassword">Новый пароль</label><input id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="changePassword2">Повтор пароля</label><input id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn" type="submit">UPDATE PASSWORD</button><p id="passwordMessage" class="message" aria-live="polite"></p></form></section>
@@ -127,9 +249,83 @@ let token=sessionStorage.getItem("atr-admin-token")||"",role="";
 async function call(action,data={},auth=true){const headers={"Content-Type":"application/json","apikey":KEY};if(auth&&token)headers.Authorization="Bearer "+token;const res=await fetch(API,{method:"POST",headers,body:JSON.stringify({action,...data})});const out=await res.json().catch(()=>({error:"Invalid server response"}));if(!res.ok)throw new Error(out.error||"Request failed");return out}
 function message(id,text,ok=false){$(id).textContent=text;$(id).classList.toggle("ok",ok)}
 function showAuth(which){$("authView").classList.remove("hidden");$("dashboard").classList.add("hidden");$("setupPanel").classList.toggle("hidden",which!=="setup");$("loginPanel").classList.toggle("hidden",which!=="login")}
-function showDashboard(user){$("authView").classList.add("hidden");$("dashboard").classList.remove("hidden");role=user.role;$("whoami").textContent=user.username+" · "+(user.role==="super_admin"?"SUPER ADMIN":"ADMIN");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("hidden",role!=="super_admin"&&b.dataset.tab==="admins"));$("adminsSection").classList.toggle("hidden",role!=="super_admin");loadEditor();if(role==="super_admin")loadAdmins();switchTab(role==="super_admin"?"admins":"password")}
-function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["admins","password","content","stations","audit"].forEach(x=>$(x+"Section").classList.toggle("hidden",x!==name));if(name==="audit")loadAudit();}
+function showDashboard(user){$("authView").classList.add("hidden");$("dashboard").classList.remove("hidden");role=user.role;$("whoami").textContent=user.username+" · "+(user.role==="super_admin"?"SUPER ADMIN":"ADMIN");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("hidden",role!=="super_admin"&&b.dataset.tab==="admins"));$("adminsSection").classList.toggle("hidden",role!=="super_admin");loadEditor();if(role==="super_admin")loadAdmins();switchTab("overview")}
+function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["overview","monitoring","admins","password","content","stations","audit"].forEach(x=>$(x+"Section").classList.toggle("hidden",x!==name));if(name==="overview")loadOverview();if(name==="monitoring")loadHealth();if(name==="audit")loadAudit();}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+document.querySelectorAll("[data-tab-jump]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tabJump)));
+$("overviewRefresh").addEventListener("click",loadOverview);
+$("monitorRefresh").addEventListener("click",loadHealth);
+let lastHealth=null;
+function statusLabel(status){return status==="online"?"OPERATIONAL":status==="degraded"?"DEGRADED":status==="warning"?"IN PROGRESS":status==="offline"?"OFFLINE":"UNKNOWN"}
+function serviceNode(service){
+ const card=document.createElement("article");card.className="service-row";
+ const mark=document.createElement("span");mark.className="service-mark "+service.status;
+ const body=document.createElement("div");body.className="service-copy";
+ const name=document.createElement("strong");name.textContent=service.name;
+ const detail=document.createElement("small");detail.textContent=service.detail||"";
+ body.append(name,detail);
+ const state=document.createElement("span");state.className="status-pill "+service.status;state.textContent=statusLabel(service.status);
+ card.append(mark,body,state);return card;
+}
+function renderServices(root,services){root.replaceChildren();if(!services?.length){root.textContent="Нет данных о сервисах.";return}services.forEach(s=>root.append(serviceNode(s)))}
+function renderActivityPreview(logs){
+ const root=$("overviewActivity");root.replaceChildren();
+ if(!logs?.length){root.textContent="Пока нет записей в журнале.";return}
+ logs.slice(0,5).forEach(item=>{
+  const row=document.createElement("div");row.className="activity-row";
+  const dot=document.createElement("span");dot.className="activity-dot";
+  const copy=document.createElement("div");copy.className="activity-copy";
+  const title=document.createElement("strong");title.textContent=item.label||item.action;
+  const meta=document.createElement("small");meta.textContent=(item.actor||"Администратор")+" · "+new Date(item.created_at).toLocaleString();
+  copy.append(title,meta);row.append(dot,copy);root.append(row);
+ });
+}
+async function loadHealth(){
+ const button=$("monitorRefresh");if(button)button.disabled=true;message("healthMessage","Выполняю проверки…");
+ const checks=await Promise.allSettled([
+  call("me"),
+  fetch("https://hiwadoio.github.io/AmericanTruckRadio/?health="+Date.now(),{cache:"no-store"}),
+  fetch("https://api.github.com/repos/hiwadoio/AmericanTruckRadio",{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}}),
+  fetch("https://api.github.com/repos/hiwadoio/AmericanTruckRadio/actions/runs?per_page=1",{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}}),
+  fetch("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/stations.json",{cache:"no-store"}),
+  fetch("https://raw.githubusercontent.com/hiwadoio/AmericanTruckRadio/main/site-content.json",{cache:"no-store"}),
+  call("audit_list"),
+  role==="super_admin"?call("list_admins"):Promise.resolve(null)
+ ]);
+ const ok=i=>checks[i].status==="fulfilled"&&(i===0||checks[i].value.ok!==false);
+ const value=i=>checks[i].status==="fulfilled"?checks[i].value:null;
+ const services=[
+  {id:"admin",name:"Admin API + database",status:ok(0)?"online":"offline",detail:ok(0)?"Авторизация и запрос профиля администратора работают.":(checks[0].reason?.message||"Нет ответа от Admin API.")},
+  {id:"pages",name:"GitHub Pages",status:ok(1)?"online":"offline",detail:ok(1)?"Сайт отвечает · HTTP "+value(1).status+".":(checks[1].reason?.message||"Сайт недоступен.")},
+  {id:"github",name:"GitHub API",status:ok(2)?"online":"offline",detail:ok(2)?"Репозиторий доступен · "+(value(2).default_branch||"main")+".":(checks[2].reason?.message||"GitHub API недоступен.")},
+  {id:"actions",name:"GitHub Actions",status:ok(3)?(value(3).workflow_runs?.[0]?.status==="completed"&&value(3).workflow_runs?.[0]?.conclusion==="success"?"online":value(3).workflow_runs?.[0]?.status==="completed"?"degraded":"warning"):"unknown",detail:ok(3)&&value(3).workflow_runs?.[0]?"Последний запуск #"+value(3).workflow_runs[0].run_number+" · "+(value(3).workflow_runs[0].conclusion||value(3).workflow_runs[0].status)+".":"Не удалось получить статус workflow."},
+  {id:"catalog",name:"Station catalog",status:ok(4)&&Array.isArray(value(4).json)? "online":"offline",detail:ok(4)&&Array.isArray(value(4).json)?value(4).json.length+" записей в опубликованном stations.json.":"Каталог не прочитан или имеет неверный формат."},
+  {id:"content",name:"Site content",status:ok(5)&&value(5).version?"online":"offline",detail:ok(5)&&value(5).version?"Контент сайта доступен · версия "+value(5).version+".":"Не удалось прочитать site-content.json."}
+ ];
+ lastHealth={services,checkedAt:new Date().toISOString(),workflow:ok(3)?value(3).workflow_runs?.[0]||null:null,stationCount:ok(4)&&Array.isArray(value(4).json)?value(4).json.length:null,version:ok(5)?value(5).version:null,adminCount:ok(7)&&value(7)?.admins?value(7).admins.length:null,logs:ok(6)?value(6).logs||[]:[]};
+ renderServices($("healthGrid"),services);
+ const overview=$("overviewServices");if(overview)renderServices(overview,services.slice(0,4));
+ $("overviewChecked").textContent="CHECKED "+new Date(lastHealth.checkedAt).toLocaleTimeString();
+ $("metricStations").textContent=lastHealth.stationCount??"—";
+ $("metricAdmins").textContent=role==="super_admin"?(lastHealth.adminCount??"—"):"Restricted";
+ $("metricVersion").textContent=lastHealth.version??"—";
+ const run=lastHealth.workflow;
+ $("metricDeploy").textContent=run?"#"+run.run_number:"—";
+ $("metricDeployDetail").textContent=run?(run.conclusion||run.status).toUpperCase():"No workflow data";
+ $("deploymentStatus").textContent=run?statusLabel(run.conclusion==="success"?"online":run.status==="completed"?"degraded":"warning"):"UNKNOWN";
+ $("deploymentStatus").className="status-pill "+(run?(run.conclusion==="success"?"online":run.status==="completed"?"degraded":"warning"):"unknown");
+ const details=$("deploymentDetails");details.replaceChildren();
+ if(run){
+  const line=document.createElement("p");line.textContent="Workflow run #"+run.run_number+" · "+(run.conclusion||run.status)+" · "+new Date(run.updated_at).toLocaleString();
+  const link=document.createElement("a");link.href=run.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN GITHUB ACTIONS ↗";link.className="text-action";details.append(line,link);
+ }else details.textContent="GitHub Actions не вернул последний запуск.";
+ renderActivityPreview(lastHealth.logs);
+ const failed=services.filter(s=>s.status==="offline").length;
+ message("healthMessage",failed?failed+" service check(s) failed.":"Проверки завершены · "+services.filter(s=>s.status==="online").length+" сервисов доступны.",failed===0);
+ if(button)button.disabled=false;
+}
+async function loadOverview(){await loadHealth();}
+
 async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
