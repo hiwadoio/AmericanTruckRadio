@@ -22,6 +22,20 @@ var pageTemplates embed.FS
 var versionPattern = regexp.MustCompile("^v?[0-9]+\\.[0-9]+\\.[0-9]+[0-9A-Za-z.+-]*$")
 var themeColorPattern = regexp.MustCompile("^#[0-9a-fA-F]{6}$")
 
+var siteFileSources = map[string]string{
+	"app.js": "web/scripts/app.js",
+	"translations.js": "web/scripts/translations.js",
+	"issue-form.js": "web/scripts/issue-form.js",
+	"site-runtime.js": "web/scripts/site-runtime.js",
+}
+
+func siteSourcePath(name string) string {
+	if source, ok := siteFileSources[name]; ok {
+		return source
+	}
+	return name
+}
+
 var siteFiles = []string{
 	"web/admin/admin.css",
 	"web/admin/admin.js",
@@ -158,7 +172,7 @@ func build(source, output string) error {
 	}
 
 	for _, name := range siteFiles {
-		src := filepath.Join(sourceAbs, name)
+		src := filepath.Join(sourceAbs, siteSourcePath(name))
 		dst := filepath.Join(outputAbs, name)
 		if err := copyFile(src, dst); err != nil {
 			return fmt.Errorf("publish %s: %w", name, err)

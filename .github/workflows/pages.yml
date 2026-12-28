@@ -33,10 +33,10 @@ jobs:
       - name: Check browser JavaScript syntax
         working-directory: source
         run: |
-          node --check translations.js
-          node --check app.js
-          node --check issue-form.js
-          node --check site-runtime.js
+          node --check web/scripts/translations.js
+          node --check web/scripts/app.js
+          node --check web/scripts/issue-form.js
+          node --check web/scripts/site-runtime.js
           node --check web/admin/admin.js
           node scripts/check-translations.mjs
           node scripts/build-css.mjs --check

@@ -5,29 +5,29 @@ const bundles = [
   {
     "bundle": "styles.css",
     "modules": [
-      "styles/core/01-foundation.css",
-      "styles/core/02-header-and-hero.css",
-      "styles/core/03-directory-and-stations.css",
-      "styles/core/04-radio-player-and-sidebar.css",
-      "styles/core/05-workshop-and-footer.css",
-      "styles/core/06-responsive-and-accessibility.css"
+      "web/styles/core/01-foundation.css",
+      "web/styles/core/02-header-and-hero.css",
+      "web/styles/core/03-directory-and-stations.css",
+      "web/styles/core/04-radio-player-and-sidebar.css",
+      "web/styles/core/05-workshop-and-footer.css",
+      "web/styles/core/06-responsive-and-accessibility.css"
     ]
   },
   {
     "bundle": "styles-refinements.css",
     "modules": [
-      "styles/refinements/01-header-foundation.css",
-      "styles/refinements/02-contribution-and-forms.css",
-      "styles/refinements/03-directory-and-stations.css",
-      "styles/refinements/04-radio-deck-and-layout.css",
-      "styles/refinements/05-final-header-and-release.css"
+      "web/styles/refinements/01-header-foundation.css",
+      "web/styles/refinements/02-contribution-and-forms.css",
+      "web/styles/refinements/03-directory-and-stations.css",
+      "web/styles/refinements/04-radio-deck-and-layout.css",
+      "web/styles/refinements/05-final-header-and-release.css"
     ]
   },
   {
     "bundle": "styles-pages.css",
     "modules": [
-      "styles/pages/01-help-and-contacts.css",
-      "styles/pages/02-shared-navigation.css"
+      "web/styles/pages/01-help-and-contacts.css",
+      "web/styles/pages/02-shared-navigation.css"
     ]
   },
   {

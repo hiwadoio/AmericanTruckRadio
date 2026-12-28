@@ -8,9 +8,9 @@
 - `live_streams.sii` — canonical in-game station list.
 - `stations.json` — structured station representation; the Go build verifies that it matches the parsed SII list.
 - `site-content.json` — canonical editable site content, navigation and SEO metadata.
-- `app.js` — main radio UI, playback, filtering, favorites, recent stations and language strings.
-- `issue-form.js` — one shared request/report modal controller for the home and information pages.
-- `site-runtime.js` — shared browser behaviour and translations for help/contacts pages.
+- `web/scripts/app.js` — main radio UI, playback, filtering, favorites, recent stations and language strings.
+- `web/scripts/issue-form.js` — one shared request/report modal controller for the home and information pages.
+- `web/scripts/site-runtime.js` — shared browser behaviour and translations for help/contacts pages.
 - `styles.css` and `web/admin/admin.css` — public and admin presentation.
 - `web/admin/admin.js` — admin UI and Supabase API client.
 
@@ -36,7 +36,7 @@ The Pages workflow checks browser JavaScript syntax, type-checks all Edge Functi
 ## Known maintenance work
 
 - The public stylesheet has accumulated a large override cascade and excessive `!important` usage. Consolidate it incrementally with browser visual regression checks; do not delete override blocks blindly.
-- Main-page and information-page translations still use different source formats (`app.js` dictionaries vs. `data-en/data-ru`). The issue-form controller is shared now, but a future migration to one locale catalog would simplify translation maintenance.
+- Main-page and information-page translations still use different source formats (`web/scripts/app.js` dictionaries vs. `data-en/data-ru`). The issue-form controller is shared now, but a future migration to one locale catalog would simplify translation maintenance.
 - Historical Supabase migration SQL predates repository tracking; see `supabase/migrations/README.md`.
 
 
@@ -46,8 +46,8 @@ The Pages workflow checks browser JavaScript syntax, type-checks all Edge Functi
 - `styles-refinements.css` contains the ordered visual refinements for the shared shell, directory, player and forms.
 - `styles-pages.css` contains Help/Contacts layout and navigation rules.
 - Templates load these stylesheets in that order to preserve the existing cascade.
-- `translations.js` is the shared EN/RU dictionary for the homepage, Help, Contacts and forms. The homepage uses `data-t`, `data-thtml`, and `data-ph`; static page and form copy uses namespaced `data-i18n` and `data-i18n-placeholder` keys.
-- `site-runtime.js` applies translations and editable SEO metadata. Editable navigation labels and SEO metadata remain in `site-content.json` because they are managed by the admin editor.
+- `web/scripts/translations.js` is the shared EN/RU dictionary for the homepage, Help, Contacts and forms. The homepage uses `data-t`, `data-thtml`, and `data-ph`; static page and form copy uses namespaced `data-i18n` and `data-i18n-placeholder` keys.
+- `web/scripts/site-runtime.js` applies translations and editable SEO metadata. Editable navigation labels and SEO metadata remain in `site-content.json` because they are managed by the admin editor.
 
 The Pages workflow also runs `scripts/check-translations.mjs`. It verifies EN/RU dictionary parity and checks every localized template key, including placeholders, before publishing.
 

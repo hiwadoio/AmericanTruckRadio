@@ -28,7 +28,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 		if name == "site-content.json" {
 			body = `{"version":"v1.0.0","coming":{"en":{"tag":"IN THE WORKS","description":"English coming soon","items":[{"title":"New country stations","status":"Under review"}]},"ru":{"tag":"В РАБОТЕ","description":"Скоро","items":[{"title":"Новые станции","status":"На проверке"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
 		}
-		path := filepath.Join(source, name)
+		path := filepath.Join(source, siteSourcePath(name))
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { t.Fatal(err) }
 		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
 			t.Fatal(err)

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
 const window = {};
-vm.runInNewContext(await readFile("translations.js", "utf8"), { window });
+vm.runInNewContext(await readFile("web/scripts/translations.js", "utf8"), { window });
 const catalog = window.ATR_I18N;
 const errors = [];
 let checked = 0;

@@ -87,8 +87,8 @@ The public bundle provides a shared `:focus-visible` outline for links, buttons,
 
 The large refinement, information-page, and admin stylesheets are maintained as ordered source modules:
 
-- `styles/refinements/` — five chronological cascade modules for the public site's refinement layer.
-- `styles/pages/` — Help/Contacts styles and shared header navigation.
+- `web/styles/refinements/` — five chronological cascade modules for the public site's refinement layer.
+- `web/styles/pages/` — Help/Contacts styles and shared header navigation.
 - `web/admin/styles/` — admin foundation, content studio, CMS workspace, layout refinements, and interaction/accessibility rules.
 
 The first extraction is byte-preserving: concatenating each module group reproduces its existing CSS bundle exactly. Selector specificity, declaration order, media-query order, and the resulting cascade are therefore unchanged. The generated bundles remain the assets linked by the pages and copied by the Go site generator.
@@ -99,7 +99,7 @@ After editing a module, run `node scripts/build-css.mjs` to regenerate the bundl
 
 ## Core stylesheet modules
 
-The base public stylesheet is now maintained in `styles/core/`:
+The base public stylesheet is now maintained in `web/styles/core/`:
 
 - `01-foundation.css` — design tokens, reset, document defaults.
 - `02-header-and-hero.css` — site masthead, navigation, locale controls, hero and primary actions.
