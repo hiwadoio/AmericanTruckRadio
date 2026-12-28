@@ -305,8 +305,9 @@ const adminHTML = readFileSync(resolve(root, adminPage), "utf8");
 if (!adminHTML.includes("@tabler/core@1.8.6/dist/css/tabler.min.css")) {
   fail(`${adminPage}: official Tabler Core stylesheet is missing`);
 }
-if (stylesheetLinks(adminHTML).length !== 1) {
-  fail(`${adminPage}: admin must use only the official Tabler stylesheet`);
+const adminStyles = stylesheetLinks(adminHTML);
+if (adminStyles.length !== 2 || !adminStyles.some((href) => href?.includes("@tabler/core@1.8.6/dist/css/tabler.min.css")) || !adminStyles.some((href) => href?.startsWith("./web/admin/admin-theme.css"))) {
+  fail(`${adminPage}: admin must load official Tabler Core followed by the ATR brand theme`);
 }
 
 const publicCSS = readFileSync(resolve(root, "styles.css"), "utf8");
@@ -331,6 +332,7 @@ for (const asset of [
   "styles.css",
   "styles-refinements.css",
   "styles-pages.css",
+  "web/admin/admin-theme.css",
 ]) {
   if (!generator.includes('"' + asset + '"')) {
     fail(`cmd/sitegen/main.go: generated asset list is missing ${asset}`);
@@ -341,6 +343,7 @@ for (const stylesheet of [
   "styles.css",
   "styles-refinements.css",
   "styles-pages.css",
+  "web/admin/admin-theme.css",
 ]) {
   validateCSS(stylesheet);
 }
