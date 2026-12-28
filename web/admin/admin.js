@@ -28,13 +28,13 @@ async function fetchAsset(url){
 }
 function statusLabel(status){return status==="online"?"OPERATIONAL":status==="degraded"?"DEGRADED":status==="warning"?"IN PROGRESS":status==="offline"?"OFFLINE":"UNKNOWN"}
 function serviceNode(service){
- const card=document.createElement("article");card.className="service-row";card.dataset.service=service.id;
- const mark=document.createElement("span");mark.className="service-mark "+service.status;
- const body=document.createElement("div");body.className="service-copy";
+ const card=document.createElement("article");card.className="service-row list-group-item d-flex align-items-center gap-3";card.dataset.service=service.id;
+ const mark=document.createElement("span");mark.className="service-mark status-dot "+service.status;
+ const body=document.createElement("div");body.className="service-copy flex-fill";
  const name=document.createElement("strong");name.textContent=service.name;
  const detail=document.createElement("small");detail.textContent=service.detail||"";
  body.append(name,detail);
- const state=document.createElement("span");state.className="status-pill "+service.status;state.textContent=statusLabel(service.status);
+ const state=document.createElement("span");state.className="badge bg-secondary-lt text-secondary status-pill "+service.status;state.textContent=statusLabel(service.status);
  card.append(mark,body,state);return card;
 }
 function renderServices(root,services){
@@ -48,9 +48,9 @@ function renderActivityPreview(logs){
  root.replaceChildren();
  if(!logs?.length){root.textContent="Пока нет записей в журнале.";return}
  logs.slice(0,5).forEach(item=>{
-  const row=document.createElement("div");row.className="activity-row";
-  const dot=document.createElement("span");dot.className="activity-dot";
-  const copy=document.createElement("div");copy.className="activity-copy";
+  const row=document.createElement("div");row.className="activity-row list-group-item d-flex align-items-start gap-2";
+  const dot=document.createElement("span");dot.className="activity-dot status-dot";
+  const copy=document.createElement("div");copy.className="activity-copy flex-fill";
   const title=document.createElement("strong");title.textContent=item.label||item.action||"Событие";
   const date=new Date(item.created_at);
   const meta=document.createElement("small");meta.textContent=(item.actor||"Администратор")+" · "+(Number.isNaN(date.getTime())?"Дата неизвестна":date.toLocaleString());
@@ -127,7 +127,7 @@ async function loadHealth(){
   const deploymentStatus=$("deploymentStatus");
   if(deploymentStatus){
    deploymentStatus.textContent=run?statusLabel(actionStatus):"UNKNOWN";
-   deploymentStatus.className="status-pill "+actionStatus;
+   deploymentStatus.className="badge bg-secondary-lt text-secondary status-pill "+actionStatus;
   }
   const details=$("deploymentDetails");
   if(details){
@@ -161,7 +161,7 @@ async function loadHealth(){
 }
 async function loadOverview(){await loadHealth();}
 
-async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="row";const state=document.createElement("span");state.className="status"+(a.active?"":" off");state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn ghost";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn ghost danger";del.textContent="Удалить";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
+async function loadAdmins(){try{const data=await call("list_admins");$("adminList").replaceChildren();data.admins.forEach(a=>{const row=document.createElement("div");row.className="admin-item list-group-item d-flex justify-content-between align-items-center gap-3";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=a.username;const small=document.createElement("small");small.textContent=a.role.toUpperCase()+" · "+new Date(a.created_at).toLocaleDateString();info.append(strong,small);const controls=document.createElement("div");controls.className="d-flex align-items-center gap-2 flex-wrap";const state=document.createElement("span");state.className="badge "+(a.active?"bg-success-lt text-success":"bg-secondary-lt text-secondary")+" status";state.textContent=a.active?"ACTIVE":"DISABLED";controls.append(state);if(a.role!=="super_admin"){const btn=document.createElement("button");btn.className="btn btn-outline-secondary";btn.textContent=a.active?"DISABLE":"ENABLE";btn.addEventListener("click",async()=>{if(!confirm((a.active?"Отключить":"Включить")+" доступ администратора "+a.username+"?"))return;try{await call("set_admin_active",{id:a.id,active:!a.active});await loadAdmins()}catch(e){alert(e.message)}});controls.append(btn);const del=document.createElement("button");del.className="btn btn-outline-danger";del.textContent="Удалить";del.addEventListener("click",async()=>{if(!confirm("Полностью удалить администратора "+a.username+"? Его вход в админку будет прекращён. Это действие нельзя отменить."))return;del.disabled=true;try{await call("delete_admin",{id:a.id});await loadAdmins()}catch(e){alert(e.message);del.disabled=false}});controls.append(del)}row.append(info,controls);$("adminList").append(row)})}catch(e){$("adminList").textContent=e.message}}
 
 const DRAFT_KEY="atr-admin-draft-v2";
 let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, activePage="help", activePageLocale="en", pageContentState={}, pageMetaState={}, editableExtras={navigation:[],meta:{},contactLinks:{}};
@@ -204,16 +204,16 @@ function renderTranslationEditor(){
   if(query&&!(item.key+" "+(item.en||"")+" "+(item.ru||"")).toLowerCase().includes(query))continue;
   const group=item.key.split(".")[0];if(!groups.has(group))groups.set(group,[]);groups.get(group).push({...item,issue});
  }
- for(const [namespace,items] of groups){const section=document.createElement("section");section.className="translation-group";const heading=document.createElement("h4");heading.textContent=namespace+" · "+items.length+" keys";section.append(heading);
-  for(const item of items){const row=document.createElement("div");row.className="translation-row";row.dataset.translationStatus=item.issue;
-   const key=document.createElement("div");key.className="translation-key";key.textContent=item.key;const status=document.createElement("span");status.className="translation-status "+item.issue;status.textContent=item.issue==="complete"?"OK":item.issue==="missing"?"MISSING":"CHECK";key.append(document.createElement("br"),status);row.append(key);
-   const fields=document.createElement("div");fields.className="translation-fields";
-   for(const [locale,path] of [["EN",item.leftPath],["RU",item.rightPath]]){const label=document.createElement("label");label.className="translation-locale";label.textContent=locale;const area=document.createElement("textarea");area.value=locale==="EN"?(item.en||""):(item.ru||"");area.maxLength=4000;area.setAttribute("aria-label",locale+" "+item.key);area.addEventListener("input",()=>{setNested(translationState, path, area.value);syncTranslationJson();updateDirty();const preview=row.querySelector("[data-translation-preview]");if(preview)preview.textContent="EN: "+(getNested(translationState,item.leftPath)||"—")+"\\nRU: "+(getNested(translationState,item.rightPath)||"—");status.textContent=translationIssue({...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)})==="complete"?"OK":"CHECK"});label.append(area);fields.append(label)}
-   row.append(fields);const preview=document.createElement("div");preview.className="translation-preview";const previewTitle=document.createElement("span");previewTitle.textContent="TEXT PREVIEW";const previewText=document.createElement("p");previewText.dataset.translationPreview="true";previewText.textContent="EN: "+(item.en||"—")+"\\nRU: "+(item.ru||"—");preview.append(previewTitle,previewText);row.append(preview);root.append(section);section.append(row);
+ for(const [namespace,items] of groups){const section=document.createElement("section");section.className="translation-group card mb-3";const heading=document.createElement("h4");heading.textContent=namespace+" · "+items.length+" keys";section.append(heading);
+  for(const item of items){const row=document.createElement("div");row.className="translation-row list-group-item";row.dataset.translationStatus=item.issue;
+   const key=document.createElement("div");key.className="translation-key fw-semibold small";key.textContent=item.key;const status=document.createElement("span");status.className="translation-status badge "+item.issue;status.textContent=item.issue==="complete"?"OK":item.issue==="missing"?"MISSING":"CHECK";key.append(document.createElement("br"),status);row.append(key);
+   const fields=document.createElement("div");fields.className="translation-fields row g-3";
+   for(const [locale,path] of [["EN",item.leftPath],["RU",item.rightPath]]){const label=document.createElement("label");label.className="form-label";label.className="translation-locale col-md-6 form-label";label.textContent=locale;const area=document.createElement("textarea");area.className="form-control";area.value=locale==="EN"?(item.en||""):(item.ru||"");area.maxLength=4000;area.setAttribute("aria-label",locale+" "+item.key);area.addEventListener("input",()=>{setNested(translationState, path, area.value);syncTranslationJson();updateDirty();const preview=row.querySelector("[data-translation-preview]");if(preview)preview.textContent="EN: "+(getNested(translationState,item.leftPath)||"—")+"\\nRU: "+(getNested(translationState,item.rightPath)||"—");status.textContent=translationIssue({...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)})==="complete"?"OK":"CHECK"});label.append(area);fields.append(label)}
+   row.append(fields);const preview=document.createElement("div");preview.className="translation-preview alert alert-secondary mt-2";const previewTitle=document.createElement("span");previewTitle.textContent="TEXT PREVIEW";const previewText=document.createElement("p");previewText.dataset.translationPreview="true";previewText.textContent="EN: "+(item.en||"—")+"\\nRU: "+(item.ru||"—");preview.append(previewTitle,previewText);row.append(preview);root.append(section);section.append(row);
   }
  }
  $("translationStats").textContent=complete+" / "+entries.length+" COMPLETE · "+missing+" MISSING · "+review+" CHECK";
- if(!root.children.length){const empty=document.createElement("div");empty.className="translation-empty";empty.textContent="По выбранному фильтру ничего не найдено.";root.append(empty)}
+ if(!root.children.length){const empty=document.createElement("div");empty.className="translation-empty text-secondary p-3";empty.textContent="По выбранному фильтру ничего не найдено.";root.append(empty)}
 }
 function exportTranslations(){const blob=new Blob([JSON.stringify(translationState,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="american-truck-radio-translations.json";link.click();URL.revokeObjectURL(url)}
 function validateImportedTranslations(value){
@@ -244,8 +244,8 @@ function renderPageTranslationEditor(){
  const root=$("pageTranslationsEditor");root.replaceChildren();
  const values=pageContentState[activePage]?.[activePageLocale]||{};
  Object.entries(pageTranslationLabels[activePage]).forEach(([key,label])=>{
-  const wrap=document.createElement("div");wrap.className="field page-translation-field";
-  const l=document.createElement("label");l.textContent=label+" · "+key;
+  const wrap=document.createElement("div");wrap.className="mb-3 field page-translation-field card card-body";
+  const l=document.createElement("label");l.className="form-label";l.textContent=label+" · "+key;
   const area=document.createElement("textarea");area.rows=key==="heroTitle"?2:3;area.maxLength=2000;area.value=values[key]||"";area.dataset.pageKey=key;
   if(key==="heroTitle")area.placeholder="Можно использовать только <span>...</span> для акцентного текста.";
   area.addEventListener("input",()=>{pageContentState[activePage][activePageLocale][key]=area.value;syncContentJson();updateDirty()});
@@ -256,17 +256,17 @@ function renderPageTranslationEditor(){
 }
 function renderPageSeoEditor(){
  const root=$("pageSeoEditor");root.replaceChildren();const values=pageMetaState[activePage]||{};
- const field=(label,key,multiline=false,max=320)=>{const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement(multiline?"textarea":"input");input.maxLength=max;if(multiline)input.rows=3;input.value=values[key]||"";input.addEventListener("input",()=>{pageMetaState[activePage][key]=input.value;syncContentJson();updateDirty()});l.append(input);wrap.append(l);return wrap};
- for(const [locale,titleKey,descriptionKey] of [["EN","titleEn","descriptionEn"],["RU","titleRu","descriptionRu"]]){const card=document.createElement("article");card.className="seo-card";const kicker=document.createElement("span");kicker.className="seo-card-kicker";kicker.textContent=locale+" / PAGE METADATA";const heading=document.createElement("h4");heading.textContent=locale==="EN"?"English":"Русский";card.append(kicker,heading,field("SEO title · max 180",titleKey,false,180),field("Meta description · max 320",descriptionKey,true,320));root.append(card)}
- const technical=document.createElement("article");technical.className="seo-card seo-technical";const kicker=document.createElement("span");kicker.className="seo-card-kicker";kicker.textContent="SEARCH TERMS / SOCIAL IMAGE";const heading=document.createElement("h4");heading.textContent="Дополнительные настройки";technical.append(kicker,heading,field("Keywords · max 500","keywords",true,500),field("Open Graph image URL · HTTPS","ogImage",false,500));root.append(technical);
+ const field=(label,key,multiline=false,max=320)=>{const wrap=document.createElement("div");wrap.className="mb-3 field";const l=document.createElement("label");l.textContent=label;const input=document.createElement(multiline?"textarea":"input");input.maxLength=max;if(multiline)input.rows=3;input.value=values[key]||"";input.addEventListener("input",()=>{pageMetaState[activePage][key]=input.value;syncContentJson();updateDirty()});l.append(input);wrap.append(l);return wrap};
+ for(const [locale,titleKey,descriptionKey] of [["EN","titleEn","descriptionEn"],["RU","titleRu","descriptionRu"]]){const card=document.createElement("article");card.className="seo-card card card-body";const kicker=document.createElement("span");kicker.className="seo-card-kicker";kicker.textContent=locale+" / PAGE METADATA";const heading=document.createElement("h4");heading.textContent=locale==="EN"?"English":"Русский";card.append(kicker,heading,field("SEO title · max 180",titleKey,false,180),field("Meta description · max 320",descriptionKey,true,320));root.append(card)}
+ const technical=document.createElement("article");technical.className="seo-card seo-technical card card-body mt-3";const kicker=document.createElement("span");kicker.className="seo-card-kicker";kicker.textContent="SEARCH TERMS / SOCIAL IMAGE";const heading=document.createElement("h4");heading.textContent="Дополнительные настройки";technical.append(kicker,heading,field("Keywords · max 500","keywords",true,500),field("Open Graph image URL · HTTPS","ogImage",false,500));root.append(technical);
 }
 function readPageLinks(){return Object.fromEntries(Object.keys(pageLinkLabels).map(key=>[key,$("pageLink_"+key).value.trim()]));}
 function renderPageLinks(links){
  const root=$("pageLinksEditor");root.replaceChildren();
  Object.entries(pageLinkLabels).forEach(([key,label])=>{
-  const wrap=document.createElement("div");wrap.className="field";
+  const wrap=document.createElement("div");wrap.className="mb-3 field";
   const l=document.createElement("label");l.textContent=label;
-  const input=document.createElement("input");input.type=key==="email"?"email":"url";input.id="pageLink_"+key;input.maxLength=500;input.value=links?.[key]||"";
+  const input=document.createElement("input");input.className="form-control";input.type=key==="email"?"email":"url";input.id="pageLink_"+key;input.maxLength=500;input.value=links?.[key]||"";
   input.placeholder=key==="email"?"contact@example.com":"https://…";
   input.addEventListener("input",()=>{syncContentJson();updateDirty()});
   wrap.append(l,input);root.append(wrap);
@@ -279,16 +279,16 @@ function updateMetaCounters(){["metaDescriptionEn","metaDescriptionRu"].forEach(
 function renderContentItems(locale,items=[]){
  const root=$(locale+"Items");root.replaceChildren();
  items.forEach((item,index)=>{
-  const row=document.createElement("article");row.className="content-item";
-  const number=document.createElement("span");number.className="content-item-number";number.textContent=String(index+1).padStart(2,"0");
-  const tw=document.createElement("div"),tl=document.createElement("label"),title=document.createElement("input");tl.textContent="Заголовок пункта";title.value=item.title||"";title.placeholder="Например, New stations every week";tl.append(title);tw.append(tl);
-  const sw=document.createElement("div"),sl=document.createElement("label"),status=document.createElement("input");sl.textContent="Статус / подпись";status.value=item.status||"";status.placeholder="Например, IN PROGRESS";sl.append(status);sw.append(sl);
+  const row=document.createElement("article");row.className="content-item card card-body mb-2";
+  const number=document.createElement("span");number.className="content-item-number text-secondary small";number.textContent=String(index+1).padStart(2,"0");
+  const tw=document.createElement("div"),tl=document.createElement("label"),title=document.createElement("input");tl.className="form-label";title.className="form-control";tl.textContent="Заголовок пункта";title.value=item.title||"";title.placeholder="Например, New stations every week";tl.append(title);tw.append(tl);
+  const sw=document.createElement("div"),sl=document.createElement("label"),status=document.createElement("input");sl.className="form-label";status.className="form-control";sl.textContent="Статус / подпись";status.value=item.status||"";status.placeholder="Например, IN PROGRESS";sl.append(status);sw.append(sl);
   const del=document.createElement("button");del.className="btn ghost danger content-item-delete";del.type="button";del.textContent="×";del.title="Удалить пункт";del.setAttribute("aria-label","Удалить пункт "+(index+1));
   del.addEventListener("click",()=>{const next=readContentItems(locale);next.splice(index,1);renderContentItems(locale,next);syncContentJson();updateDirty()});
   [title,status].forEach(input=>input.addEventListener("input",()=>{syncContentJson();updateDirty()}));
   row.append(number,tw,sw,del);root.append(row);
  });
- if(!items.length){const empty=document.createElement("div");empty.className="content-empty";empty.textContent="Пока нет пунктов. Добавь первый элемент списка.";root.append(empty)}
+ if(!items.length){const empty=document.createElement("div");empty.className="content-empty text-secondary p-3";empty.textContent="Пока нет пунктов. Добавь первый элемент списка.";root.append(empty)}
 }
 function readContentItems(locale){return [...$(locale+"Items").querySelectorAll(".content-item")].map(row=>{const inputs=row.querySelectorAll("input");return {title:inputs[0].value.trim(),status:inputs[1].value.trim()}}).filter(x=>x.title||x.status)}
 function syncContentJson(){
@@ -312,22 +312,22 @@ function renderContentForm(site){
 function renderMenuForm(items){
  const root=$("menuEditor");root.replaceChildren();
  items.forEach((item,index)=>{
-  const card=document.createElement("article");card.className="menu-item-card";
-  const head=document.createElement("div");head.className="row";head.style.justifyContent="space-between";
+  const card=document.createElement("article");card.className="menu-item-card card card-body mb-3";
+  const head=document.createElement("div");head.className="d-flex align-items-center gap-2 flex-wrap";head.style.justifyContent="space-between";
   const heading=document.createElement("strong");heading.textContent=String(index+1).padStart(2,"0")+" / MENU ITEM";
-  const actions=document.createElement("div");actions.className="row";
-  const move=(label,delta,disabled)=>{const b=document.createElement("button");b.type="button";b.className="btn ghost menu-move";b.title=label==="↑"?"Переместить выше":"Переместить ниже";b.setAttribute("aria-label",b.title);b.textContent=label;b.disabled=disabled;b.addEventListener("click",()=>{const a=readMenuItems();[a[index],a[index+delta]]=[a[index+delta],a[index]];renderMenuForm(a);syncContentJson();updateDirty()});return b};
-  const del=document.createElement("button");del.type="button";del.className="btn ghost danger";del.textContent="DELETE";del.addEventListener("click",()=>{if(!confirm("Удалить пункт меню?"))return;const a=readMenuItems();a.splice(index,1);renderMenuForm(a);syncContentJson();updateDirty()});
+  const actions=document.createElement("div");actions.className="d-flex align-items-center gap-2 flex-wrap";
+  const move=(label,delta,disabled)=>{const b=document.createElement("button");b.type="button";b.className="btn btn-outline-secondary btn-sm menu-move";b.title=label==="↑"?"Переместить выше":"Переместить ниже";b.setAttribute("aria-label",b.title);b.textContent=label;b.disabled=disabled;b.addEventListener("click",()=>{const a=readMenuItems();[a[index],a[index+delta]]=[a[index+delta],a[index]];renderMenuForm(a);syncContentJson();updateDirty()});return b};
+  const del=document.createElement("button");del.type="button";del.className="btn btn-outline-danger";del.textContent="DELETE";del.addEventListener("click",()=>{if(!confirm("Удалить пункт меню?"))return;const a=readMenuItems();a.splice(index,1);renderMenuForm(a);syncContentJson();updateDirty()});
   actions.append(move("↑",-1,index===0),move("↓",1,index===items.length-1),del);head.append(heading,actions);card.append(head);
   const fields=document.createElement("div");fields.className="station-fields";
-  const inputField=(label,key,value)=>{const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.dataset.key=key;input.value=value||"";input.addEventListener("input",()=>{syncContentJson();updateDirty()});l.append(input);wrap.append(l);fields.append(wrap)};
+  const inputField=(label,key,value)=>{const wrap=document.createElement("div");wrap.className="mb-3 field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.dataset.key=key;input.value=value||"";input.addEventListener("input",()=>{syncContentJson();updateDirty()});l.append(input);wrap.append(l);fields.append(wrap)};
   inputField("Label · EN","en",item.en);inputField("Название · RU","ru",item.ru);inputField("URL / HREF","href",item.href);inputField("Internal ID","id",item.id);
-  const selectField=(label,key,value,options)=>{const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const select=document.createElement("select");select.dataset.key=key;options.forEach(pair=>{const o=document.createElement("option");o.value=pair[0];o.textContent=pair[1];select.append(o)});select.value=value||"";select.addEventListener("change",()=>{syncContentJson();updateDirty()});l.append(select);wrap.append(l);fields.append(wrap)};
+  const selectField=(label,key,value,options)=>{const wrap=document.createElement("div");wrap.className="mb-3 field";const l=document.createElement("label");l.textContent=label;const select=document.createElement("select");select.className="form-select";select.dataset.key=key;options.forEach(pair=>{const o=document.createElement("option");o.value=pair[0];o.textContent=pair[1];select.append(o)});select.value=value||"";select.addEventListener("change",()=>{syncContentJson();updateDirty()});l.append(select);wrap.append(l);fields.append(wrap)};
   selectField("Action","kind",item.kind||"link",[["link","Ordinary link"],["request","Request station"],["broken","Report broken station"]]);
   selectField("Style","style",item.style,[["","Default"],["nav-request","Request"],["nav-report","Report"],["nav-help","Help"],["nav-contacts","Contacts"],["nav-workshop","Workshop"]]);
-  const flags=document.createElement("div");flags.className="field";
-  [["visible","Visible",item.visible!==false],["external","Open in new tab",item.external===true]].forEach(row=>{const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.dataset.key=row[0];input.checked=row[2];input.addEventListener("change",()=>{syncContentJson();updateDirty()});label.append(input,document.createTextNode(" "+row[1]));flags.append(label,document.createElement("br"))});fields.append(flags);
-  const preview=document.createElement("div");preview.className="menu-item-preview";const previewLabel=document.createElement("span");previewLabel.textContent="ПРЕДПРОСМОТР";const previewName=document.createElement("b");previewName.textContent=item.en||item.ru||"Новый пункт";const previewMeta=document.createElement("small");previewMeta.textContent=(item.href||"URL не задан")+" · "+(item.visible===false?"СКРЫТ":"ВИДИМ");preview.append(previewLabel,previewName,previewMeta);card.append(fields,preview);root.append(card);
+  const flags=document.createElement("div");flags.className="mb-3 field";
+  [["visible","Visible",item.visible!==false],["external","Open in new tab",item.external===true]].forEach(row=>{const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.className="form-check-input";input.dataset.key=row[0];input.checked=row[2];input.addEventListener("change",()=>{syncContentJson();updateDirty()});label.append(input,document.createTextNode(" "+row[1]));flags.append(label,document.createElement("br"))});fields.append(flags);
+  const preview=document.createElement("div");preview.className="menu-item-preview alert alert-secondary mt-2";const previewLabel=document.createElement("span");previewLabel.textContent="ПРЕДПРОСМОТР";const previewName=document.createElement("b");previewName.textContent=item.en||item.ru||"Новый пункт";const previewMeta=document.createElement("small");previewMeta.textContent=(item.href||"URL не задан")+" · "+(item.visible===false?"СКРЫТ":"ВИДИМ");preview.append(previewLabel,previewName,previewMeta);card.append(fields,preview);root.append(card);
  });
 }
 function readMenuItems(){return [...$("menuEditor").querySelectorAll(".menu-item-card")].map(card=>{const item={};card.querySelectorAll("[data-key]").forEach(el=>item[el.dataset.key]=el.type==="checkbox"?el.checked:el.value);return item})}
@@ -397,18 +397,18 @@ function renderStationFilters(){
  const pages=Math.max(1,Math.ceil(filtered.length/STATIONS_PER_PAGE));stationPage=Math.min(stationPage,pages-1);
  const pager=$("stationPagination");pager.replaceChildren();
  if(filtered.length>STATIONS_PER_PAGE){
-  const prev=document.createElement("button");prev.className="btn ghost";prev.type="button";prev.textContent="← НАЗАД";prev.disabled=stationPage===0;prev.addEventListener("click",()=>{stationPage--;renderStationFilters();$("stationEditor").scrollIntoView({behavior:"smooth",block:"start"})});
-  const info=document.createElement("span");info.className="page-info";info.textContent="СТРАНИЦА "+(stationPage+1)+" / "+pages+" · "+filtered.length+" СТАНЦИЙ";
-  const next=document.createElement("button");next.className="btn ghost";next.type="button";next.textContent="ДАЛЕЕ →";next.disabled=stationPage>=pages-1;next.addEventListener("click",()=>{stationPage++;renderStationFilters();$("stationEditor").scrollIntoView({behavior:"smooth",block:"start"})});
+  const prev=document.createElement("button");prev.className="btn btn-outline-secondary";prev.type="button";prev.textContent="← НАЗАД";prev.disabled=stationPage===0;prev.addEventListener("click",()=>{stationPage--;renderStationFilters();$("stationEditor").scrollIntoView({behavior:"smooth",block:"start"})});
+  const info=document.createElement("span");info.className="page-info alert alert-info";info.textContent="СТРАНИЦА "+(stationPage+1)+" / "+pages+" · "+filtered.length+" СТАНЦИЙ";
+  const next=document.createElement("button");next.className="btn btn-outline-secondary";next.type="button";next.textContent="ДАЛЕЕ →";next.disabled=stationPage>=pages-1;next.addEventListener("click",()=>{stationPage++;renderStationFilters();$("stationEditor").scrollIntoView({behavior:"smooth",block:"start"})});
   pager.append(prev,info,next);
  }
- if(!filtered.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="Ничего не найдено. Измени фильтры или добавь станцию.";list.append(empty);return}
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty-state text-secondary text-center p-3";empty.textContent="Ничего не найдено. Измени фильтры или добавь станцию.";list.append(empty);return}
  filtered.slice(stationPage*STATIONS_PER_PAGE,(stationPage+1)*STATIONS_PER_PAGE).forEach(s=>{
-  const card=document.createElement("article");card.className="station-card";
-  const info=document.createElement("div"),name=document.createElement("strong");name.textContent=s.name;const meta=document.createElement("div");meta.className="station-meta";meta.textContent=[s.genre,s.language,s.bitrate+" kbps"].join(" · ");const url=document.createElement("span");url.className="station-url";url.textContent=s.url;info.append(name,meta,url);
-  const actions=document.createElement("div");actions.className="station-actions";
-  const edit=document.createElement("button");edit.className="btn ghost";edit.type="button";edit.textContent="EDIT";edit.addEventListener("click",()=>openStationForm(s.index));
-  const del=document.createElement("button");del.className="btn ghost danger";del.type="button";del.textContent="DELETE";del.addEventListener("click",()=>{if(!confirm("Удалить станцию «"+s.name+"»? Изменение вступит в силу после SAVE RADIO STATIONS или SAVE ALL CHANGES."))return;stationRows.splice(s.index,1);rebuildSii(stationRows);stationRows=parseStations($("stationsSource").value);renderStationFilters();$("stationFormWrap").classList.add("hidden")});
+  const card=document.createElement("article");card.className="station-card card card-body mb-3";
+  const info=document.createElement("div"),name=document.createElement("strong");name.textContent=s.name;const meta=document.createElement("div");meta.className="station-meta text-secondary small";meta.textContent=[s.genre,s.language,s.bitrate+" kbps"].join(" · ");const url=document.createElement("span");url.className="station-url text-secondary small text-break";url.textContent=s.url;info.append(name,meta,url);
+  const actions=document.createElement("div");actions.className="station-actions d-flex gap-2 flex-wrap";
+  const edit=document.createElement("button");edit.className="btn btn-outline-secondary";edit.type="button";edit.textContent="EDIT";edit.addEventListener("click",()=>openStationForm(s.index));
+  const del=document.createElement("button");del.className="btn btn-outline-danger";del.type="button";del.textContent="DELETE";del.addEventListener("click",()=>{if(!confirm("Удалить станцию «"+s.name+"»? Изменение вступит в силу после SAVE RADIO STATIONS или SAVE ALL CHANGES."))return;stationRows.splice(s.index,1);rebuildSii(stationRows);stationRows=parseStations($("stationsSource").value);renderStationFilters();$("stationFormWrap").classList.add("hidden")});
   actions.append(edit,del);card.append(info,actions);list.append(card);
  });
 }
@@ -431,8 +431,8 @@ $("stationForm").addEventListener("submit",e=>{
 });
 let auditCache=[];
 function auditSummary(item){const d=item.details||{},p=[];if(d.changes?.stations){const s=d.changes.stations;p.push("Станции: +"+(s.added?.length||0)+" / −"+(s.removed?.length||0)+" / изменено "+(s.updated?.length||0))}if(d.changes?.site_content){const c=d.changes.site_content;p.push("Site content: "+Object.keys(c.locales||{}).length+" языковых раздела; меню +"+(c.navigation?.added?.length||0)+" / −"+(c.navigation?.removed?.length||0)+"; SEO "+Object.keys(c.meta||{}).length+" полей")}if(d.commit)p.push("Commit "+String(d.commit).slice(0,8));if(d.error)p.push("Ошибка: "+d.error);if(d.files?.length)p.push("Файлы: "+d.files.join(", "));return p.join(" · ")}
-function auditDetailNode(item){const d=item.details||{},wrap=document.createElement("details");wrap.className="audit-details";const summary=document.createElement("summary");summary.textContent="ПОДРОБНОСТИ СОБЫТИЯ";wrap.append(summary);const grid=document.createElement("div");grid.className="audit-detail-grid";const add=(label,value)=>{if(value===undefined||value===null||value==="")return;const cell=document.createElement("div");cell.className="audit-detail-cell";const k=document.createElement("small");k.textContent=label;const v=document.createElement("pre");v.textContent=typeof value==="string"?value:JSON.stringify(value,null,2);cell.append(k,v);grid.append(cell)};add("АВТОР",item.actor);add("РАЗДЕЛ",d.section||item.section);add("TARGET",item.target_username);add("REQUEST ID",d.request_id);add("GITHUB COMMIT",d.commit);add("ФАЙЛЫ",d.files);add("ИЗМЕНЕНИЯ",d.changes);add("ОШИБКА",d.error);wrap.append(grid);return wrap}
-function renderAudit(){const root=$("auditList"),query=$("auditSearch").value.trim().toLowerCase(),filter=$("auditFilter").value;const filtered=auditCache.filter(item=>{const hay=[item.actor,item.label,item.action,item.target_username,auditSummary(item),JSON.stringify(item.details||{})].join(" ").toLowerCase();const match=!filter||(filter==="admin_"?item.action.startsWith("admin_"):item.action===filter);return match&&(!query||hay.includes(query))});root.replaceChildren();$("auditStats").textContent=filtered.length+" / "+auditCache.length+" СОБЫТИЙ";if(!filtered.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent=auditCache.length?"По заданным фильтрам ничего не найдено.":"Записей пока нет.";root.append(empty);return}filtered.forEach(item=>{const row=document.createElement("article");row.className="audit-item "+(item.action==="save_failed"?"audit-failed":"");const time=document.createElement("time");time.textContent=new Date(item.created_at).toLocaleString();const info=document.createElement("div");info.className="audit-event";const head=document.createElement("div");head.className="audit-event-head";const title=document.createElement("strong");title.textContent=item.label||item.action;const actor=document.createElement("span");actor.className="audit-actor";actor.textContent=item.actor||"Неизвестный администратор";head.append(title,actor);const sub=document.createElement("small");sub.textContent=auditSummary(item)||"Дополнительные сведения отсутствуют.";info.append(head,sub,auditDetailNode(item));row.append(time,info);root.append(row)})}
+function auditDetailNode(item){const d=item.details||{},wrap=document.createElement("details");wrap.className="audit-details mt-2";const summary=document.createElement("summary");summary.textContent="ПОДРОБНОСТИ СОБЫТИЯ";wrap.append(summary);const grid=document.createElement("div");grid.className="audit-detail-grid row g-3";const add=(label,value)=>{if(value===undefined||value===null||value==="")return;const cell=document.createElement("div");cell.className="audit-detail-cell col-md-6";const k=document.createElement("small");k.textContent=label;const v=document.createElement("pre");v.textContent=typeof value==="string"?value:JSON.stringify(value,null,2);cell.append(k,v);grid.append(cell)};add("АВТОР",item.actor);add("РАЗДЕЛ",d.section||item.section);add("TARGET",item.target_username);add("REQUEST ID",d.request_id);add("GITHUB COMMIT",d.commit);add("ФАЙЛЫ",d.files);add("ИЗМЕНЕНИЯ",d.changes);add("ОШИБКА",d.error);wrap.append(grid);return wrap}
+function renderAudit(){const root=$("auditList"),query=$("auditSearch").value.trim().toLowerCase(),filter=$("auditFilter").value;const filtered=auditCache.filter(item=>{const hay=[item.actor,item.label,item.action,item.target_username,auditSummary(item),JSON.stringify(item.details||{})].join(" ").toLowerCase();const match=!filter||(filter==="admin_"?item.action.startsWith("admin_"):item.action===filter);return match&&(!query||hay.includes(query))});root.replaceChildren();$("auditStats").textContent=filtered.length+" / "+auditCache.length+" СОБЫТИЙ";if(!filtered.length){const empty=document.createElement("div");empty.className="empty-state text-secondary text-center p-3";empty.textContent=auditCache.length?"По заданным фильтрам ничего не найдено.":"Записей пока нет.";root.append(empty);return}filtered.forEach(item=>{const row=document.createElement("article");row.className="audit-item "+(item.action==="save_failed"?"audit-failed":"");const time=document.createElement("time");time.textContent=new Date(item.created_at).toLocaleString();const info=document.createElement("div");info.className="audit-event badge";const head=document.createElement("div");head.className="audit-event-head d-flex justify-content-between align-items-center gap-2";const title=document.createElement("strong");title.textContent=item.label||item.action;const actor=document.createElement("span");actor.className="audit-actor text-secondary small";actor.textContent=item.actor||"Неизвестный администратор";head.append(title,actor);const sub=document.createElement("small");sub.textContent=auditSummary(item)||"Дополнительные сведения отсутствуют.";info.append(head,sub,auditDetailNode(item));row.append(time,info);root.append(row)})}
 async function loadAudit(){$("auditList").textContent="Загружаю журнал…";try{const out=await call("audit_list");auditCache=out.logs||[];renderAudit()}catch(e){$("auditList").textContent=e.message}}
 $("reloadAudit").addEventListener("click",loadAudit);
 $("auditSearch").addEventListener("input",renderAudit);
