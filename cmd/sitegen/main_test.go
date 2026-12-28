@@ -34,8 +34,24 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	assetPath := filepath.Join(source, "assets", "images", "workshop-ats.webp")
+	assetBytes := []byte("local-image-fixture")
+	if err := os.MkdirAll(filepath.Dir(assetPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(assetPath, assetBytes, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
 	if err := build(source, output); err != nil {
 		t.Fatalf("build failed: %v", err)
+	}
+	publishedAsset, err := os.ReadFile(filepath.Join(output, "assets", "images", "workshop-ats.webp"))
+	if err != nil {
+		t.Fatalf("local nested asset was not published: %v", err)
+	}
+	if string(publishedAsset) != string(assetBytes) {
+		t.Fatal("published static asset content differs from source")
 	}
 
 	for _, name := range []string{"index.html", "help.html", "contacts.html"} {
