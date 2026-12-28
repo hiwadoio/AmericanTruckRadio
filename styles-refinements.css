@@ -15,7 +15,7 @@
 .brand{gap:12px;min-width:0;flex-shrink:0}
 
 
-.brand-copy{gap:4px}
+
 .brand-title{font-size:clamp(18px,1.7vw,23px);letter-spacing:.025em;white-space:nowrap}
 
 .mainnav{gap:3px;margin-left:auto}
@@ -231,7 +231,7 @@ html,body{max-width:100%;overflow-x:clip!important}
 .brand{gap:10px!important}
 
 
-.brand-copy{gap:4px!important}
+
 .brand-title{
  font-family:"Barlow Condensed","Oswald",sans-serif!important;
  font-size:clamp(23px,2vw,27px)!important;
@@ -304,7 +304,7 @@ html,body{max-width:100%;overflow-x:clip!important}
 }
 .mainnav button.nav-request:hover:after,.mainnav button.nav-report:hover:after{transform:scaleX(1)}
 @media(max-width:1100px){
- .mainnav button.nav-request,.mainnav button.nav-report{font-size:8px!important;padding:8px 6px!important}
+ 
 }
 @media(max-width:800px){
  .mainnav{flex-wrap:nowrap!important}
@@ -490,9 +490,7 @@ altcha-widget{
  background:#e8dfd0!important;border-color:#e8dfd0!important;
  color:#b7653d!important;font-size:11px!important;
 }
-.station-actions .play-mini:hover{
- background:#d87540!important;border-color:#d87540!important;color:#fff!important;
-}
+
 .station-actions .icon-btn:not(.play-mini):hover,
 .station-actions .icon-btn.selected{
  background:#e5e1d6!important;border-color:#e5e1d6!important;
@@ -512,9 +510,9 @@ altcha-widget{
 
 
 /* 14 · Brand and station-card styling — retained in cascade order */
-.brand{gap:0!important;min-width:0!important}
 
-.brand-copy{gap:5px!important}
+
+
 .brand-title{font-family:"Manrope",sans-serif!important;font-size:clamp(17px,1.45vw,20px)!important;line-height:1.05!important;font-weight:650!important;letter-spacing:.045em!important}
 .brand-title span{font-weight:650!important}
 
@@ -556,7 +554,7 @@ altcha-widget{
 .station-actions .icon-btn:not(.play-mini):hover,.station-actions .icon-btn.selected{background:#eee5d2!important;border-color:#e2d4b5!important;color:#a47736!important}
 .station-actions .station-report{color:#9a8879!important;font-size:11px!important}
 .station-actions .station-report:hover{background:#f0e4de!important;border-color:#e6d0c5!important;color:#b45e43!important}
-@media(max-width:580px){.brand-title{font-size:18px!important}.station{grid-template-columns:36px minmax(0,1fr) 30px!important;gap:8px!important;padding:9px!important}.station-mark{width:34px!important;height:34px!important;font-size:11px!important}.station-actions .icon-btn,.station-actions .station-report{width:26px!important;min-width:26px!important;height:25px!important}}
+@media(max-width:580px){.station{grid-template-columns:36px minmax(0,1fr) 30px!important;gap:8px!important;padding:9px!important}.station-mark{width:34px!important;height:34px!important;font-size:11px!important}.station-actions .icon-btn,.station-actions .station-report{width:26px!important;min-width:26px!important;height:25px!important}}
 
 
 /* 16 · Wordmark typography and station density — retained in cascade order */
@@ -833,13 +831,13 @@ altcha-widget{
  display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;min-height:76px!important;
  padding:13px 18px!important;border:0!important;border-right:1px solid #e2ddcf!important;background:transparent!important;
 }
-.stats .stat:last-child{border-right:0!important}
+
 .stats .stat strong{display:block!important;margin:0!important;color:#304638!important;font:600 clamp(22px,2.2vw,29px)/1 "Manrope",sans-serif!important;letter-spacing:-.045em!important;font-variant-numeric:tabular-nums!important}
 .stats .stat span{display:block!important;margin:7px 0 0!important;color:#85897e!important;font:600 8px/1.3 "IBM Plex Mono",monospace!important;letter-spacing:.12em!important;text-transform:uppercase!important}
 @media(max-width:700px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ 
  .stats .stat{min-height:68px!important;padding:11px 13px!important}
- .stats .stat:nth-child(2){border-right:0!important}
+ 
  .stats .stat:nth-child(-n+2){border-bottom:1px solid #e2ddcf!important}
 }
 @media(max-width:580px){
@@ -868,7 +866,7 @@ altcha-widget{
 .coming-soon-list{display:grid!important;gap:7px!important;margin-top:12px!important}
 .coming-soon-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding-top:8px!important;border-top:1px solid #e4dfd3!important;color:#526255!important;font:600 9px/1.35 "Manrope",sans-serif!important}
 .coming-soon-item span:last-child{color:#969789!important;font:7px "IBM Plex Mono",monospace!important;letter-spacing:.07em!important;text-transform:uppercase!important}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats .stat{min-height:65px!important}.stats .stat strong{font-size:24px!important}}
+@media(max-width:700px){.stats .stat{min-height:65px!important}.stats .stat strong{font-size:24px!important}}
 
 
 
@@ -990,7 +988,7 @@ altcha-widget{
 .hero .actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:10px!important}
 .mod-version{display:inline-flex!important;align-items:center!important;gap:8px!important;margin-left:4px!important;padding:7px 10px!important;border-left:1px solid #c9c6b8!important;color:#7b8378!important;font:600 8px/1.2 "IBM Plex Mono",monospace!important;letter-spacing:.1em!important}
 .mod-version strong{color:#344a3c!important;font:700 10px/1 "Manrope",sans-serif!important;letter-spacing:.04em!important}
-@media(max-width:600px){.mod-version{margin-left:0!important;padding-left:0!important;border-left:0!important}}
+@media(max-width:600px){}
 
 
 

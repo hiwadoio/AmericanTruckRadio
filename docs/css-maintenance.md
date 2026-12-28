@@ -46,3 +46,8 @@ The shared header is intentionally wordmark-only: the decorative `.brand-icon` a
 ## Current refactoring boundary
 
 The latest organization pass changed comments only; the CSS declarations and their order are byte-for-byte equivalent after comments are stripped. This is intentional: the stylesheet has accumulated multiple competing header, brand, station-row, and player treatments, and collapsing them without browser-level computed-style checks would risk regressions. The next semantic pass should consolidate one component at a time with visual checks at desktop, tablet, and mobile breakpoints. CI validation is a static structural guard, not a substitute for computed-style or browser-based visual regression testing.
+
+
+## Whole-stylesheet cleanup
+
+The four stylesheets are audited together: the shared public layers and the separate admin layer. CI preserves nested at-rule context and rejects repeated identical declaration blocks when both selector and at-rule context match. Obsolete selectors may be removed only after checking current templates, browser scripts, generated content inputs, and admin markup. Repeated selectors with different declarations are retained because they may intentionally represent cascade stages or responsive states. Do not reduce `!important` mechanically; change precedence only with computed-style and visual-regression evidence.

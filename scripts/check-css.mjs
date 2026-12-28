@@ -83,12 +83,13 @@ function validateCSS(path) {
   }
   if (!source.trim()) fail(`${path}: stylesheet is empty`);
   const redundantDeclarations = checkRedundantDeclarations(path, source);
+  const duplicateRules = checkDuplicateRules(path, source);
   const important = (source.match(/!important\b/gi) || []).length;
   if (important > importantBudget[path]) {
     fail(`${path}: !important count increased from baseline ${importantBudget[path]} to ${important}`);
   }
   const ruleCount = parseStyleRules(source).length;
-  summaries.push({ path, bytes: Buffer.byteLength(source), important, ruleCount, redundantDeclarations });
+  summaries.push({ path, bytes: Buffer.byteLength(source), important, ruleCount, redundantDeclarations, duplicateRules });
 }
 
 
@@ -130,7 +131,7 @@ function matchingBrace(source, openIndex) {
   return -1;
 }
 
-function parseStyleRules(source, output = []) {
+function parseStyleRules(source, output = [], context = "") {
   let cursor = 0;
   while (cursor < source.length) {
     while (cursor < source.length) {
@@ -193,9 +194,9 @@ function parseStyleRules(source, output = []) {
     const prelude = source.slice(start, open).replace(/\/\*[\s\S]*?\*\//g, "").trim();
     const body = source.slice(open + 1, close);
     if (prelude.startsWith("@")) {
-      parseStyleRules(body, output);
+      parseStyleRules(body, output, `${context}${prelude} > `);
     } else if (prelude) {
-      output.push({ selector: prelude, body });
+      output.push({ selector: prelude, body, context });
     }
     cursor = close + 1;
   }
@@ -261,6 +262,20 @@ function checkRedundantDeclarations(path, source) {
   return redundant;
 }
 
+function checkDuplicateRules(path, source) {
+  const seen = new Set();
+  let duplicates = 0;
+  for (const rule of parseStyleRules(source)) {
+    const key = JSON.stringify([rule.context, rule.selector, declarationsIn(rule.body)]);
+    if (seen.has(key)) {
+      duplicates += 1;
+      fail(`${path}: duplicate identical rule in ${rule.selector}`);
+    }
+    seen.add(key);
+  }
+  return duplicates;
+}
+
 function stylesheetLinks(html) {
   return [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)]
     .map(([tag]) => {
@@ -319,7 +334,7 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   for (const item of summaries) {
-    console.log(`CSS OK: ${item.path} (${item.bytes} bytes; ${item.ruleCount} rules; ${item.important} !important; no repeated declarations)`);
+    console.log(`CSS OK: ${item.path} (${item.bytes} bytes; ${item.ruleCount} rules; ${item.important} !important; no repeated declarations or duplicate rules)`);
   }
   console.log("CSS integration check passed: syntax, generated assets, shared order and cache versions.");
 }
