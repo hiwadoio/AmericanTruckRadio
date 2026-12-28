@@ -1,0 +1,232 @@
+.intro {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
+  align-items:end;
+  padding:42px 0 27px
+}
+.intro h2 {
+  font:800 clamp(35px,5vw,58px)/.9 "Oswald","Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+  margin:0;
+  max-width:680px
+}
+.intro h2 span {
+  color:var(--orange)
+}
+.intro p {
+  max-width:470px;
+  color:#657168;
+  font-size:12px;
+  margin:0 0 3px
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-bottom:42px
+}
+.stat {
+  padding:15px 20px;
+  border-right:1px solid var(--line)
+}
+.stat:last-child {
+  border:0
+}
+.stat strong {
+  display:block;
+  font:800 32px/.9 "Oswald","Barlow Condensed",sans-serif
+}
+.stat span {
+  display:block;
+  margin-top:7px;
+  color:#7b8378;
+  font:9px "IBM Plex Mono",monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase
+}
+.content-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 365px;
+  gap:35px;
+  align-items:start
+}
+.section-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:17px
+}
+.section-head h2 {
+  font:800 35px/.9 "Oswald","Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+  margin:0
+}
+.section-head p {
+  font-size:11px;
+  color:#737c71;
+  margin:7px 0 0
+}
+.section-label {
+  font:10px "IBM Plex Mono",monospace;
+  color:#8a8d7f;
+  letter-spacing:.13em
+}
+.controls {
+  display:grid;
+  grid-template-columns:minmax(160px,1fr) 155px 155px 130px;
+  gap:8px;
+  padding:11px;
+  background:#dcd7c9;
+  border:1px solid #c4c0b1;
+  margin-bottom:12px
+}
+.controls input,.controls select {
+  width:100%;
+  min-width:0;
+  padding:11px 12px;
+  background:#f5f1e7;
+  border:1px solid #c4c0b1;
+  color:#29352e;
+  font-size:11px;
+  outline:none;
+  border-radius:0
+}
+.controls input:focus,.controls select:focus {
+  border-color:var(--orange);
+  box-shadow:0 0 0 2px #e8793d22
+}
+.controls input::placeholder {
+  color:#8b9186
+}
+.tabs {
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin:0 0 15px
+}
+.tab {
+  padding:8px 12px;
+  border:1px solid #c4c0b1;
+  background:transparent;
+  color:#677269;
+  font:800 9px "IBM Plex Mono",monospace;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  cursor:pointer
+}
+.tab.active {
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper)
+}
+.station-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  max-height:720px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:2px 8px 8px 2px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--orange) #d7d2c4;
+  overscroll-behavior:contain
+}
+.station-grid::-webkit-scrollbar {
+  width:9px
+}
+.station-grid::-webkit-scrollbar-track {
+  background:#d7d2c4
+}
+.station-grid::-webkit-scrollbar-thumb {
+  background:var(--orange);
+  border:2px solid #d7d2c4
+}
+.station {
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 36px;
+  align-items:center;
+  gap:12px;
+  padding:12px 13px;
+  background:#f3efe4;
+  border:1px solid #c9c5b6;
+  transition:.18s;
+  min-width:0
+}
+.station:hover {
+  background:var(--white);
+  border-color:#9b9d8d;
+  transform:translateY(-1px)
+}
+.station.active {
+  background:#e5e9df;
+  border-color:#607d69;
+  box-shadow:inset 3px 0 var(--orange)
+}
+.station-mark {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:var(--pine);
+  color:#f5e8ce;
+  font:800 18px "Oswald","Barlow Condensed",sans-serif;
+  letter-spacing:.02em
+}
+.station-main {
+  min-width:0
+}
+.station-name {
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.station-meta {
+  font:9px "IBM Plex Mono",monospace;
+  color:#778076;
+  margin-top:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.station-actions {
+  display:flex;
+  flex-direction:column;
+  gap:5px
+}
+.icon-btn {
+  width:32px;
+  height:30px;
+  border:1px solid #c4c0b1;
+  background:transparent;
+  color:#68746b;
+  cursor:pointer;
+  font-size:13px
+}
+.icon-btn:hover,.icon-btn.selected {
+  background:#263b30;
+  border-color:#263b30;
+  color:#f2c47e
+}
+.play-mini {
+  background:var(--orange);
+  border-color:var(--orange);
+  color:white
+}
+.play-mini:hover {
+  background:#c9602d;
+  color:white;
+  border-color:#c9602d
+}
+.empty {
+  padding:40px 20px;
+  text-align:center;
+  background:#f3efe4;
+  border:1px dashed #b8b6a8;
+  color:#778076;
+  font-size:12px
+}

@@ -3,6 +3,17 @@ import { resolve } from "node:path";
 
 const bundles = [
   {
+    "bundle": "styles.css",
+    "modules": [
+      "styles/core/01-foundation.css",
+      "styles/core/02-header-and-hero.css",
+      "styles/core/03-directory-and-stations.css",
+      "styles/core/04-radio-player-and-sidebar.css",
+      "styles/core/05-workshop-and-footer.css",
+      "styles/core/06-responsive-and-accessibility.css"
+    ]
+  },
+  {
     "bundle": "styles-refinements.css",
     "modules": [
       "styles/refinements/01-header-foundation.css",

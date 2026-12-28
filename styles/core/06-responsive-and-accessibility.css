@@ -1,0 +1,153 @@
+@media(max-width:1100px) {
+  .content-grid {
+    grid-template-columns:minmax(0,1fr) 330px;
+    gap:18px
+  }
+.controls {
+    grid-template-columns:1fr 1fr
+  }
+.controls input {
+    grid-column:1/-1
+  }
+.mainnav {
+    display:none
+  }
+}
+@media(max-width:800px) {
+  .content-grid {
+    grid-template-columns:1fr
+  }
+.sidebar {
+    position:static;
+    grid-row:1
+  }
+.radio-card {
+    max-width:none
+  }
+.intro {
+    grid-template-columns:1fr;
+    gap:13px
+  }
+
+
+.workshop {
+    grid-template-columns:1fr
+  }
+.workshop-photo {
+    min-height:210px
+  }
+.workshop-photo:after {
+    background:linear-gradient(0deg,#263a30,transparent 65%)
+  }
+}
+@media(max-width:580px) {
+  .shell {
+    width:calc(100% - 24px)
+  }
+.masthead {
+    height:66px
+  }
+.brand {
+    min-width:0
+  }
+.brand-title {
+    font-size:19px
+  }
+
+.live {
+    display:none
+  }
+.locale button {
+    padding:0;
+    width:31px;
+    height:25px
+  }
+.locale .flag {
+    width:23px;
+    height:15px
+  }
+.hero {
+    height:390px;
+    margin-top:12px
+  }
+.hero:after {
+    background:linear-gradient(90deg,#101b16eF,#15251b70),linear-gradient(0deg,#101b16b8,transparent 60%)
+  }
+.hero h1 {
+    font-size:65px
+  }
+.hero-content {
+    left:20px;
+    right:18px;
+    bottom:30px
+  }
+.hero p {
+    font-size:12px
+  }
+.hero-note {
+    display:none
+  }
+.route-meta {
+    gap:8px;
+    font-size:8px
+  }
+.route-social {
+    display:none
+  }
+.intro {
+    padding:30px 0 20px
+  }
+.stats {
+    grid-template-columns:repeat(2,1fr);
+    margin-bottom:32px
+  }
+.stat {
+    padding:13px;
+    border-bottom:1px solid var(--line)
+  }
+.stat:nth-child(2) {
+    border-right:0
+  }
+.stat strong {
+    font-size:28px
+  }
+.station-grid {
+    grid-template-columns:1fr;
+    max-height:600px
+  }
+.controls {
+    grid-template-columns:1fr 1fr
+  }
+.controls input {
+    grid-column:1/-1
+  }
+.section-head h2 {
+    font-size:30px
+  }
+
+
+.workshop-copy {
+    padding:26px 22px
+  }
+.workshop-copy h2 {
+    font-size:34px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
+
+
+/* Shared keyboard focus treatment; pointer interactions retain their current appearance. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}

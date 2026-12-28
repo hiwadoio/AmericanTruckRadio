@@ -95,3 +95,17 @@ The first extraction is byte-preserving: concatenating each module group reprodu
 
 After editing a module, run `node scripts/build-css.mjs` to regenerate the bundles. CI runs `node scripts/build-css.mjs --check` and fails if any generated bundle is stale, then runs the CSS syntax, duplicate-rule, accessibility, and cache-version checks. Module order is intentional: later modules contain historical overrides of earlier declarations. Do not reorder modules simply to group similarly named selectors; that can change the interface.
 
+
+
+## Core stylesheet modules
+
+The base public stylesheet is now maintained in `styles/core/`:
+
+- `01-foundation.css` — design tokens, reset, document defaults.
+- `02-header-and-hero.css` — site masthead, navigation, locale controls, hero and primary actions.
+- `03-directory-and-stations.css` — intro, statistics, filters, tabs, station grid and station actions.
+- `04-radio-player-and-sidebar.css` — radio deck, transport controls, player state, sidebar and timer.
+- `05-workshop-and-footer.css` — Workshop promotion and footer.
+- `06-responsive-and-accessibility.css` — responsive breakpoints, reduced motion and keyboard focus.
+
+As with the other CSS groups, module concatenation reproduces `styles.css` byte-for-byte. Edit source modules and run `node scripts/build-css.mjs`; CI checks that the checked-in bundle is synchronized.

@@ -1,0 +1,88 @@
+.workshop {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin:55px 0 30px;
+  background:#263a30;
+  color:#f6f0e2;
+  min-height:250px
+}
+.workshop-photo {
+  position:relative;
+  min-height:250px;
+  overflow:hidden
+}
+.workshop-photo img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+.workshop-photo:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent,#263a30)
+}
+.workshop-copy {
+  padding:35px 38px;
+  align-self:center
+}
+.workshop-copy .btn {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(180deg,#ff9a50,#e66f32);
+  border:1px solid #ffb06d;
+  box-shadow:0 4px 0 #9f4724,0 8px 18px #0004;
+  color:#fff;
+  font-weight:900;
+  letter-spacing:.12em;
+  padding:15px 22px;
+  font-size:11px;
+  transition:transform .18s,box-shadow .18s,filter .18s
+}
+.workshop-copy .btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 0 #9f4724,0 12px 22px #0005;
+  filter:brightness(1.06)
+}
+.workshop-copy .eyebrow {
+  color:#e9b56f
+}
+.workshop-copy h2 {
+  font:800 39px/.9 "Oswald","Barlow Condensed",sans-serif;
+  text-transform:uppercase;
+  margin:12px 0
+}
+.workshop-copy p {
+  font-size:11px;
+  color:#c5d0c4;
+  max-width:490px;
+  margin:0 0 19px
+}
+.workshop-note {
+  font:9px "IBM Plex Mono",monospace;
+  color:#a2b2a2;
+  margin-top:13px
+}
+footer {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px 20px;
+  padding:20px 0 30px;
+  border-top:1px solid #b6b3a4;
+  color:#7d867b;
+  font:9px "IBM Plex Mono",monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase
+}
+footer span:last-child {
+  grid-column:1/-1;
+  max-width:900px;
+  line-height:1.6;
+  text-transform:none;
+  letter-spacing:0;
+  font:10px/1.6 "Manrope",sans-serif;
+  color:#858b80
+}
