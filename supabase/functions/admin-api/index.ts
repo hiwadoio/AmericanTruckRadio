@@ -216,7 +216,7 @@ function normalizeTranslations(input: unknown) {
         if (typeof a !== "string" || typeof b !== "string") throw new Error("Структура EN/RU не совпадает: " + keyPath);
         for (const [locale, value] of [["EN", a], ["RU", b]] as const) {
           if (!value.trim() || value.length > 4000) throw new Error("Пустой или слишком длинный перевод: " + locale + " · " + keyPath);
-          if (/<(?!\\/?(?:br|span)>)[^>]*>/i.test(value)) throw new Error("В переводе " + keyPath + " разрешены только теги br и span без атрибутов.");
+          if (/<(?!\/?(?:br|span)>)[^>]*>/i.test(value)) throw new Error("В переводе " + keyPath + " разрешены только теги br и span без атрибутов.");
         }
         if (++count > 2500) throw new Error("Словарь превышает лимит 2500 переводов.");
         return [a, b];
