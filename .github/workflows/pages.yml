@@ -40,6 +40,7 @@ jobs:
           node --check web/admin/admin.js
           node scripts/check-translations.mjs
           node scripts/check-api-contracts.mjs
+          node scripts/check-admin-operations.mjs
           node --check scripts/smoke-test-deployment.mjs
           node scripts/build-css.mjs --check
           node scripts/check-css.mjs
