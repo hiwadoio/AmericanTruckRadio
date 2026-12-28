@@ -308,6 +308,16 @@ if (adminLinks.length !== 1) {
   fail(`${adminPage}: expected exactly one admin.css stylesheet link`);
 }
 
+const adminRules = parseStyleRules(readFileSync(resolve(root, "web/admin/admin.css"), "utf8"));
+const keyboardFocusRule = adminRules.find((rule) => {
+  const selectors = rule.selector.split(",").map((selector) => selector.trim());
+  return selectors.includes("button:focus-visible") && selectors.includes("a:focus-visible")
+    && declarationsIn(rule.body).some(({ property }) => property === "outline");
+});
+if (!keyboardFocusRule) {
+  fail("web/admin/admin.css: buttons and links must retain a visible keyboard focus indicator");
+}
+
 const generator = readFileSync(resolve(root, "cmd/sitegen/main.go"), "utf8");
 for (const asset of [
   "styles.css",

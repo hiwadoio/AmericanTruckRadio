@@ -818,3 +818,10 @@ body { font-size: 15px; line-height: 1.6; }
   border-bottom-color: var(--atr-orange) !important;
   outline-color: #df7540;
 }
+
+/* Keyboard-only focus indicator for admin actions and navigation. */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--atr-orange);
+  outline-offset: 3px;
+}
