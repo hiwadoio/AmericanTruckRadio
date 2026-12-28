@@ -22,7 +22,7 @@ The admin panel loads `web/admin/admin.css` independently. It is not part of the
 
 ## Automated safeguards
 
-`scripts/check-css.mjs` checks balanced CSS syntax, repeated identical declarations inside a single rule, required generated assets, public stylesheet order, shared cache versions, and the admin stylesheet link.
+`scripts/check-css.mjs` checks balanced CSS syntax, repeated identical declarations inside a single rule (including rules nested under media queries), required generated assets, public stylesheet order, shared cache versions, and the admin stylesheet link.
 
 It also enforces a non-increasing `!important` budget based on the current baseline:
 
