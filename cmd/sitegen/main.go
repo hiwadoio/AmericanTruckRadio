@@ -49,7 +49,7 @@ type stationCatalog struct {
 
 type siteContent struct {
 	Version    string          `json:"version"`
-	Coming     json.RawMessage `json:"coming"`
+	Coming     map[string]comingLocale `json:"coming"`
 	Navigation []navigationItem `json:"navigation"`
 	Meta       siteMeta        `json:"meta"`
 }
@@ -62,6 +62,17 @@ type siteMeta struct {
 	Keywords      string `json:"keywords"`
 	OGImage       string `json:"ogImage"`
 	ThemeColor    string `json:"themeColor"`
+}
+
+type comingItem struct {
+	Title  string `json:"title"`
+	Status string `json:"status"`
+}
+
+type comingLocale struct {
+	Tag         string       `json:"tag"`
+	Description string       `json:"description"`
+	Items       []comingItem `json:"items"`
 }
 
 type navigationItem struct {
@@ -77,6 +88,8 @@ type navigationItem struct {
 
 type pageData struct {
 	Title        string
+	Version      string
+	Coming       comingLocale
 	Description  string
 	Keywords     string
 	ThemeColor   string
@@ -150,7 +163,7 @@ func build(source, output string) error {
 		return err
 	}
 
-	if err := renderPages(outputAbs, content.Meta, content.Navigation, len(stations)); err != nil {
+	if err := renderPages(outputAbs, content, len(stations)); err != nil {
 		return err
 	}
 
@@ -276,7 +289,9 @@ func applyMetaDefaults(meta siteMeta) siteMeta {
 	return meta
 }
 
-func renderPages(output string, meta siteMeta, navigation []navigationItem, stationCount int) error {
+func renderPages(output string, content siteContent, stationCount int) error {
+	meta := content.Meta
+	navigation := content.Navigation
 	tmpl, err := templateParse()
 	if err != nil {
 		return err
@@ -284,6 +299,8 @@ func renderPages(output string, meta siteMeta, navigation []navigationItem, stat
 
 	data := pageData{
 		Title:        meta.TitleEN,
+		Version:      content.Version,
+		Coming:       content.Coming["en"],
 		Description:  meta.DescriptionEN,
 		Keywords:     meta.Keywords,
 		ThemeColor:   meta.ThemeColor,
@@ -292,7 +309,7 @@ func renderPages(output string, meta siteMeta, navigation []navigationItem, stat
 		Navigation: navigation,
 	}
 	pages := map[string]pageData{
-		"index.html":    {Title: data.Title, Description: data.Description, Keywords: data.Keywords, ThemeColor: data.ThemeColor, OGImage: data.OGImage, StationCount: stationCount, Navigation: navigation, IsHome: true},
+		"index.html":    {Title: data.Title, Description: data.Description, Keywords: data.Keywords, ThemeColor: data.ThemeColor, OGImage: data.OGImage, StationCount: stationCount, Navigation: navigation, Version: content.Version, Coming: content.Coming["en"], IsHome: true},
 		"help.html":     data,
 		"contacts.html": data,
 	}
