@@ -18,22 +18,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: refs/heads/main
-          fetch-depth: 0
+      - name: Download repository archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p source
+          curl --fail --location --retry 3 \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            --output "${RUNNER_TEMP}/source.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/source.tar.gz" --strip-components=1 -C source
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
-          cache: true
+          go-version-file: source/go.mod
 
       - name: Test Go site builder
+        working-directory: source
         run: go test ./...
 
       - name: Build static site with Go
+        working-directory: source
         run: go run ./cmd/sitegen --source . --output dist
 
       - name: Configure Pages
@@ -42,7 +49,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: source/dist
 
   deploy:
     environment:
