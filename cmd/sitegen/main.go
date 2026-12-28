@@ -1,10 +1,10 @@
 package main
 
 import (
-	"encoding/json"
 	"embed"
-	"html/template"
+	"encoding/json"
 	"flag"
+	"html/template"
 	"fmt"
 	"io"
 	"os"
