@@ -36,6 +36,7 @@ for (const path of ["help/", "contacts/", "admin/"]) {
 if (!byPath.get("help/").body.includes('data-i18n="help.heroTitle"')) throw new Error("Help page translation hooks are missing.");
 if (!byPath.get("contacts/").body.includes('data-site-href="telegram"')) throw new Error("Contacts page editable link hooks are missing.");
 if (!byPath.get("admin/").body.includes('id="pageTranslationsEditor"')) throw new Error("Admin page translation editor is missing.");
+if (!byPath.get("admin/").body.includes("@tabler/core@1.8.6") || !byPath.get("admin/").body.includes("navbar-vertical")) throw new Error("Tabler admin framework or navigation structure is missing.");
 const deployedAdminJS = byPath.get("web/admin/admin.js").body;
 const deployedAdminCSS = byPath.get("web/admin/admin.css").body;
 if (!deployedAdminJS.includes('fetchJSON("./stations.json?health=') || deployedAdminJS.includes('fetchJSON("../stations.json?health=')) throw new Error("Admin health checks do not use the GitHub Pages project base path.");
