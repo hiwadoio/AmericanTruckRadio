@@ -416,7 +416,7 @@ body{background:#f1f3ef;color:#202b25;font:14px/1.55 Manrope,system-ui,sans-seri
  --atr-orange:#e8793d;--atr-orange-dark:#c95f2d;--atr-line:#d8d5c9;--atr-muted:#788176;
  --atr-radius:7px;--atr-shadow:0 2px 5px #18231e08,0 12px 30px #18231e0b;
 }
-*{box-sizing:border-box}
+
 html{background:var(--atr-bg);scroll-behavior:smooth}
 body{min-width:320px;background:var(--atr-bg);color:var(--atr-ink);font:14px/1.6 Manrope,system-ui,sans-serif}
 .shell{width:min(1720px,calc(100% - 64px));margin:0 auto}

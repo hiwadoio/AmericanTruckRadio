@@ -100,7 +100,7 @@
  backface-visibility:visible!important;
  box-shadow:0 12px 28px #0b130f24!important;
 }
-.radio-card:before{pointer-events:none}
+
 @media(max-width:1100px){
  .mainnav{gap:9px!important}
  .masthead{gap:12px!important}
@@ -985,7 +985,7 @@ altcha-widget{
  letter-spacing:.09em!important;text-transform:uppercase!important;
 }
 .mainnav a.nav-workshop .steam-mark{width:19px!important;height:19px!important;flex:0 0 19px!important;color:#294333!important}
-.mainnav a.nav-workshop:after{content:none!important}
+
 .mainnav a.nav-workshop:hover{
  background:linear-gradient(180deg,#d8efca 0%,#b7dda2 100%)!important;
  color:#203a2b!important;border-color:#80ad6d!important;
