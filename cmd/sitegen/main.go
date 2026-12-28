@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"embed"
+	"html/template"
 	"flag"
 	"fmt"
 	"io"
@@ -17,8 +19,10 @@ type station struct {
 	DisplayName string `json:"displayName"`
 }
 
+//go:embed templates/*.html
+var pageTemplates embed.FS
+
 var siteFiles = []string{
-	"index.html",
 	"admin.html",
 	"stations.json",
 	"styles.css",
@@ -26,9 +30,51 @@ var siteFiles = []string{
 	"site-content.js",
 	"site-runtime.js",
 	"favicon.svg",
-	"help.html",
-	"contacts.html",
 	"live_streams.sii",
+}
+
+type pageData struct {
+	Title       string
+	Description string
+}
+
+func renderPages(output string) error {
+	tmpl, err := template.ParseFS(pageTemplates, "templates/*.html")
+	if err != nil {
+		return fmt.Errorf("parse page templates: %w", err)
+	}
+
+	pages := map[string]pageData{
+		"index.html": {
+			Title: "American Truck Radio",
+			Description: "American Truck Radio — internet radio stations for the open roads of American Truck Simulator.",
+		},
+		"help.html": {
+			Title: "Help · American Truck Radio",
+			Description: "American Truck Radio help: installation, station reports, new station requests and playback troubleshooting.",
+		},
+		"contacts.html": {
+			Title: "Contacts · American Truck Radio",
+			Description: "Contact the American Truck Radio project, report an issue or send a message to the team.",
+		},
+	}
+
+	for name, data := range pages {
+		file, err := os.Create(filepath.Join(output, name))
+		if err != nil {
+			return fmt.Errorf("create generated page %s: %w", name, err)
+		}
+		err = tmpl.ExecuteTemplate(file, name, data)
+		closeErr := file.Close()
+		if err != nil {
+			return fmt.Errorf("render page %s: %w", name, err)
+		}
+		if closeErr != nil {
+			return fmt.Errorf("close generated page %s: %w", name, closeErr)
+		}
+	}
+	fmt.Println("Rendered pages with html/template: index.html, help.html, contacts.html")
+	return nil
 }
 
 func main() {
@@ -84,7 +130,11 @@ func build(source, output string) error {
 		}
 	}
 
-	fmt.Printf("Built GitHub Pages site: %d static files -> %s\n", len(siteFiles), outputAbs)
+	if err := renderPages(outputAbs); err != nil {
+		return err
+	}
+
+	fmt.Printf("Built GitHub Pages site: %d copied assets + 3 Go-rendered pages -> %s\\n", len(siteFiles), outputAbs)
 	return nil
 }
 
