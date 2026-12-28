@@ -79,3 +79,4 @@ The admin workspace provides a dedicated `:focus-visible` outline for buttons an
 
 The public bundle provides a shared `:focus-visible` outline for links, buttons, and form controls. The admin bundle provides matching keyboard focus for links, buttons, and its form controls using the admin semantic color token. Pointer-driven styling is unchanged. Both primary bundles must honor `prefers-reduced-motion` by disabling animations and transitions and turning off smooth scrolling. The CSS CI check validates these rules in addition to syntax, duplicate declarations, duplicate rules, generated assets, and cache versions. Help and Contacts inherit the public baseline through the shared stylesheet loaded first.
 
+
