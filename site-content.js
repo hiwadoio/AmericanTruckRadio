@@ -1,6 +1,6 @@
 /* Site-editable content: managed from the American Truck Radio admin panel. */
 window.SITE_CONTENT = {
-  "version": "v1.0.1",
+  "version": "v1.0.0",
   "coming": {
     "en": {
       "tag": "IN THE WORKS",
