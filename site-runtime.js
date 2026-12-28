@@ -2,15 +2,23 @@
 (()=>{
 "use strict";
 const normalizeLanguage=value=>value==="ru"?"ru":"en";
+const resolveTranslation=(key,language)=>{
+ const [namespace,...parts]=String(key||"").split(".");
+ let value=window.ATR_I18N?.[namespace]?.[language];
+ for(const part of parts)value=value?.[part];
+ return value;
+};
 window.ATR_applyTranslations=function(language){
  const lang=normalizeLanguage(language),dictionary=window.ATR_I18N?.[lang]||{};
  document.querySelectorAll("[data-t]").forEach(node=>{const value=dictionary[node.dataset.t];if(value!==undefined)node.textContent=value});
  document.querySelectorAll("[data-thtml]").forEach(node=>{const value=dictionary[node.dataset.thtml];if(value!==undefined)node.innerHTML=value});
  document.querySelectorAll("[data-ph]").forEach(node=>{const value=dictionary[node.dataset.ph];if(value!==undefined)node.placeholder=value});
- document.querySelectorAll("[data-en][data-ru]").forEach(node=>{
-  if(node.hasAttribute("data-nav-label"))return;
-  const value=node.dataset[lang];if(value===undefined)return;
-  if(node.dataset.html==="true")node.innerHTML=value;else node.textContent=value;
+ document.querySelectorAll("[data-i18n]").forEach(node=>{
+  const value=resolveTranslation(node.dataset.i18n,lang);if(value===undefined||value===null)return;
+  if(node.dataset.i18nHtml==="true")node.innerHTML=String(value);else node.textContent=String(value);
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(node=>{
+  const value=resolveTranslation(node.dataset.i18nPlaceholder,lang);if(value!==undefined)node.placeholder=String(value);
  });
  document.querySelectorAll("[data-lang]").forEach(button=>button.classList.toggle("active",button.dataset.lang===lang));
  window.dispatchEvent(new CustomEvent("atr:languagechange",{detail:{language:lang}}));

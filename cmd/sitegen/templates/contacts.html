@@ -19,30 +19,30 @@
 </head><body><div class="shell">{{template "header" .}}
 <main class="info-page">
 <section class="info-hero"><div class="info-kicker">AMERICAN TRUCK RADIO · COMMUNITY</div>
-<h1 data-html="true" data-en="GET IN <span>TOUCH</span>" data-ru="СВЯЗАТЬСЯ С <span>НАМИ</span>">GET IN <span>TOUCH</span></h1>
-<p data-en="Project contacts, useful links and a direct message form for the American Truck Radio administrator." data-ru="Контакты проекта, полезные ссылки и форма прямого сообщения администратору American Truck Radio.">Project contacts, useful links and a direct message form for the American Truck Radio administrator.</p></section>
+<h1 data-i18n-html="true" data-i18n="contacts.heroTitle">GET IN <span>TOUCH</span></h1>
+<p data-i18n="contacts.heroDescription">Project contacts, useful links and a direct message form for the American Truck Radio administrator.</p></section>
 <div class="info-grid">
-<section class="info-card"><div class="info-index">01 / LINKS</div><h2 data-en="Project & community" data-ru="Проект и сообщество">Project & community</h2>
+<section class="info-card"><div class="info-index">01 / LINKS</div><h2 data-i18n="contacts.projectTitle">Project & community</h2>
 <div class="info-contact-list">
-<div class="info-contact"><div><strong>Email</strong><small data-en="Direct email contact" data-ru="Электронная почта">Direct email contact</small></div><a href="mailto:thom.nikolayev@gmail.com">thom.nikolayev@gmail.com</a></div>
-<div class="info-contact"><div><strong>Steam Workshop</strong><small data-en="American Truck Radio mod" data-ru="Мод American Truck Radio">American Truck Radio mod</small></div><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864392832" target="_blank" rel="noopener">OPEN MOD PAGE ↗</a></div>
-<div class="info-contact"><div><strong>GitHub</strong><small data-en="Project source and updates" data-ru="Исходный код и обновления проекта">Project source and updates</small></div><a href="https://github.com/hiwadoio/AmericanTruckRadio" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></div>
-<div class="info-contact"><div><strong>Telegram</strong><small data-en="Administrator contact" data-ru="Связь с администратором">Administrator contact</small></div><span data-en="Telegram link will be added" data-ru="Ссылка на Telegram будет добавлена">Telegram link will be added</span></div>
+<div class="info-contact"><div><strong>Email</strong><small data-i18n="contacts.emailDescription">Direct email contact</small></div><a href="mailto:thom.nikolayev@gmail.com">thom.nikolayev@gmail.com</a></div>
+<div class="info-contact"><div><strong>Steam Workshop</strong><small data-i18n="contacts.modDescription">American Truck Radio mod</small></div><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864392832" target="_blank" rel="noopener">OPEN MOD PAGE ↗</a></div>
+<div class="info-contact"><div><strong>GitHub</strong><small data-i18n="contacts.githubDescription">Project source and updates</small></div><a href="https://github.com/hiwadoio/AmericanTruckRadio" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a></div>
+<div class="info-contact"><div><strong>Telegram</strong><small data-i18n="contacts.telegramDescription">Administrator contact</small></div><span data-i18n="contacts.telegramPlaceholder">Telegram link will be added</span></div>
 </div></section>
-<section class="info-card"><div class="info-index">02 / MESSAGE</div><h2 data-en="Send a message" data-ru="Отправить сообщение">Send a message</h2>
-<p data-en="Fill in the form and your message will be sent to the project administrator." data-ru="Заполни форму — сообщение будет отправлено администратору проекта.">Fill in the form and your message will be sent to the project administrator.</p>
+<section class="info-card"><div class="info-index">02 / MESSAGE</div><h2 data-i18n="contacts.messageTitle">Send a message</h2>
+<p data-i18n="contacts.messageDescription">Fill in the form and your message will be sent to the project administrator.</p>
 <form class="contact-form" id="contactForm">
-<label><span data-en="Your name" data-ru="Ваше имя">Your name</span><input name="name" maxlength="80" required autocomplete="name" placeholder="Name"></label>
+<label><span data-i18n="contacts.nameLabel">Your name</span><input name="name" maxlength="80" required autocomplete="name" placeholder="Name" data-i18n-placeholder="contacts.namePlaceholder"></label>
 <label><span>Email</span><input name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></label>
-<label><span data-en="Subject" data-ru="Тема">Subject</span><input name="subject" maxlength="120" required></label>
-<label><span data-en="Message" data-ru="Сообщение">Message</span><textarea name="message" maxlength="3000" required></textarea></label>
+<label><span data-i18n="contacts.subjectLabel">Subject</span><input name="subject" maxlength="120" required></label>
+<label><span data-i18n="contacts.messageLabel">Message</span><textarea name="message" maxlength="3000" required></textarea></label>
 <div class="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<button class="btn" type="submit" id="contactSubmit" data-en="SEND MESSAGE ↗" data-ru="ОТПРАВИТЬ СООБЩЕНИЕ ↗">SEND MESSAGE ↗</button>
+<button class="btn" type="submit" id="contactSubmit" data-i18n="contacts.sendMessage">SEND MESSAGE ↗</button>
 <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
 </form></section></div>
-<div class="info-callout" data-en="Please do not send passwords, payment details or other sensitive information through this form." data-ru="Не отправляй через эту форму пароли, платёжные данные и другую конфиденциальную информацию.">Please do not send passwords, payment details or other sensitive information through this form.</div>
+<div class="info-callout" data-i18n="contacts.privacyNotice">Please do not send passwords, payment details or other sensitive information through this form.</div>
 {{template "issue-form" .}}
-</main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-en="INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE" data-ru="НЕЗАВИСИМЫЙ ФАНАТСКИЙ ПРОЕКТ · НЕ СВЯЗАН С SCS SOFTWARE ИЛИ VALVE">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
+</main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-i18n="contacts.footerDisclaimer">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
 <script src="./site-content.js"></script>
 <script src="./translations.js"></script>
 <script src="./site-runtime.js"></script>
