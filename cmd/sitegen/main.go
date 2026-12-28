@@ -36,6 +36,7 @@ var siteFiles = []string{
 type pageData struct {
 	Title       string
 	Description string
+	IsHome      bool
 }
 
 func renderPages(output string) error {
@@ -48,6 +49,7 @@ func renderPages(output string) error {
 		"index.html": {
 			Title: "American Truck Radio",
 			Description: "American Truck Radio — internet radio stations for the open roads of American Truck Simulator.",
+			IsHome: true,
 		},
 		"help.html": {
 			Title: "Help · American Truck Radio",
