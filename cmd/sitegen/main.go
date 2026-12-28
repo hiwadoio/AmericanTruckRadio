@@ -28,6 +28,7 @@ var siteFiles = []string{
 	"favicon.svg",
 	"help.html",
 	"contacts.html",
+	"live_streams.sii",
 }
 
 func main() {
