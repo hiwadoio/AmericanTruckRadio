@@ -38,210 +38,54 @@
 .info-footer{border-top:1px solid #aaa997;padding:18px 0 28px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#758075;font:9px "IBM Plex Mono",monospace;letter-spacing:.07em}
 @media(max-width:650px){.info-page{padding:28px 0 45px}.info-hero{margin-top:12px;padding:28px 22px}.info-grid{grid-template-columns:1fr}.info-contact{align-items:flex-start;flex-direction:column;gap:5px}.info-contact a{text-align:left}}
 
-
-/* Help and Contacts use the same compact navigation-button treatment as Stations. */
-.mainnav>a.nav-help,.mainnav>a.nav-contacts{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:31px!important;
- padding:7px 9px!important;border:1px solid transparent!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#68746a!important;
- font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;text-transform:uppercase!important;
- white-space:nowrap!important;text-decoration:none!important;
+/* Shared, accessible header navigation. Keep the Home arrow in markup. */
+.mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts,
+.mainnav>a.nav-request,.mainnav>a.nav-report{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;min-height:31px!important;padding:7px 9px!important;
+ border:1px solid transparent!important;border-radius:5px!important;background:transparent!important;
+ box-shadow:none!important;color:#68746a!important;
+ font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;
+ text-transform:uppercase!important;white-space:nowrap!important;text-decoration:none!important;
 }
-.mainnav>a.nav-help:hover,.mainnav>a.nav-contacts:hover{
- background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;box-shadow:none!important;
+.mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts{gap:6px!important}
+.mainnav>a.nav-home:hover,.mainnav>a.nav-help:hover,.mainnav>a.nav-contacts:hover,
+.mainnav>a.nav-request:hover,.mainnav>a.nav-report:hover{
+ background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;
+ box-shadow:none!important;text-decoration:none!important;
 }
-@media(max-width:1100px){
- .mainnav>a.nav-help,.mainnav>a.nav-contacts{display:inline-flex!important;padding:7px 7px!important;font-size:8px!important}
-}
-@media(max-width:800px){
- .mainnav>a.nav-help,.mainnav>a.nav-contacts{display:inline-flex!important}
-}
-
-
-/* Identical navigation treatment on the homepage, Help and Contacts. */
-.mainnav>a.nav-help,.mainnav>a.nav-contacts{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
- min-height:31px!important;padding:7px 9px!important;border:1px solid transparent!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#68746a!important;
- font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;text-transform:uppercase!important;
- white-space:nowrap!important;text-decoration:none!important;
+.mainnav>a.nav-home:focus-visible,.mainnav>a.nav-help:focus-visible,
+.mainnav>a.nav-contacts:focus-visible,.mainnav>a.nav-request:focus-visible,
+.mainnav>a.nav-report:focus-visible{outline:2px solid #a8b49f!important;outline-offset:2px!important}
+.mainnav>a.nav-home::before,.mainnav>a.nav-home::after,
+.mainnav>a.nav-home:hover::before,.mainnav>a.nav-home:hover::after,
+.mainnav>a.nav-home:focus::before,.mainnav>a.nav-home:focus::after,
+.mainnav>a.nav-request::after,.mainnav>a.nav-report::after{content:none!important;display:none!important}
+.mainnav>a.nav-home>.nav-home-arrow{
+ display:inline-block!important;flex:0 0 auto!important;margin-left:2px!important;padding:0!important;
+ color:inherit!important;font:700 11px/1 "Manrope",sans-serif!important;opacity:.8!important;
+ text-decoration:none!important;border:0!important;background:none!important;
 }
 .mainnav>a.nav-help::after,.mainnav>a.nav-contacts::after{
  content:"↗"!important;position:static!important;display:inline-block!important;width:auto!important;height:auto!important;
- margin-left:1px!important;padding:0!important;background:none!important;transform:none!important;
+ margin-left:1px!important;padding:0!important;border:0!important;background:none!important;transform:none!important;
  color:inherit!important;font:700 11px/1 "Manrope",sans-serif!important;opacity:.8!important;
 }
-.mainnav>a.nav-help:hover,.mainnav>a.nav-contacts:hover{
- background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;box-shadow:none!important;text-decoration:none!important;
+.mainnav>a.nav-workshop .steam-mark,.mainnav>a.nav-workshop::before,.mainnav>a.nav-workshop::after{
+ display:none!important;content:none!important;
 }
-.mainnav>a.nav-help:hover::after,.mainnav>a.nav-contacts:hover::after{transform:none!important;background:none!important}
-.mainnav>a.nav-help:focus-visible,.mainnav>a.nav-contacts:focus-visible{outline:2px solid #a8b49f!important;outline-offset:2px!important}
-/* Support-page navigation anchors match the homepage's Request/Report controls. */
-.mainnav>a.nav-request,.mainnav>a.nav-report{
+.mainnav>a.nav-workshop{background-image:none!important}
+.mainnav>button{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-height:31px!important;padding:7px 9px!important;border:1px solid transparent!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#68746a!important;
- font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;text-transform:uppercase!important;
- white-space:nowrap!important;text-decoration:none!important;
+ box-sizing:border-box!important;min-height:31px!important;line-height:1.2!important;
+ vertical-align:middle!important;margin:0!important;
 }
-.mainnav>a.nav-request:hover,.mainnav>a.nav-report:hover{
- background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;box-shadow:none!important;text-decoration:none!important;
-}
-.mainnav>a.nav-request::after,.mainnav>a.nav-report::after{content:none!important;display:none!important}
 @media(max-width:1100px){
- .mainnav>a.nav-help,.mainnav>a.nav-contacts,.mainnav>a.nav-request,.mainnav>a.nav-report{display:inline-flex!important;padding:7px 7px!important;font-size:8px!important}
+ .mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts,
+ .mainnav>a.nav-request,.mainnav>a.nav-report{
+  display:inline-flex!important;padding:7px 7px!important;font-size:8px!important;
+ }
 }
 @media(max-width:800px){
- .mainnav>a.nav-help,.mainnav>a.nav-contacts{display:inline-flex!important}
-}
-
-
-/* Header navigation: Home label and a text-only Workshop control on every page. */
-.mainnav>a.nav-workshop .steam-mark,
-.mainnav>a.nav-workshop::before,
-.mainnav>a.nav-workshop::after{
- display:none!important;
- content:none!important;
-}
-.mainnav>a.nav-workshop{
- background-image:none!important;
-}
-
-
-/* The Home link on support pages is a plain navigation link, not an animated tab. */
-.mainnav>a.nav-home,
-.mainnav>a.nav-home:hover,
-.mainnav>a.nav-home:focus{
- text-decoration:none!important;
-}
-.mainnav>a.nav-home::after,
-.mainnav>a.nav-home:hover::after{
- content:none!important;
- display:none!important;
- transform:none!important;
-}
-
-
-/* Normalize header control boxes so Home sits on the same vertical center as every other item. */
-.mainnav>a:not(.nav-workshop),
-.mainnav>button{
- display:inline-flex!important;
- align-items:center!important;
- justify-content:center!important;
- box-sizing:border-box!important;
- min-height:31px!important;
- line-height:1.2!important;
- vertical-align:middle!important;
-}
-.mainnav>a:not(.nav-workshop){padding-top:7px!important;padding-bottom:7px!important}
-.mainnav>button{margin:0!important}
-
-
-/* Home uses the same type scale, spacing and arrow treatment as Help and Contacts. */
-.mainnav>a.nav-home{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
- min-height:31px!important;padding:7px 9px!important;border:1px solid transparent!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#68746a!important;
- font:650 10px/1.2 "Manrope",sans-serif!important;letter-spacing:.055em!important;text-transform:uppercase!important;
- white-space:nowrap!important;text-decoration:none!important;
-}
-.mainnav>a.nav-home::after{
- content:"↗"!important;position:static!important;display:inline-block!important;width:auto!important;height:auto!important;
- margin-left:1px!important;padding:0!important;background:none!important;transform:none!important;
- color:inherit!important;font:700 11px/1 "Manrope",sans-serif!important;opacity:.8!important;
-}
-.mainnav>a.nav-home:hover{
- background:#e8e3d7!important;border-color:#ddd7c9!important;color:#263b30!important;box-shadow:none!important;text-decoration:none!important;
-}
-.mainnav>a.nav-home:focus-visible{outline:2px solid #a8b49f!important;outline-offset:2px!important}
-@media(max-width:1100px){.mainnav>a.nav-home{display:inline-flex!important;padding:7px 7px!important;font-size:8px!important}}
-
-
-/* Keep the Home navigation arrow stable and independent from hover underlines. */
-.mainnav>a.nav-home,
-.mainnav>a.nav-home:hover,
-.mainnav>a.nav-home:focus{
- text-decoration:none!important;
-}
-.mainnav>a.nav-home::before{content:none!important;display:none!important}
-.mainnav>a.nav-home::after,
-.mainnav>a.nav-home:hover::after,
-.mainnav>a.nav-home:focus::after{
- content:"↗"!important;
- position:static!important;
- display:inline-block!important;
- width:auto!important;height:auto!important;
- margin:0 0 0 2px!important;padding:0!important;
- border:0!important;
- background:none!important;
- transform:none!important;
- transform-origin:center!important;
- color:inherit!important;
- font:700 11px/1 "Manrope",sans-serif!important;
- opacity:.8!important;
- transition:none!important;
-}
-
-
-/* Home arrow is real markup, not a pseudo-element, so language updates cannot remove it. */
-.mainnav>a.nav-home::before,
-.mainnav>a.nav-home::after,
-.mainnav>a.nav-home:hover::before,
-.mainnav>a.nav-home:hover::after,
-.mainnav>a.nav-home:focus::before,
-.mainnav>a.nav-home:focus::after{
- content:none!important;display:none!important;
-}
-.mainnav>a.nav-home .nav-home-arrow{
- display:inline-block!important;
- flex:0 0 auto!important;
- margin-left:2px!important;
- color:inherit!important;
- font:700 11px/1 "Manrope",sans-serif!important;
- opacity:.8!important;
- text-decoration:none!important;
- transform:none!important;
-}
-.mainnav>a.nav-home:hover .nav-home-arrow,
-.mainnav>a.nav-home:focus .nav-home-arrow{
- display:inline-block!important;
- opacity:.8!important;
-}
-
-
-/* Final override: Home is a plain link with a permanent markup arrow. */
-.mainnav > a.nav-home,
-.mainnav > a.nav-home:hover,
-.mainnav > a.nav-home:focus,
-.mainnav > a.nav-home:visited,
-.mainnav > a.nav-home > span,
-.mainnav > a.nav-home > span:hover {
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  border-bottom: 0 !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-.mainnav > a.nav-home::before,
-.mainnav > a.nav-home::after,
-.mainnav > a.nav-home:hover::before,
-.mainnav > a.nav-home:hover::after,
-.mainnav > a.nav-home:focus::before,
-.mainnav > a.nav-home:focus::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  border: 0 !important;
-}
-.mainnav > a.nav-home > .nav-home-arrow {
-  display: inline-block !important;
-  flex: 0 0 auto !important;
-  margin: 0 0 0 2px !important;
-  padding: 0 !important;
-  color: inherit !important;
-  font: 700 11px/1 "Manrope", sans-serif !important;
-  opacity: .8 !important;
-  text-decoration: none !important;
-  border: 0 !important;
-  background: none !important;
+ .mainnav>a.nav-home,.mainnav>a.nav-help,.mainnav>a.nav-contacts{display:inline-flex!important}
 }
