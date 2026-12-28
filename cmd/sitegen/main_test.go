@@ -160,7 +160,7 @@ func TestBuildRejectsStationsJSONThatDiffersFromSII(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(source, "stations.json"), stations, 0o644)
 	sii := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 1\n stream_data[0]: \"https://radio.example/other|Radio [USA]|Rock|EN|128|0\"\n}\n}"
 	_ = os.WriteFile(filepath.Join(source, "live_streams.sii"), []byte(sii), 0o644)
-	content := []byte("{\\"version\\":\\"v1.0.0\\",\\"meta\\":{\\"titleEn\\":\\"Test\\",\\"descriptionEn\\":\\"Test\\"}}")
+content := []byte("{\"version\":\"v1.0.0\",\"meta\":{\"titleEn\":\"Test\",\"descriptionEn\":\"Test\"}}")
 	_ = os.WriteFile(filepath.Join(source, "site-content.json"), content, 0o644)
 	if err := build(source, output); err == nil || !strings.Contains(err.Error(), "does not match live_streams.sii") {
 		t.Fatalf("expected source-of-truth mismatch error, got %v", err)
