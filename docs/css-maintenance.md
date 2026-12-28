@@ -94,3 +94,4 @@ The large refinement, information-page, and admin stylesheets are maintained as 
 The first extraction is byte-preserving: concatenating each module group reproduces its existing CSS bundle exactly. Selector specificity, declaration order, media-query order, and the resulting cascade are therefore unchanged. The generated bundles remain the assets linked by the pages and copied by the Go site generator.
 
 After editing a module, run `node scripts/build-css.mjs` to regenerate the bundles. CI runs `node scripts/build-css.mjs --check` and fails if any generated bundle is stale, then runs the CSS syntax, duplicate-rule, accessibility, and cache-version checks. Module order is intentional: later modules contain historical overrides of earlier declarations. Do not reorder modules simply to group similarly named selectors; that can change the interface.
+
