@@ -253,7 +253,7 @@ func loadSiteContent(path string) (siteContent, error) {
 // validateSiteContent rejects incomplete or unsafe editable content before publication.
 func validateSiteContent(content *siteContent) error {
 	content.Version = strings.TrimSpace(content.Version)
-	if !versionPattern.MatchString(content.Version) || len(content.Version) > 32 { return fmt.Errorf("site-content.json must define a semantic mod version (for example v1.0.0, max 32 characters)") }
+	if !versionPattern.MatchString(content.Version) || len(content.Version) > 32 { return fmt.Errorf("site-content.json must define a semantic version for the mod (for example v1.0.0, max 32 characters)") }
 	if len(content.Navigation) == 0 || len(content.Navigation) > 20 { return fmt.Errorf("site-content.json must define between 1 and 20 navigation items") }
 	seenIDs := make(map[string]struct{}, len(content.Navigation))
 	for i := range content.Navigation {
