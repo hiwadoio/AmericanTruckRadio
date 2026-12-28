@@ -41,7 +41,7 @@ function renderServices(root,services){
  if(!root)return;
  root.replaceChildren();
  if(!services?.length){root.textContent="Нет данных о сервисах.";return}
- services.forEach(service=>root.append(serviceNode(service)));
+ services.forEach(service=>{const node=serviceNode(service);if(root.id==="healthGrid"){node.classList.remove("list-group-item");node.classList.add("col-12","col-lg-6","card","card-body")}root.append(node)});
 }
 function renderActivityPreview(logs){
  const root=$("overviewActivity");if(!root)return;
