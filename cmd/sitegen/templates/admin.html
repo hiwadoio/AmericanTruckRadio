@@ -41,6 +41,7 @@
 <button class="tab" data-tab="password"><span class="tab-icon">⚿</span><span>Security</span></button>
 <div class="nav-foot"><span class="nav-dot"></span><span>CONTROL ROOM · ATR</span></div>
 </nav>
+<div class="global-savebar"><div><span class="savebar-mark"></span><div><b>Публикация изменений</b><small id="globalSaveHint">Общее сохранение объединяет Site content и Radio stations в один Git-коммит.</small></div></div><div class="global-save-actions"><span id="globalSaveMessage" class="message" aria-live="polite"></span><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES ↗</button></div></div>
 <section class="section overview-section" id="overviewSection">
  <div class="section-kicker">CONTROL ROOM / OVERVIEW</div>
  <div class="section-title-row"><div><h2>Operations overview</h2><p class="sub">Состояние проекта, публикации и последние действия.</p></div><button id="overviewRefresh" class="btn ghost" type="button">↻ REFRESH</button></div>
@@ -102,7 +103,7 @@
   </div></article>
  </div>
  <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
- <div class="content-savebar"><div><span class="savebar-mark"></span><div><b>Изменения контента</b><small>Сохранение публикует данные одним Git-коммитом.</small></div></div><div class="row"><span id="contentMessage" class="message" aria-live="polite"></span><button id="saveContent" class="btn" type="button">Сохранить Site content ↗</button></div></div>
+ <div class="content-savebar"><div><span class="savebar-mark"></span><div><b>Site content</b><small>Сохраняются только тексты, меню и SEO. Радиостанции не затрагиваются.</small></div></div><div class="row"><span id="contentMessage" class="message" aria-live="polite"></span><button id="saveContent" class="btn" type="button">SAVE SITE CONTENT ↗</button></div></div>
 </section>
 <section class="section hidden" id="stationsSection">
 <h2>Радиостанции</h2>
@@ -130,9 +131,10 @@
   <div class="row"><button class="btn" type="submit">SAVE STATION</button><span id="stationFormMessage" class="message"></span></div>
  </form>
 </div>
-<div class="row" style="margin-top:18px"><button id="saveAll" class="btn" type="button">SAVE ALL CHANGES</button><span id="editorMessage" class="message" aria-live="polite"></span></div>
+<div class="station-savebar"><div><b>Radio stations</b><small>Сохраняются только live_streams.sii и stations.json.</small></div><div class="row"><span id="stationSaveMessage" class="message" aria-live="polite"></span><button id="saveStations" class="btn" type="button">SAVE RADIO STATIONS ↗</button></div></div>
+<p id="editorMessage" class="message" aria-live="polite"></p>
 </section>
-<section class="section hidden" id="auditSection"><h2>Журнал действий</h2><p class="sub">Последние 100 операций администраторов.</p><div id="auditList" class="audit-list"></div><button id="reloadAudit" class="btn ghost" type="button">REFRESH LOG</button></section>
+<section class="section hidden" id="auditSection"><div class="section-kicker">SECURITY / ACTIVITY</div><div class="section-title-row"><div><h2>Журнал действий</h2><p class="sub">Подробная история публикаций, изменений и ошибок администрирования.</p></div><button id="reloadAudit" class="btn ghost" type="button">↻ REFRESH LOG</button></div><div class="audit-toolbar"><input id="auditSearch" type="search" placeholder="Поиск по автору, станции, коммиту, деталям…" aria-label="Поиск по журналу"><select id="auditFilter" aria-label="Фильтр действий"><option value="">Все события</option><option value="site_content_saved">Site content</option><option value="radio_stations_saved">Radio stations</option><option value="site_and_stations_saved">Общее сохранение</option><option value="save_failed">Ошибки сохранения</option><option value="admin_">Управление администраторами</option><option value="password_changed">Пароли</option></select><span id="auditStats" class="muted-mono"></span></div><div id="auditList" class="audit-list"></div></section>
 
 </main><div class="footer">AMERICAN TRUCK RADIO · PRIVATE ADMIN AREA</div></div>
 <script src="./web/admin/admin.js" defer></script>
