@@ -245,6 +245,32 @@ func TestLoadSiteContentRejectsInvalidVersionAndSEO(t *testing.T) {
 	}
 }
 
+func TestInfoPagesUseSharedTranslationCatalog(t *testing.T) {
+	for _, name := range []string{"help.html", "contacts.html"} {
+		data, err := pageTemplates.ReadFile("templates/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		html := string(data)
+		if !strings.Contains(html, `data-i18n="`) || !strings.Contains(html, `src="./translations.js"`) {
+			t.Errorf("%s must use the shared translation catalog", name)
+		}
+		if strings.Contains(html, "data-en=") || strings.Contains(html, "data-ru=") {
+			t.Errorf("%s must not keep inline translation dictionaries", name)
+		}
+	}
+	partial, err := pageTemplates.ReadFile("templates/issue-form.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(partial), `data-i18n="issueForm.`) {
+		t.Fatal("issue form fields must use shared translation keys")
+	}
+	if !strings.Contains(strings.Join(siteFiles, "\n"), "translations.js") {
+		t.Fatal("translations.js must be copied into the generated site")
+	}
+}
+
 func TestIssueFormUsesSharedBrowserScript(t *testing.T) {
 	partial, err := pageTemplates.ReadFile("templates/issue-form.html")
 	if err != nil {

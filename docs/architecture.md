@@ -38,3 +38,13 @@ The Pages workflow checks browser JavaScript syntax, type-checks all Edge Functi
 - The public stylesheet has accumulated a large override cascade and excessive `!important` usage. Consolidate it incrementally with browser visual regression checks; do not delete override blocks blindly.
 - Main-page and information-page translations still use different source formats (`app.js` dictionaries vs. `data-en/data-ru`). The issue-form controller is shared now, but a future migration to one locale catalog would simplify translation maintenance.
 - Historical Supabase migration SQL predates repository tracking; see `supabase/migrations/README.md`.
+
+
+## Front-end styling and localization
+
+- `styles.css` contains the base site rules.
+- `styles-refinements.css` contains the ordered visual refinements for the shared shell, directory, player and forms.
+- `styles-pages.css` contains Help/Contacts layout and navigation rules.
+- Templates load these stylesheets in that order to preserve the existing cascade.
+- `translations.js` is the shared EN/RU dictionary for the homepage, Help, Contacts and forms. The homepage uses `data-t`, `data-thtml`, and `data-ph`; static page and form copy uses namespaced `data-i18n` and `data-i18n-placeholder` keys.
+- `site-runtime.js` applies translations and editable SEO metadata. Editable navigation labels and SEO metadata remain in `site-content.json` because they are managed by the admin editor.
