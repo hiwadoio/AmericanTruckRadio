@@ -303,7 +303,7 @@ $("validateCatalog").addEventListener("click",async()=>{
   heading.textContent=result.valid?"Проверка пройдена · "+result.station_count+" станций":"Найдены ошибки · "+result.errors.length;
   root.append(heading);
   const renderList=(title,items)=>{if(!items?.length)return;const label=document.createElement("div");label.textContent=title;label.style.marginTop="8px";root.append(label);const list=document.createElement("ul");list.style.margin="4px 0 0 18px";items.forEach(value=>{const li=document.createElement("li");li.textContent=value;list.append(li)});root.append(list)};
-  renderList("Ошибки:",result.errors);renderList("Предупреждения:",result.warnings);
+  renderList("Предупреждения:",result.warnings);renderList("Ошибки:",result.errors);
   root.classList.toggle("ok",result.valid);
   if(result.valid&&typeof result.normalized_sii==="string"&&result.normalized_sii!==$("stationsSource").value){
    $("stationsSource").value=result.normalized_sii;stationRows=parseStations(result.normalized_sii);renderStationFilters();updateDirty();
