@@ -46,7 +46,7 @@ window.SITE_CONTENT = {
       "ru": "Главная",
       "href": "./index.html#directory",
       "kind": "link",
-      "style": "",
+      "style": "nav-request",
       "visible": true,
       "external": false
     },
