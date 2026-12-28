@@ -15,6 +15,12 @@ const expectedPublicStyles = [
 const adminPage = "cmd/sitegen/templates/admin.html";
 const errors = [];
 const summaries = [];
+const importantBudget = {
+  "styles.css": 4,
+  "styles-refinements.css": 1406,
+  "styles-pages.css": 69,
+  "web/admin/admin.css": 33,
+};
 
 function fail(message) {
   errors.push(message);
@@ -76,11 +82,11 @@ function validateCSS(path) {
     fail(`${path}: unclosed "${opening.char}" at offset ${opening.index}`);
   }
   if (!source.trim()) fail(`${path}: stylesheet is empty`);
-  summaries.push({
-    path,
-    bytes: Buffer.byteLength(source),
-    important: (source.match(/!important\b/gi) || []).length,
-  });
+  const important = (source.match(/!important\\b/gi) || []).length;
+  if (important > importantBudget[path]) {
+    fail(`${path}: !important count increased from baseline ${importantBudget[path]} to ${important}`);
+  }
+  summaries.push({ path, bytes: Buffer.byteLength(source), important });
 }
 
 function stylesheetLinks(html) {
