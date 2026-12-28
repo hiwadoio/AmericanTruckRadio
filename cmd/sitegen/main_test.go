@@ -53,6 +53,9 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if !strings.Contains(string(index), `class="nav-home " href="./index.html"`) {
+		t.Error("Go-rendered Home link lost its navigation class")
+	}
 	if !strings.Contains(string(index), `data-nav-label data-en="Home" data-ru="Главная"`) {
 		t.Error("index.html does not render editable navigation from site-content.json")
 	}
