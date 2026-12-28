@@ -427,6 +427,9 @@ func renderPages(output string, content siteContent, stationCount int) error {
  if err != nil { return err }
  const baseURL = "https://hiwadoio.github.io/AmericanTruckRadio"
  makeData := func(meta siteMeta, canonical string) pageData {
+  if meta.OGImage == "" {
+   meta.OGImage = content.Meta.OGImage
+  }
   return pageData{Title:meta.TitleEN,CanonicalURL:baseURL+canonical,Version:content.Version,Coming:content.Coming["en"],Description:meta.DescriptionEN,Keywords:meta.Keywords,ThemeColor:content.Meta.ThemeColor,OGImage:meta.OGImage,StationCount:stationCount,Navigation:navigation}
  }
  homeData := makeData(content.Meta,"/")
