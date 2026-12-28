@@ -64,7 +64,18 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	if !strings.Contains(string(browserContent), "window.SITE_CONTENT =") || !strings.Contains(string(browserContent), "Test ATR") {
 		t.Error("site-content.js was not generated from site-content.json")
 	}
-	for _, name := range []string{"admin.html", "live_streams.sii", "stations.json", "site-content.json", "site-content.js"} {
+	catalogBytes, err := os.ReadFile(filepath.Join(output, "station-catalog.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var catalog stationCatalog
+	if err := json.Unmarshal(catalogBytes, &catalog); err != nil {
+		t.Fatalf("station-catalog.json is invalid: %v", err)
+	}
+	if catalog.StationCount != 1 || catalog.CountryCount != 1 || len(catalog.Genres) != 0 {
+		t.Fatalf("unexpected generated catalog metadata: %#v", catalog)
+	}
+	for _, name := range []string{"admin.html", "live_streams.sii", "stations.json", "site-content.json", "site-content.js", "station-catalog.json"} {
 		if _, err := os.Stat(filepath.Join(output, name)); err != nil {
 			t.Errorf("%s was not copied: %v", name, err)
 		}
