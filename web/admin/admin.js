@@ -100,21 +100,70 @@ function setContentPanel(name){document.querySelectorAll("[data-content-panel]")
 document.querySelectorAll("[data-content-panel]").forEach(b=>b.addEventListener("click",()=>setContentPanel(b.dataset.contentPanel)));
 
 let translationState=JSON.parse(JSON.stringify(window.ATR_I18N||{}));
-function translationLeaves(node,path=[],out=[]){for(const [key,value] of Object.entries(node||{})){if(typeof value==="string")out.push({path:[...path,key],key:[...path,key].join(".")});else if(value&&typeof value==="object"&&!Array.isArray(value))translationLeaves(value,[...path,key],out)}return out}
+const editableTranslationNamespaces=["issueModal","issueForm","contactForm"];
 function getNested(root,path){return path.reduce((value,key)=>value?.[key],root)}
 function setNested(root,path,value){let node=root;for(const key of path.slice(0,-1))node=node[key];node[path.at(-1)]=value}
+function collectTranslationPairs(left,right,leftPath,rightPath,label,out=[]){
+ const keys=[...new Set([...Object.keys(left||{}),...Object.keys(right||{})])].sort();
+ for(const key of keys){const a=left?.[key],b=right?.[key],lp=[...leftPath,key],rp=[...rightPath,key];
+  if(typeof a==="string"||typeof b==="string")out.push({leftPath:lp,rightPath:rp,key:label+"."+[...leftPath.slice(1),key].join("."),en:a,ru:b});
+  else if((a&&typeof a==="object"&&!Array.isArray(a))||(b&&typeof b==="object"&&!Array.isArray(b)))collectTranslationPairs(a||{},b||{},lp,rp,label,out);
+ }
+ return out;
+}
+function translationEntries(){
+ const entries=collectTranslationPairs(translationState.en,translationState.ru,["en"],["ru"],"common");
+ for(const namespace of editableTranslationNamespaces){
+  const section=translationState[namespace]||{};
+  entries.push(...collectTranslationPairs(section.en,section.ru,[namespace,"en"],[namespace,"ru"],namespace));
+ }
+ return entries;
+}
+function translationIssue(item){
+ if(typeof item.en!=="string"||!item.en.trim()||typeof item.ru!=="string"||!item.ru.trim())return "missing";
+ const tokens=value=>[...value.matchAll(/\{[A-Za-z][A-Za-z0-9_]*\}/g)].map(match=>match[0]).sort().join("|");
+ const tags=value=>[...value.matchAll(/<\/?([A-Za-z][A-Za-z0-9]*)\b[^>]*>/g)].map(match=>match[0].replace(/\s+/g," ").toLowerCase()).join("|");
+ return tokens(item.en)===tokens(item.ru)&&tags(item.en)===tags(item.ru)?"complete":"review";
+}
 function syncTranslationJson(){$("translationContent").value=JSON.stringify(translationState)}
 function renderTranslationEditor(){
- const root=$("translationEditor"),query=$("translationSearch").value.trim().toLowerCase();root.replaceChildren();
- const entries=translationLeaves(translationState.en),groups=new Map();
- for(const entry of entries){if(["help","contacts"].includes(entry.path[0]))continue;const en=getNested(translationState.en,entry.path),ru=getNested(translationState.ru,entry.path);if(query&&!(entry.key+" "+en+" "+ru).toLowerCase().includes(query))continue;const group=entry.path[0];if(!groups.has(group))groups.set(group,[]);groups.get(group).push({...entry,en,ru})}
- let count=0;for(const [namespace,items] of groups){const section=document.createElement("section");section.className="translation-group";const heading=document.createElement("h4");heading.textContent=namespace+" · "+items.length+" keys";section.append(heading);
-  for(const item of items){count++;const row=document.createElement("div");row.className="translation-row";const key=document.createElement("div");key.className="translation-key";key.textContent=item.key;row.append(key);
-   for(const locale of ["en","ru"]){const area=document.createElement("textarea");area.value=item[locale]||"";area.maxLength=4000;area.setAttribute("aria-label",locale.toUpperCase()+" "+item.key);area.addEventListener("input",()=>{setNested(translationState[locale],item.path,area.value);syncTranslationJson();updateDirty()});row.append(area)}
-   section.append(row)}root.append(section)}
- $("translationStats").textContent=count+" / "+entries.length+" KEYS";if(!count){const empty=document.createElement("div");empty.className="translation-empty";empty.textContent="Ничего не найдено.";root.append(empty)}
+ const root=$("translationEditor"),query=$("translationSearch").value.trim().toLowerCase(),filter=$("translationFilter").value;
+ root.replaceChildren();const entries=translationEntries(),groups=new Map();let complete=0,missing=0,review=0;
+ for(const item of entries){const issue=translationIssue(item);if(issue==="complete")complete++;else if(issue==="missing")missing++;else review++;
+  if(filter!=="all"&&filter!==issue)continue;
+  if(query&&!(item.key+" "+(item.en||"")+" "+(item.ru||"")).toLowerCase().includes(query))continue;
+  const group=item.key.split(".")[0];if(!groups.has(group))groups.set(group,[]);groups.get(group).push({...item,issue});
+ }
+ for(const [namespace,items] of groups){const section=document.createElement("section");section.className="translation-group";const heading=document.createElement("h4");heading.textContent=namespace+" · "+items.length+" keys";section.append(heading);
+  for(const item of items){const row=document.createElement("div");row.className="translation-row";row.dataset.translationStatus=item.issue;
+   const key=document.createElement("div");key.className="translation-key";key.textContent=item.key;const status=document.createElement("span");status.className="translation-status "+item.issue;status.textContent=item.issue==="complete"?"OK":item.issue==="missing"?"MISSING":"CHECK";key.append(document.createElement("br"),status);row.append(key);
+   const fields=document.createElement("div");fields.className="translation-fields";
+   for(const [locale,path] of [["EN",item.leftPath],["RU",item.rightPath]]){const label=document.createElement("label");label.className="translation-locale";label.textContent=locale;const area=document.createElement("textarea");area.value=locale==="EN"?(item.en||""):(item.ru||"");area.maxLength=4000;area.setAttribute("aria-label",locale+" "+item.key);area.addEventListener("input",()=>{setNested(translationState, path, area.value);syncTranslationJson();updateDirty();const preview=row.querySelector("[data-translation-preview='"+locale.toLowerCase()+"']");if(preview)preview.textContent=area.value;status.textContent=translationIssue({...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)})==="complete"?"OK":"CHECK"});label.append(area);fields.append(label)}
+   row.append(fields);const preview=document.createElement("div");preview.className="translation-preview";const previewTitle=document.createElement("span");previewTitle.textContent="TEXT PREVIEW";const previewText=document.createElement("p");previewText.textContent=item.en||item.ru||"—";preview.append(previewTitle,previewText);row.append(preview);root.append(section);section.append(row);
+  }
+ }
+ $("translationStats").textContent=complete+" / "+entries.length+" COMPLETE · "+missing+" MISSING · "+review+" CHECK";
+ if(!root.children.length){const empty=document.createElement("div");empty.className="translation-empty";empty.textContent="По выбранному фильтру ничего не найдено.";root.append(empty)}
+}
+function exportTranslations(){const blob=new Blob([JSON.stringify(translationState,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="american-truck-radio-translations.json";link.click();URL.revokeObjectURL(url)}
+function validateImportedTranslations(value){
+ if(!value||typeof value!=="object"||!value.en||!value.ru)throw new Error("Файл не похож на словарь ATR.");
+ const merged={...translationState,en:value.en,ru:value.ru};
+ for(const namespace of editableTranslationNamespaces){if(!value[namespace])throw new Error("В файле отсутствует раздел "+namespace);merged[namespace]=value[namespace]}
+ const count=translationEntriesFrom(merged);if(!count.length)throw new Error("В словаре нет переводов.");
+ for(const item of count)if(translationIssue(item)!=="complete")throw new Error("Найдены пустые или несогласованные переводы: "+item.key);
+ return merged;
+}
+function translationEntriesFrom(state){
+ const out=collectTranslationPairs(state.en,state.ru,["en"],["ru"],"common");
+ for(const namespace of editableTranslationNamespaces)out.push(...collectTranslationPairs(state[namespace]?.en,state[namespace]?.ru,[namespace,"en"],[namespace,"ru"],namespace));
+ return out;
 }
 $("translationSearch").addEventListener("input",renderTranslationEditor);
+$("translationFilter").addEventListener("change",renderTranslationEditor);
+$("translationExport").addEventListener("click",exportTranslations);
+$("translationImportButton").addEventListener("click",()=>$("translationImport").click());
+$("translationImport").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;try{if(file.size>1024*1024)throw new Error("Файл превышает 1 МБ.");const imported=JSON.parse(await file.text());translationState=validateImportedTranslations(imported);syncTranslationJson();renderTranslationEditor();updateDirty();message("translationMessage","Словарь импортирован. Проверь изменения и нажми SAVE ALL CHANGES.",true)}catch(error){message("translationMessage",error.message)}finally{event.target.value=""}});
 syncTranslationJson();
 const pageTranslationLabels={
  help:{heroTitle:"Заголовок страницы",heroDescription:"Описание страницы",aboutTitle:"Заголовок «О моде»",aboutDescription:"Описание мода",aboutOpenMod:"Кнопка Steam Workshop",aboutOpenRadio:"Кнопка перехода к радио",installationTitle:"Заголовок «Установка»",installationStep1:"Шаг установки 1",installationStep2:"Шаг установки 2",installationStep3:"Шаг установки 3",installationNote:"Примечание по установке",reportTitle:"Заголовок «Сообщить о проблеме»",reportDescription:"Инструкция по сообщению о проблеме",reportStations:"Кнопка каталога станций",requestTitle:"Заголовок «Предложить станцию»",requestDescription:"Инструкция по добавлению станции",requestNote:"Примечание по заявкам",troubleshootingTitle:"Заголовок «Решение проблем»",troubleshootingStep1:"Совет 1",troubleshootingStep2:"Совет 2",troubleshootingStep3:"Совет 3",troubleshootingStep4:"Совет 4",contactTitle:"Заголовок блока контактов",contactDescription:"Описание блока контактов",contactButton:"Кнопка контактов",footerDisclaimer:"Текст в подвале"},
@@ -344,7 +393,7 @@ async function publishEditor(mode){
  message(messageId,mode==="all"?"Публикую оба раздела…":mode==="stations"?"Сохраняю каталог радиостанций…":"Сохраняю Site content…");button.disabled=true;
  try{if(!editorHead)throw new Error("Не удалось определить версию GitHub. Перезагрузи редактор.");let payload={},action="";if(mode==="all"){payload={live_streams_sii:$("stationsSource").value,site_content:JSON.parse($("siteContent").value),translations:JSON.parse($("translationContent").value),expected_head:editorHead};action="editor_save"}else if(mode==="stations"){payload={live_streams_sii:$("stationsSource").value,expected_head:editorHead};action="editor_save_stations"}else{payload={site_content:JSON.parse($("siteContent").value),expected_head:editorHead};action="editor_save_content"}
  const result=await call(action,payload);if(result.head)editorHead=result.head;if(typeof result.normalized_sii==="string"){$("stationsSource").value=result.normalized_sii;stationRows=parseStations(result.normalized_sii);renderStationFilters();serverSnapshot.sii=$("stationsSource").value}
- if(mode==="all")serverSnapshot=currentEditorState();else if(mode==="content"){serverSnapshot.site=$("siteContent").value;serverSnapshot.translations=$("translationContent").value;}
+ if(mode==="all")serverSnapshot=currentEditorState();else if(mode==="content")serverSnapshot.site=$("siteContent").value;
  if(!editorDirty())clearDraft();else saveDraftSoon();updateDirty();const commit=String(result.commit||"").slice(0,8);
  const resultText=result.no_changes?"Изменений нет — опубликованные данные уже актуальны.":mode==="all"?"Оба раздела опубликованы одним коммитом "+commit+".":mode==="stations"?"Каталог опубликован · "+result.station_count+" станций · коммит "+commit+".":"Site content опубликован · коммит "+commit+".";
  message(messageId,resultText,true);if(mode==="all")message("editorMessage",resultText,true);if(!$("auditSection").classList.contains("hidden"))loadAudit();

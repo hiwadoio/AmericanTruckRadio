@@ -200,34 +200,54 @@ function normalizeSiteContent(input: unknown) {
 
 function normalizeTranslations(input: unknown) {
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Не передан словарь переводов.");
-  const source=input as Record<string,unknown>, en=source.en, ru=source.ru;
-  if(!en||!ru||typeof en!=="object"||typeof ru!=="object"||Array.isArray(en)||Array.isArray(ru))throw new Error("Словарь должен содержать разделы EN и RU.");
-  let count=0;
-  const walk=(a:unknown,b:unknown,path:string):unknown=>{
-    if(typeof a==="string"||typeof b==="string"){
-      if(typeof a!=="string"||typeof b!=="string")throw new Error("Структура EN/RU не совпадает: "+path);
-      for(const [locale,value] of [["EN",a],["RU",b]] as const){
-        if(!value.trim()||value.length>4000)throw new Error("Пустой или слишком длинный перевод: "+locale+" · "+path);
-        if(/<(?!\/?(?:br|span)>)[^>]*>/i.test(value))throw new Error("В переводе "+path+" разрешены только br и span без атрибутов.");
+  const source = input as Record<string, unknown>;
+  const paired = ["issueModal", "contactForm", "issueForm", "help", "contacts"];
+  const allowed = new Set(["en", "ru", ...paired]);
+  for (const key of Object.keys(source)) if (!allowed.has(key)) throw new Error("Неизвестный раздел переводов: " + key);
+  let count = 0;
+  const validatePair = (en: unknown, ru: unknown, path: string): [unknown, unknown] => {
+    if (!en || !ru || typeof en !== "object" || typeof ru !== "object" || Array.isArray(en) || Array.isArray(ru)) throw new Error("Раздел " + path + " должен содержать EN и RU.");
+    const left = en as Record<string, unknown>, right = ru as Record<string, unknown>;
+    const leftKeys = Object.keys(left).sort(), rightKeys = Object.keys(right).sort();
+    if (leftKeys.join("|") !== rightKeys.join("|")) throw new Error("Структура EN/RU не совпадает: " + path);
+    const outLeft: Record<string, unknown> = {}, outRight: Record<string, unknown> = {};
+    const visit = (a: unknown, b: unknown, keyPath: string): [unknown, unknown] => {
+      if (typeof a === "string" || typeof b === "string") {
+        if (typeof a !== "string" || typeof b !== "string") throw new Error("Структура EN/RU не совпадает: " + keyPath);
+        for (const [locale, value] of [["EN", a], ["RU", b]] as const) {
+          if (!value.trim() || value.length > 4000) throw new Error("Пустой или слишком длинный перевод: " + locale + " · " + keyPath);
+          if (/<(?!\\/?(?:br|span)>)[^>]*>/i.test(value)) throw new Error("В переводе " + keyPath + " разрешены только теги br и span без атрибутов.");
+        }
+        if (++count > 2500) throw new Error("Словарь превышает лимит 2500 переводов.");
+        return [a, b];
       }
-      if(++count>1500)throw new Error("Словарь превышает лимит 1500 переводов.");
-      return [a,b];
+      if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) || Array.isArray(b)) throw new Error("Недопустимая структура перевода: " + keyPath);
+      const objA = a as Record<string, unknown>, objB = b as Record<string, unknown>, keys = Object.keys(objA).sort();
+      if (keys.join("|") !== Object.keys(objB).sort().join("|")) throw new Error("Структура EN/RU не совпадает: " + keyPath);
+      const resultA: Record<string, unknown> = {}, resultB: Record<string, unknown> = {};
+      for (const key of keys) {
+        if (!/^[A-Za-z][A-Za-z0-9_-]{0,80}$/.test(key) || ["__proto__", "constructor", "prototype"].includes(key)) throw new Error("Недопустимый ключ перевода: " + key);
+        const [nextA, nextB] = visit(objA[key], objB[key], keyPath + "." + key);
+        resultA[key] = nextA; resultB[key] = nextB;
+      }
+      return [resultA, resultB];
+    };
+    for (const key of leftKeys) {
+      if (!/^[A-Za-z][A-Za-z0-9_-]{0,80}$/.test(key) || ["__proto__", "constructor", "prototype"].includes(key)) throw new Error("Недопустимый ключ перевода: " + key);
+      const [nextA, nextB] = visit(left[key], right[key], path + "." + key);
+      outLeft[key] = nextA; outRight[key] = nextB;
     }
-    if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)||Array.isArray(b))throw new Error("Структура EN/RU не совпадает: "+path);
-    const left=a as Record<string,unknown>,right=b as Record<string,unknown>,keys=Object.keys(left).sort();
-    if(keys.join("|")!==Object.keys(right).sort().join("|"))throw new Error("В EN и RU различаются ключи: "+path);
-    const out:Record<string,unknown>={};
-    for(const key of keys){if(!/^[A-Za-z][A-Za-z0-9_-]{0,80}$/.test(key)||["__proto__","constructor","prototype"].includes(key))throw new Error("Недопустимый ключ перевода: "+key);out[key]=walk(left[key],right[key],path+"."+key)}
-    return out;
+    return [outLeft, outRight];
   };
-  const pairs=walk(en,ru,"interface") as Record<string,unknown>,result={en:{} as Record<string,unknown>,ru:{} as Record<string,unknown>};
-  const split=(node:Record<string,unknown>,left:Record<string,unknown>,right:Record<string,unknown>)=>{
-    for(const [key,value] of Object.entries(node)){
-      if(Array.isArray(value)&&value.length===2&&typeof value[0]==="string"&&typeof value[1]==="string"){left[key]=value[0];right[key]=value[1]}
-      else{left[key]={};right[key]={};split(value as Record<string,unknown>,left[key] as Record<string,unknown>,right[key] as Record<string,unknown>)}
-    }
-  };
-  split(pairs,result.en,result.ru);return result;
+  const [en, ru] = validatePair(source.en, source.ru, "common");
+  const result: Record<string, unknown> = { en, ru };
+  for (const namespace of paired) {
+    if (source[namespace] === undefined) throw new Error("Отсутствует раздел переводов: " + namespace);
+    const value = source[namespace] as Record<string, unknown>;
+    const [localeEn, localeRu] = validatePair(value?.en, value?.ru, namespace);
+    result[namespace] = { en: localeEn, ru: localeRu };
+  }
+  return result;
 }
 function parseSiteContent(source: string) {
   const trimmed = source.trim();
@@ -566,7 +586,7 @@ Deno.serve(async (req: Request) => {
       }
       if ((mode === "radio_stations" || mode === "all") && (typeof body.live_streams_sii !== "string" || body.live_streams_sii.length > 2_000_000)) throw new Error("Некорректный live_streams.sii.");
       if ((mode === "site_content" || mode === "all") && (!body.site_content || typeof body.site_content !== "object")) throw new Error("Не передан Site content.");
-      if ((mode === "site_content" || mode === "all") && (!body.translations || typeof body.translations !== "object")) throw new Error("Не передан словарь переводов.");
+      if (mode === "all" && (!body.translations || typeof body.translations !== "object")) throw new Error("Не передан словарь переводов.");
       const files: Record<string, string> = {}, changes: Record<string, unknown> = {};
       let parsedStations: any = null, siteContent: any = null;
       if (mode !== "site_content") {
@@ -589,8 +609,10 @@ Deno.serve(async (req: Request) => {
       }
       if (mode !== "radio_stations") {
         siteContent = normalizeSiteContent(body.site_content);
-        const translations = normalizeTranslations(body.translations);
-        files["web/scripts/translations.js"] = "/* Shared interface dictionaries. Managed from the admin translation editor. */\nwindow.ATR_I18N = " + JSON.stringify(translations, null, 2) + ";\n";
+        if (mode === "all") {
+          const translations = normalizeTranslations(body.translations);
+          files["web/scripts/translations.js"] = "/* Shared interface dictionaries. Managed from the admin translation editor. */\nwindow.ATR_I18N = " + JSON.stringify(translations, null, 2) + ";\n";
+        }
         const oldFile = await readRepoFile("site-content.json");
         const oldContent = parseSiteContent(oldFile.content);
         const diff = (a: Record<string, any>, b: Record<string, any>, keys: string[]) =>

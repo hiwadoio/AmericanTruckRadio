@@ -115,7 +115,7 @@
  </div>
  <div class="content-panel hidden" data-content-view="translations">
   <div class="content-panel-heading"><div><span class="section-kicker">GLOBAL INTERFACE / LOCALIZATION</span><h3>Переводы интерфейса</h3><p>Общие подписи, радиоплеер, каталог, кнопки и уведомления.</p></div><span id="translationStats" class="content-count">—</span></div>
-  <div class="translation-toolbar"><input id="translationSearch" type="search" placeholder="Поиск по ключу или тексту…" aria-label="Поиск переводов"><div class="translation-legend"><span>EN · English</span><span>RU · Русский</span></div></div><div id="translationEditor" class="translation-editor"></div>
+  <div class="translation-toolbar"><input id="translationSearch" type="search" placeholder="Поиск по ключу или тексту…" aria-label="Поиск переводов"><select id="translationFilter" aria-label="Фильтр переводов"><option value="all">Все строки</option><option value="missing">Отсутствуют</option><option value="review">Требуют проверки</option><option value="complete">Готовы</option></select><div class="translation-tools"><button id="translationImportButton" class="btn ghost" type="button">IMPORT JSON</button><button id="translationExport" class="btn ghost" type="button">EXPORT JSON</button><input id="translationImport" type="file" accept="application/json,.json" hidden></div></div><div id="translationEditor" class="translation-editor"></div><p id="translationMessage" class="message" aria-live="polite"></p>
  </div>
  <textarea id="translationContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
  <textarea id="siteContent" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
