@@ -59,3 +59,10 @@ The public palette is defined once in `:root` in `styles.css`. Public-page rules
 
 This pass replaces exact palette literals in declaration values only; it does not rewrite selectors, media queries, state rules, shadows with alpha colors, or the historical cascade order. The duplicate initial admin `:root` block was removed because the next root block repeats every one of its variables with the same values and adds `--shadow`; the computed global token values are unchanged. CI budgets now match the reduced `!important` counts and will prevent regressions.
 
+
+
+## Admin component and state tokens
+
+The final admin refinement layer owns the `--atr-*` theme and its component tokens. Shared semantic values such as raised/soft surfaces, line strengths, muted text, danger states, focus ring, and control/card radii are declared in its `:root` block. Admin controls, cards, navigation, and status elements should reference these tokens rather than repeat the same palette literals. Keep public-site tokens and admin tokens separate: they represent intentionally different themes.
+
+Token substitutions in this pass preserve the exact original color values and do not change selector specificity, declaration order, breakpoints, dimensions, or interaction states. New semantic tokens are aliases for existing colors, not a visual redesign.
