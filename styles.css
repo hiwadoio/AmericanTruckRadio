@@ -1396,3 +1396,41 @@ altcha-widget{
  display:inline-block!important;
  opacity:.8!important;
 }
+
+
+/* Final override: Home is a plain link with a permanent markup arrow. */
+.mainnav > a.nav-home,
+.mainnav > a.nav-home:hover,
+.mainnav > a.nav-home:focus,
+.mainnav > a.nav-home:visited,
+.mainnav > a.nav-home > span,
+.mainnav > a.nav-home > span:hover {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: 0 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.mainnav > a.nav-home::before,
+.mainnav > a.nav-home::after,
+.mainnav > a.nav-home:hover::before,
+.mainnav > a.nav-home:hover::after,
+.mainnav > a.nav-home:focus::before,
+.mainnav > a.nav-home:focus::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+}
+.mainnav > a.nav-home > .nav-home-arrow {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  margin: 0 0 0 2px !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font: 700 11px/1 "Manrope", sans-serif !important;
+  opacity: .8 !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  background: none !important;
+}
