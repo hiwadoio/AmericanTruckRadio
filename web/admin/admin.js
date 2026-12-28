@@ -30,14 +30,13 @@ function statusLabel(status){return status==="online"?"OPERATIONAL":status==="de
 function rootServiceCard(service){return Boolean(service.__card)}
  function statusBadgeClass(status){return status==="online"?"bg-success-lt text-success":status==="degraded"||status==="offline"?"bg-danger-lt text-danger":status==="warning"?"bg-warning-lt text-warning":"bg-secondary-lt text-secondary"}
  function serviceNode(service){
- const card=document.createElement("article");card.className="service-row list-group-item d-flex align-items-center gap-3";card.dataset.service=service.id;
- const mark=document.createElement("span");mark.className="service-mark status-dot "+service.status;
- const body=document.createElement("div");body.className="service-copy flex-fill";
- const name=document.createElement("strong");name.textContent=service.name;
- const detail=document.createElement("small");detail.textContent=service.detail||"";
+ const card=document.createElement("article");card.className=service.__card?"card card-body h-100":"list-group-item d-flex align-items-center gap-3";card.dataset.service=service.id;
+ const body=document.createElement("div");body.className="flex-fill";
+ const name=document.createElement("div");name.className="fw-semibold";name.textContent=service.name;
+ const detail=document.createElement("div");detail.className="text-secondary small";detail.textContent=service.detail||"";
  body.append(name,detail);
  const state=document.createElement("span");state.className="badge "+statusBadgeClass(service.status);state.textContent=statusLabel(service.status);
- card.append(mark,body,state);return card;
+ card.append(body,state);return card;
 }
 function renderServices(root,services){
  if(!root)return;
@@ -50,8 +49,8 @@ function renderActivityPreview(logs){
  root.replaceChildren();
  if(!logs?.length){root.textContent="Пока нет записей в журнале.";return}
  logs.slice(0,5).forEach(item=>{
-  const row=document.createElement("div");row.className="activity-row list-group-item d-flex align-items-start gap-2";
-  const dot=document.createElement("span");dot.className="activity-dot status-dot";
+  const row=document.createElement("div");row.className="list-group-item d-flex align-items-start gap-3";
+  const dot=document.createElement("span");dot.className="avatar avatar-xs bg-azure-lt text-azure";dot.textContent="•";
   const copy=document.createElement("div");copy.className="flex-fill";
   const title=document.createElement("strong");title.textContent=item.label||item.action||"Событие";
   const date=new Date(item.created_at);
@@ -209,8 +208,8 @@ function renderTranslationEditor(){
  for(const [namespace,items] of groups){const section=document.createElement("section");section.className="card mb-3";const heading=document.createElement("h4");heading.textContent=namespace+" · "+items.length+" keys";section.append(heading);
   for(const item of items){const row=document.createElement("div");row.className="translation-row list-group-item";row.dataset.translationStatus=item.issue;
    const key=document.createElement("div");key.className="translation-key fw-semibold small";key.textContent=item.key;const status=document.createElement("span");status.className="badge "+(item.issue==="complete"?"bg-success-lt text-success":item.issue==="missing"?"bg-danger-lt text-danger":"bg-warning-lt text-warning");status.textContent=item.issue==="complete"?"OK":item.issue==="missing"?"MISSING":"CHECK";key.append(document.createElement("br"),status);row.append(key);
-   const fields=document.createElement("div");fields.className="translation-fields row g-3";
-   for(const [locale,path] of [["EN",item.leftPath],["RU",item.rightPath]]){const label=document.createElement("label");label.className="form-label";label.className="translation-locale col-md-6 form-label";label.textContent=locale;const area=document.createElement("textarea");area.className="form-control";area.value=locale==="EN"?(item.en||""):(item.ru||"");area.maxLength=4000;area.setAttribute("aria-label",locale+" "+item.key);area.addEventListener("input",()=>{setNested(translationState, path, area.value);syncTranslationJson();updateDirty();const preview=row.querySelector("[data-translation-preview]");if(preview)preview.textContent="EN: "+(getNested(translationState,item.leftPath)||"—")+"\\nRU: "+(getNested(translationState,item.rightPath)||"—");status.textContent=translationIssue({...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)})==="complete"?"OK":"CHECK"});label.append(area);fields.append(label)}
+   const fields=document.createElement("div");fields.className="row g-3";
+   for(const [locale,path] of [["EN",item.leftPath],["RU",item.rightPath]]){const label=document.createElement("label");label.className="col-md-6 form-label";label.textContent=locale;const area=document.createElement("textarea");area.className="form-control";area.value=locale==="EN"?(item.en||""):(item.ru||"");area.maxLength=4000;area.setAttribute("aria-label",locale+" "+item.key);area.addEventListener("input",()=>{setNested(translationState, path, area.value);syncTranslationJson();updateDirty();const preview=row.querySelector("[data-translation-preview]");if(preview)preview.textContent="EN: "+(getNested(translationState,item.leftPath)||"—")+"\\nRU: "+(getNested(translationState,item.rightPath)||"—");status.textContent=translationIssue({...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)})==="complete"?"OK":"CHECK"});label.append(area);fields.append(label)}
    row.append(fields);const preview=document.createElement("div");preview.className="alert alert-secondary mt-2";const previewTitle=document.createElement("span");previewTitle.textContent="TEXT PREVIEW";const previewText=document.createElement("p");previewText.dataset.translationPreview="true";previewText.textContent="EN: "+(item.en||"—")+"\\nRU: "+(item.ru||"—");preview.append(previewTitle,previewText);row.append(preview);root.append(section);section.append(row);
   }
  }
@@ -246,7 +245,7 @@ function renderPageTranslationEditor(){
  const root=$("pageTranslationsEditor");root.replaceChildren();
  const values=pageContentState[activePage]?.[activePageLocale]||{};
  Object.entries(pageTranslationLabels[activePage]).forEach(([key,label])=>{
-  const wrap=document.createElement("div");wrap.className="mb-3 card card-body page-translation-field";
+  const wrap=document.createElement("div");wrap.className="mb-3 card card-body";
   const l=document.createElement("label");l.className="form-label";l.textContent=label+" · "+key;
   const area=document.createElement("textarea");area.className="form-control";area.rows=key==="heroTitle"?2:3;area.maxLength=2000;area.value=values[key]||"";area.dataset.pageKey=key;
   if(key==="heroTitle")area.placeholder="Можно использовать только <span>...</span> для акцентного текста.";
