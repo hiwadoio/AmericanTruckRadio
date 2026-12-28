@@ -23,8 +23,7 @@ var siteFiles = []string{
 	"styles.css",
 	"app.js",
 	"site-content.json",
-	"site-runtime.js",
-	"favicon.svg",
+		"favicon.svg",
 	"live_streams.sii",
 }
 
@@ -50,7 +49,7 @@ type stationCatalog struct {
 type siteContent struct {
 	Version    string          `json:"version"`
 	Coming     json.RawMessage `json:"coming"`
-	Navigation json.RawMessage `json:"navigation"`
+	Navigation []navigationItem `json:"navigation"`
 	Meta       siteMeta        `json:"meta"`
 }
 
@@ -64,14 +63,26 @@ type siteMeta struct {
 	ThemeColor    string `json:"themeColor"`
 }
 
+type navigationItem struct {
+	ID       string `json:"id"`
+	EN       string `json:"en"`
+	RU       string `json:"ru"`
+	Href     string `json:"href"`
+	Kind     string `json:"kind"`
+	Style    string `json:"style"`
+	Visible  bool   `json:"visible"`
+	External bool   `json:"external"`
+}
+
 type pageData struct {
-	Title       string
-	Description string
-	Keywords    string
-	ThemeColor  string
-	OGImage     string
+	Title        string
+	Description  string
+	Keywords     string
+	ThemeColor   string
+	OGImage      string
 	StationCount int
-	IsHome      bool
+	Navigation   []navigationItem
+	IsHome       bool
 }
 
 func main() {
@@ -138,7 +149,7 @@ func build(source, output string) error {
 		return err
 	}
 
-	if err := renderPages(outputAbs, content.Meta, len(stations)); err != nil {
+	if err := renderPages(outputAbs, content.Meta, content.Navigation, len(stations)); err != nil {
 		return err
 	}
 
@@ -213,6 +224,18 @@ func loadSiteContent(path string) (siteContent, error) {
 	}
 
 	content.Meta = applyMetaDefaults(content.Meta)
+	if len(content.Navigation) == 0 {
+		return siteContent{}, fmt.Errorf("site-content.json must define at least one navigation item")
+	}
+	for i := range content.Navigation {
+		item := &content.Navigation[i]
+		item.ID = strings.TrimSpace(item.ID)
+		item.EN = strings.TrimSpace(item.EN)
+		item.RU = strings.TrimSpace(item.RU)
+		if item.ID == "" || item.EN == "" || item.RU == "" {
+			return siteContent{}, fmt.Errorf("navigation item %d must define id, en and ru", i)
+		}
+	}
 	if strings.TrimSpace(content.Meta.TitleEN) == "" || strings.TrimSpace(content.Meta.DescriptionEN) == "" {
 		return siteContent{}, fmt.Errorf("site-content.json must define an English SEO title and description")
 	}
@@ -252,7 +275,7 @@ func applyMetaDefaults(meta siteMeta) siteMeta {
 	return meta
 }
 
-func renderPages(output string, meta siteMeta, stationCount int) error {
+func renderPages(output string, meta siteMeta, navigation []navigationItem, stationCount int) error {
 	tmpl, err := templateParse()
 	if err != nil {
 		return err
@@ -265,9 +288,10 @@ func renderPages(output string, meta siteMeta, stationCount int) error {
 		ThemeColor:   meta.ThemeColor,
 		OGImage:      meta.OGImage,
 		StationCount: stationCount,
+		Navigation: navigation,
 	}
 	pages := map[string]pageData{
-		"index.html":    {Title: data.Title, Description: data.Description, Keywords: data.Keywords, ThemeColor: data.ThemeColor, OGImage: data.OGImage, StationCount: stationCount, IsHome: true},
+		"index.html":    {Title: data.Title, Description: data.Description, Keywords: data.Keywords, ThemeColor: data.ThemeColor, OGImage: data.OGImage, StationCount: stationCount, Navigation: navigation, IsHome: true},
 		"help.html":     data,
 		"contacts.html": data,
 	}
