@@ -190,7 +190,7 @@ function parseStyleRules(source, output = []) {
     if (open < 0) continue;
     const close = matchingBrace(source, open);
     if (close < 0) break;
-    const prelude = source.slice(start, open).trim();
+    const prelude = source.slice(start, open).replace(/\\/\\*[\\s\\S]*?\\*\\//g, "").trim();
     const body = source.slice(open + 1, close);
     if (prelude.startsWith("@")) {
       parseStyleRules(body, output);
