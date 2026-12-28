@@ -28,6 +28,7 @@ jobs:
             const fs = require('fs');
             const files = [
               'index.html',
+              'admin.html',
               'stations.json',
               'styles.css',
               'app.js',
