@@ -15,11 +15,20 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 document.querySelectorAll("[data-tab-jump]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tabJump)));
 $("overviewRefresh").addEventListener("click",loadOverview);
 $("monitorRefresh").addEventListener("click",loadHealth);
-let lastHealth=null;
-async function fetchJSON(url){const response=await fetch(url,{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});if(!response.ok)throw new Error("HTTP "+response.status);return await response.json()}
+let lastHealth=null,healthRequest=null;
+async function fetchJSON(url){
+ const response=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ return response.json();
+}
+async function fetchAsset(url){
+ const response=await fetch(url,{cache:"no-store"});
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ return response;
+}
 function statusLabel(status){return status==="online"?"OPERATIONAL":status==="degraded"?"DEGRADED":status==="warning"?"IN PROGRESS":status==="offline"?"OFFLINE":"UNKNOWN"}
 function serviceNode(service){
- const card=document.createElement("article");card.className="service-row";
+ const card=document.createElement("article");card.className="service-row";card.dataset.service=service.id;
  const mark=document.createElement("span");mark.className="service-mark "+service.status;
  const body=document.createElement("div");body.className="service-copy";
  const name=document.createElement("strong");name.textContent=service.name;
@@ -28,66 +37,127 @@ function serviceNode(service){
  const state=document.createElement("span");state.className="status-pill "+service.status;state.textContent=statusLabel(service.status);
  card.append(mark,body,state);return card;
 }
-function renderServices(root,services){root.replaceChildren();if(!services?.length){root.textContent="Нет данных о сервисах.";return}services.forEach(s=>root.append(serviceNode(s)))}
+function renderServices(root,services){
+ if(!root)return;
+ root.replaceChildren();
+ if(!services?.length){root.textContent="Нет данных о сервисах.";return}
+ services.forEach(service=>root.append(serviceNode(service)));
+}
 function renderActivityPreview(logs){
- const root=$("overviewActivity");root.replaceChildren();
+ const root=$("overviewActivity");if(!root)return;
+ root.replaceChildren();
  if(!logs?.length){root.textContent="Пока нет записей в журнале.";return}
  logs.slice(0,5).forEach(item=>{
   const row=document.createElement("div");row.className="activity-row";
   const dot=document.createElement("span");dot.className="activity-dot";
   const copy=document.createElement("div");copy.className="activity-copy";
-  const title=document.createElement("strong");title.textContent=item.label||item.action;
-  const meta=document.createElement("small");meta.textContent=(item.actor||"Администратор")+" · "+new Date(item.created_at).toLocaleString();
+  const title=document.createElement("strong");title.textContent=item.label||item.action||"Событие";
+  const date=new Date(item.created_at);
+  const meta=document.createElement("small");meta.textContent=(item.actor||"Администратор")+" · "+(Number.isNaN(date.getTime())?"Дата неизвестна":date.toLocaleString());
   copy.append(title,meta);row.append(dot,copy);root.append(row);
  });
 }
+function checkStatus(checks,index,validator=()=>true){
+ const item=checks[index];
+ return item?.status==="fulfilled"&&validator(item.value);
+}
+function checkError(checks,index,fallback){
+ const item=checks[index];
+ if(item?.status==="rejected")return item.reason?.message||fallback;
+ if(item?.status==="fulfilled"&&item.value?.status)return "HTTP "+item.value.status;
+ return fallback;
+}
 async function loadHealth(){
- const button=$("monitorRefresh");if(button)button.disabled=true;message("healthMessage","Выполняю проверки…");
- const checks=await Promise.allSettled([
-  call("me"),
-  fetch("../?health="+Date.now(),{cache:"no-store"}),
-  fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio"),
-  fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio/actions/runs?per_page=1"),
-  fetchJSON("../stations.json?health="+Date.now()),
-  fetchJSON("../site-content.json?health="+Date.now()),
-  call("audit_list"),
-  role==="super_admin"?call("list_admins"):Promise.resolve(null),
-  fetch("../styles.css?health="+Date.now(),{cache:"no-store"}),
-  fetch("../app.js?health="+Date.now(),{cache:"no-store"})
- ]);
- const ok=i=>checks[i].status==="fulfilled"&&(i===0||checks[i].value.ok!==false);
- const value=i=>checks[i].status==="fulfilled"?checks[i].value:null;
- const services=[
-  {id:"admin",name:"Admin API + database",status:ok(0)?"online":"offline",detail:ok(0)?"Авторизация и запрос профиля администратора работают.":(checks[0].reason?.message||"Нет ответа от Admin API.")},
-  {id:"pages",name:"GitHub Pages",status:ok(1)?"online":"offline",detail:ok(1)?"Сайт отвечает · HTTP "+value(1).status+".":(checks[1].reason?.message||"Сайт недоступен.")},
-  {id:"github",name:"GitHub API",status:ok(2)?"online":"offline",detail:ok(2)?"Репозиторий доступен · "+(value(2).default_branch||"main")+".":(checks[2].reason?.message||"GitHub API недоступен.")},
-  {id:"actions",name:"GitHub Actions",status:ok(3)?(value(3).workflow_runs?.[0]?.status==="completed"&&value(3).workflow_runs?.[0]?.conclusion==="success"?"online":value(3).workflow_runs?.[0]?.status==="completed"?"degraded":"warning"):"unknown",detail:ok(3)&&value(3).workflow_runs?.[0]?"Последний запуск #"+value(3).workflow_runs[0].run_number+" · "+(value(3).workflow_runs[0].conclusion||value(3).workflow_runs[0].status)+".":"Не удалось получить статус workflow."},
-  {id:"catalog",name:"Station catalog",status:ok(4)&&Array.isArray(value(4))? "online":"offline",detail:ok(4)&&Array.isArray(value(4))?value(4).length+" записей в опубликованном stations.json.":"Каталог не прочитан или имеет неверный формат."},
-  {id:"content",name:"Published site content",status:ok(5)&&value(5).version?"online":"offline",detail:ok(5)&&value(5).version?"Опубликованный site-content.json доступен · версия "+value(5).version+".":"Не удалось прочитать опубликованный site-content.json."},
-  {id:"css",name:"Published CSS assets",status:ok(8)?"online":"offline",detail:ok(8)?"styles.css загружается с GitHub Pages.":(checks[8].reason?.message||"Опубликованный CSS недоступен.")},
-  {id:"js",name:"Published JavaScript assets",status:ok(9)?"online":"offline",detail:ok(9)?"app.js загружается с GitHub Pages.":(checks[9].reason?.message||"Опубликованный JavaScript недоступен.")}
- ];
- lastHealth={services,checkedAt:new Date().toISOString(),workflow:ok(3)?value(3).workflow_runs?.[0]||null:null,stationCount:ok(4)&&Array.isArray(value(4))?value(4).length:null,version:ok(5)?value(5).version:null,adminCount:ok(7)&&value(7)?.admins?value(7).admins.length:null,logs:ok(6)?value(6).logs||[]:[]};
- renderServices($("healthGrid"),services);
- const overview=$("overviewServices");if(overview)renderServices(overview,services.slice(0,4));
- $("overviewChecked").textContent="CHECKED "+new Date(lastHealth.checkedAt).toLocaleTimeString();
- $("metricStations").textContent=lastHealth.stationCount??"—";
- $("metricAdmins").textContent=role==="super_admin"?(lastHealth.adminCount??"—"):"Restricted";
- $("metricVersion").textContent=lastHealth.version??"—";
- const run=lastHealth.workflow;
- $("metricDeploy").textContent=run?"#"+run.run_number:"—";
- $("metricDeployDetail").textContent=run?(run.conclusion||run.status).toUpperCase():"No workflow data";
- $("deploymentStatus").textContent=run?statusLabel(run.conclusion==="success"?"online":run.status==="completed"?"degraded":"warning"):"UNKNOWN";
- $("deploymentStatus").className="status-pill "+(run?(run.conclusion==="success"?"online":run.status==="completed"?"degraded":"warning"):"unknown");
- const details=$("deploymentDetails");details.replaceChildren();
- if(run){
-  const line=document.createElement("p");line.textContent="Workflow run #"+run.run_number+" · "+(run.conclusion||run.status)+" · "+new Date(run.updated_at).toLocaleString();
-  const link=document.createElement("a");link.href=run.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN GITHUB ACTIONS ↗";link.className="text-action";details.append(line,link);
- }else details.textContent="GitHub Actions не вернул последний запуск.";
- renderActivityPreview(lastHealth.logs);
- const failed=services.filter(s=>s.status==="offline").length;
- message("healthMessage",failed?failed+" service check(s) failed.":"Проверки завершены · "+services.filter(s=>s.status==="online").length+" сервисов доступны.",failed===0);
- if(button)button.disabled=false;
+ if(healthRequest)return healthRequest;
+ const buttons=[$("overviewRefresh"),$("monitorRefresh")].filter(Boolean);
+ buttons.forEach(button=>{button.disabled=true;button.setAttribute("aria-busy","true")});
+ message("healthMessage","Выполняю проверки сервисов…");
+ healthRequest=(async()=>{
+  const checks=await Promise.allSettled([
+   call("me"),
+   fetch("./?health="+Date.now(),{cache:"no-store"}),
+   fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio"),
+   fetchJSON("https://api.github.com/repos/hiwadoio/AmericanTruckRadio/actions/runs?per_page=1"),
+   fetchJSON("./stations.json?health="+Date.now()),
+   fetchJSON("./site-content.json?health="+Date.now()),
+   call("audit_list"),
+   role==="super_admin"?call("list_admins"):Promise.resolve(null),
+   fetchAsset("./styles.css?health="+Date.now()),
+   fetchAsset("./app.js?health="+Date.now()),
+   fetchAsset("./web/admin/admin.css?health="+Date.now()),
+   fetchAsset("./web/admin/admin.js?health="+Date.now())
+  ]);
+  const value=index=>checks[index]?.status==="fulfilled"?checks[index].value:null;
+  const actions=value(3),run=actions?.workflow_runs?.[0]||null;
+  const actionStatus=!checkStatus(checks,3,result=>Array.isArray(result.workflow_runs))||!run?"unknown":
+   run.status!=="completed"?"warning":run.conclusion==="success"?"online":"degraded";
+  const actionDetail=run
+   ?"Последний запуск #"+run.run_number+" · "+(run.conclusion||run.status)+"."
+   :"GitHub API не вернул последний запуск workflow.";
+  const catalog=value(4),content=value(5),audit=value(6),admins=value(7);
+  const services=[
+   {id:"admin-api",name:"Admin API / database",status:checkStatus(checks,0)?"online":"offline",detail:checkStatus(checks,0)?"Авторизация и профиль администратора доступны.":checkError(checks,0,"Нет ответа от Admin API.")},
+   {id:"pages",name:"GitHub Pages",status:checkStatus(checks,1,response=>response.ok)?"online":"offline",detail:checkStatus(checks,1,response=>response.ok)?"Главная страница отвечает · HTTP "+value(1).status+".":checkError(checks,1,"Сайт недоступен.")},
+   {id:"github-api",name:"GitHub API",status:checkStatus(checks,2,result=>Boolean(result.full_name))?"online":"offline",detail:checkStatus(checks,2,result=>Boolean(result.full_name))?"Репозиторий "+value(2).full_name+" доступен.":checkError(checks,2,"GitHub API недоступен.")},
+   {id:"actions",name:"GitHub Actions",status:actionStatus,detail:actionDetail},
+   {id:"catalog",name:"Station catalog",status:checkStatus(checks,4,Array.isArray)?"online":"offline",detail:checkStatus(checks,4,Array.isArray)?catalog.length+" записей в опубликованном каталоге.":"Каталог не прочитан или имеет неверный формат."},
+   {id:"site-content",name:"Published site content",status:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?"online":"offline",detail:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?"Опубликованная версия "+content.version+".":"Опубликованный site-content.json недоступен или повреждён."},
+   {id:"audit",name:"Activity log",status:checkStatus(checks,6,result=>Array.isArray(result.logs))?"online":"degraded",detail:checkStatus(checks,6,result=>Array.isArray(result.logs))?(audit.logs.length+" записей журнала доступны."):checkError(checks,6,"Не удалось загрузить журнал действий.")},
+   {id:"public-css",name:"Public CSS",status:checkStatus(checks,8,response=>response.ok)?"online":"offline",detail:checkStatus(checks,8,response=>response.ok)?"styles.css загружается с GitHub Pages.":checkError(checks,8,"Опубликованный CSS недоступен.")},
+   {id:"public-js",name:"Public JavaScript",status:checkStatus(checks,9,response=>response.ok)?"online":"offline",detail:checkStatus(checks,9,response=>response.ok)?"app.js загружается с GitHub Pages.":checkError(checks,9,"Опубликованный app.js недоступен.")},
+   {id:"admin-css",name:"Admin stylesheet",status:checkStatus(checks,10,response=>response.ok)?"online":"offline",detail:checkStatus(checks,10,response=>response.ok)?"web/admin/admin.css загружается.":checkError(checks,10,"Стили админки недоступны.")},
+   {id:"admin-js",name:"Admin JavaScript",status:checkStatus(checks,11,response=>response.ok)?"online":"offline",detail:checkStatus(checks,11,response=>response.ok)?"web/admin/admin.js загружается.":checkError(checks,11,"Скрипт админки недоступен.")}
+  ];
+  lastHealth={
+   services,checkedAt:new Date().toISOString(),workflow:run,
+   stationCount:checkStatus(checks,4,Array.isArray)?catalog.length:null,
+   version:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?content.version:null,
+   adminCount:role==="super_admin"&&Array.isArray(admins?.admins)?admins.admins.length:null,
+   logs:checkStatus(checks,6,result=>Array.isArray(result.logs))?audit.logs:[]
+  };
+  renderServices($("healthGrid"),services);
+  renderServices($("overviewServices"),services.slice(0,4));
+  const checked=$("overviewChecked");if(checked)checked.textContent="CHECKED "+new Date(lastHealth.checkedAt).toLocaleTimeString();
+  const setMetric=(id,value)=>{const node=$(id);if(node)node.textContent=value??"—"};
+  setMetric("metricStations",lastHealth.stationCount);
+  setMetric("metricAdmins",role==="super_admin"?(lastHealth.adminCount??"—"):"Restricted");
+  setMetric("metricVersion",lastHealth.version);
+  setMetric("metricDeploy",run?"#"+run.run_number:"—");
+  setMetric("metricDeployDetail",run?(run.conclusion||run.status).toUpperCase():"No workflow data");
+  const deploymentStatus=$("deploymentStatus");
+  if(deploymentStatus){
+   deploymentStatus.textContent=run?statusLabel(actionStatus):"UNKNOWN";
+   deploymentStatus.className="status-pill "+actionStatus;
+  }
+  const details=$("deploymentDetails");
+  if(details){
+   details.replaceChildren();
+   if(run){
+    const line=document.createElement("p");
+    line.textContent="Workflow run #"+run.run_number+" · "+(run.conclusion||run.status)+" · "+new Date(run.updated_at).toLocaleString();
+    details.append(line);
+    if(run.html_url){
+     const link=document.createElement("a");link.href=run.html_url;link.target="_blank";link.rel="noopener noreferrer";
+     link.textContent="OPEN GITHUB ACTIONS ↗";link.className="text-action";details.append(link);
+    }
+   }else details.textContent="GitHub Actions не вернул последний запуск.";
+  }
+  renderActivityPreview(lastHealth.logs);
+  const failed=services.filter(service=>["offline","degraded"].includes(service.status)).length;
+  const unknown=services.filter(service=>service.status==="unknown").length;
+  const online=services.filter(service=>service.status==="online").length;
+  const summary="Проверки завершены · "+online+" доступны"+(failed?", проблем: "+failed:"")+(unknown?", требуют проверки: "+unknown:"")+".";
+  message("healthMessage",summary,failed===0&&unknown===0);
+  return lastHealth;
+ })();
+ try{return await healthRequest}
+ catch(error){
+  message("healthMessage","Не удалось завершить проверки: "+error.message);
+  throw error;
+ }finally{
+  healthRequest=null;
+  buttons.forEach(button=>{button.disabled=false;button.removeAttribute("aria-busy")});
+ }
 }
 async function loadOverview(){await loadHealth();}
 
