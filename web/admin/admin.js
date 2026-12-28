@@ -27,8 +27,7 @@ async function fetchAsset(url){
  return response;
 }
 function statusLabel(status){return status==="online"?"OPERATIONAL":status==="degraded"?"DEGRADED":status==="warning"?"IN PROGRESS":status==="offline"?"OFFLINE":"UNKNOWN"}
-function rootServiceCard(service){return Boolean(service.__card)}
- function statusBadgeClass(status){return status==="online"?"bg-success-lt text-success":status==="degraded"||status==="offline"?"bg-danger-lt text-danger":status==="warning"?"bg-warning-lt text-warning":"bg-secondary-lt text-secondary"}
+function statusBadgeClass(status){return status==="online"?"bg-success-lt text-success":status==="degraded"||status==="offline"?"bg-danger-lt text-danger":status==="warning"?"bg-warning-lt text-warning":"bg-secondary-lt text-secondary"}
  function serviceNode(service){
  const card=document.createElement("article");card.className=service.__card?"card card-body h-100":"list-group-item d-flex align-items-center gap-3";card.dataset.service=service.id;
  const body=document.createElement("div");body.className="flex-fill";
