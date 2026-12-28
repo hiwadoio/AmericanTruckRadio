@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -41,7 +41,7 @@ function validateCSS(path) {
     if (quote) {
       if (escaped) {
         escaped = false;
-      } else if (char === "\\\\") {
+      } else if (char === "\\") {
         escaped = true;
       } else if (char === quote) {
         quote = "";
@@ -79,14 +79,14 @@ function validateCSS(path) {
   summaries.push({
     path,
     bytes: Buffer.byteLength(source),
-    important: (source.match(/!important\\b/gi) || []).length,
+    important: (source.match(/!important\b/gi) || []).length,
   });
 }
 
 function stylesheetLinks(html) {
-  return [...html.matchAll(/<link\\b[^>]*rel=["']stylesheet["'][^>]*>/gi)]
+  return [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)]
     .map(([tag]) => {
-      const href = tag.match(/\\bhref=["']([^"']+)["']/i);
+      const href = tag.match(/\bhref=["']([^"']+)["']/i);
       return href ? href[1] : null;
     });
 }
