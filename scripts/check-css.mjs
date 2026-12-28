@@ -305,8 +305,8 @@ const adminHTML = readFileSync(resolve(root, adminPage), "utf8");
 if (!adminHTML.includes("@tabler/core@1.8.6/dist/css/tabler.min.css")) {
   fail(`${adminPage}: official Tabler Core stylesheet is missing`);
 }
-if (stylesheetLinks(adminHTML).some((href) => href?.includes("web/admin/admin.css"))) {
-  fail(`${adminPage}: custom admin stylesheet must not be loaded`);
+if (stylesheetLinks(adminHTML).length !== 1) {
+  fail(`${adminPage}: admin must use only the official Tabler stylesheet`);
 }
 
 const publicCSS = readFileSync(resolve(root, "styles.css"), "utf8");
