@@ -26,7 +26,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 		}
 		body := "asset:" + name
 		if name == "site-content.json" {
-			body = `{"version":"v1.0.0","coming":{"en":{"tag":"IN THE WORKS","description":"English coming soon","items":[{"title":"New country stations","status":"Under review"}]},"ru":{"tag":"В РАБОТЕ","description":"Скоро","items":[{"title":"Новые станции","status":"На проверке"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
+			body = `{"version":"v1.0.0","coming":{"en":{"tag":"IN THE WORKS","description":"English coming soon","items":[{"title":"New country stations","status":"Under review"}]},"ru":{"tag":"В РАБОТЕ","description":"Скоро","items":[{"title":"Новые станции","status":"На проверке"}]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"Test ATR","descriptionEn":"Test description","keywords":"radio, ATS","themeColor":"#123456"}}`
 		}
 		if err := os.WriteFile(filepath.Join(source, name), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
@@ -49,7 +49,9 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 			t.Errorf("%s does not use the editable SEO description", name)
 		}
 	}
-	index, err := os.ReadFile(filepath.Join(output, "index.html"))
+	for _,route:=range []string{"help/index.html","contacts/index.html","admin/index.html"}{if _,err:=os.Stat(filepath.Join(output,route));err!=nil{t.Errorf("clean route %s missing: %v",route,err)}}
+for _,route:=range []string{"help/index.html","contacts/index.html"}{p,err:=os.ReadFile(filepath.Join(output,route));if err!=nil{t.Fatal(err)};if !strings.Contains(string(p),`id="issueModal"`){t.Errorf("%s missing issue modal",route)};if !strings.Contains(string(p),`<base href="/AmericanTruckRadio/">`){t.Errorf("%s missing base href",route)}}
+index, err := os.ReadFile(filepath.Join(output, "index.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -114,7 +116,7 @@ func TestLoadStationsRejectsNonHTTPStreamURL(t *testing.T) {
 
 func TestLoadSiteContentAppliesSEOSettings(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "site-content.json")
-	body := `{"version":"v2.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
+	body := `{"version":"v2.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","style":"nav-home","visible":true}],"meta":{"titleEn":"ATR test","titleRu":"ATR тест","descriptionEn":"English description","descriptionRu":"Описание","keywords":"radio, ATS","themeColor":"#123456"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +171,7 @@ func TestBuildRejectsStationsJSONThatDiffersFromSII(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(source, "stations.json"), stations, 0o644)
 	sii := "SiiNunit\n{\nlive_stream_def : _nameless.test {\n stream_data: 1\n stream_data[0]: \"https://radio.example/other|Radio [USA]|Rock|EN|128|0\"\n}\n}"
 	_ = os.WriteFile(filepath.Join(source, "live_streams.sii"), []byte(sii), 0o644)
-	content := []byte("{\"version\":\"v1.0.0\",\"coming\":{\"en\":{\"tag\":\"WORKS\",\"description\":\"English\",\"items\":[]},\"ru\":{\"tag\":\"РАБОТЫ\",\"description\":\"Русский\",\"items\":[]}},\"navigation\":[{\"id\":\"home\",\"en\":\"Home\",\"ru\":\"Главная\",\"href\":\"./index.html\",\"kind\":\"link\",\"style\":\"nav-home\",\"visible\":true}],\"meta\":{\"titleEn\":\"Test\",\"descriptionEn\":\"Test\"}}")
+	content := []byte("{\"version\":\"v1.0.0\",\"coming\":{\"en\":{\"tag\":\"WORKS\",\"description\":\"English\",\"items\":[]},\"ru\":{\"tag\":\"РАБОТЫ\",\"description\":\"Русский\",\"items\":[]}},\"navigation\":[{\"id\":\"home\",\"en\":\"Home\",\"ru\":\"Главная\",\"href\":\"./\",\"kind\":\"link\",\"style\":\"nav-home\",\"visible\":true}],\"meta\":{\"titleEn\":\"Test\",\"descriptionEn\":\"Test\"}}")
 	_ = os.WriteFile(filepath.Join(source, "site-content.json"), content, 0o644)
 	if err := build(source, output); err == nil || !strings.Contains(err.Error(), "does not match live_streams.sii") {
 		t.Fatalf("expected source-of-truth mismatch error, got %v", err)
@@ -178,7 +180,7 @@ func TestBuildRejectsStationsJSONThatDiffersFromSII(t *testing.T) {
 
 
 func TestLoadSiteContentRejectsUnsafeOrDuplicateNavigation(t *testing.T) {
-	base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","visible":true},{"id":"home","en":"Again","ru":"Снова","href":"javascript:alert(1)","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
+	base := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]},"ru":{"tag":"РАБОТЫ","description":"Русский","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true},{"id":"home","en":"Again","ru":"Снова","href":"javascript:alert(1)","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
 	path := filepath.Join(t.TempDir(), "site-content.json")
 	if err := os.WriteFile(path, []byte(base), 0o600); err != nil { t.Fatal(err) }
 	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), "duplicate id") { t.Fatalf("expected duplicate navigation id error, got %v", err) }
@@ -189,7 +191,7 @@ func TestLoadSiteContentRejectsUnsafeOrDuplicateNavigation(t *testing.T) {
 
 func TestLoadSiteContentRequiresBothComingLocales(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "site-content.json")
-	body := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./index.html","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
+	body := `{"version":"v1.0.0","coming":{"en":{"tag":"WORKS","description":"English","items":[]}},"navigation":[{"id":"home","en":"Home","ru":"Главная","href":"./","kind":"link","visible":true}],"meta":{"titleEn":"ATR","titleRu":"ATR","descriptionEn":"English","descriptionRu":"Русский"}}`
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil { t.Fatal(err) }
 	if _, err := loadSiteContent(path); err == nil || !strings.Contains(err.Error(), `coming content for "ru"`) { t.Fatalf("expected missing Russian coming content error, got %v", err) }
 }

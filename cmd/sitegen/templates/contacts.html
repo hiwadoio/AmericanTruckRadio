@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<base href="/AmericanTruckRadio/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="{{.ThemeColor}}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +39,7 @@
 <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
 </form></section></div>
 <div class="info-callout" data-en="Please do not send passwords, payment details or other sensitive information through this form." data-ru="Не отправляй через эту форму пароли, платёжные данные и другую конфиденциальную информацию.">Please do not send passwords, payment details or other sensitive information through this form.</div>
+{{template "issue-form" .}}
 </main><footer class="info-footer"><span>© 2026 AMERICAN TRUCK RADIO</span><span data-en="INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE" data-ru="НЕЗАВИСИМЫЙ ФАНАТСКИЙ ПРОЕКТ · НЕ СВЯЗАН С SCS SOFTWARE ИЛИ VALVE">INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH SCS SOFTWARE OR VALVE</span></footer></div>
 <script src="./site-content.js"></script>
 <script src="./site-runtime.js"></script>

@@ -311,9 +311,24 @@ func applyMetaDefaults(meta siteMeta) siteMeta {
 	return meta
 }
 
+
+func cleanNavigationURLs(items []navigationItem) []navigationItem {
+	clean := append([]navigationItem(nil), items...)
+	for i := range clean {
+		if clean[i].External { continue }
+		switch strings.TrimSpace(clean[i].Href) {
+		case "./index.html", "index.html", "./index.html#directory": clean[i].Href = "./"
+		case "./help.html", "help.html": clean[i].Href = "./help/"
+		case "./contacts.html", "contacts.html": clean[i].Href = "./contacts/"
+		case "./admin.html", "admin.html": clean[i].Href = "./admin/"
+		}
+	}
+	return clean
+}
+
 func renderPages(output string, content siteContent, stationCount int) error {
 	meta := content.Meta
-	navigation := content.Navigation
+	navigation := cleanNavigationURLs(content.Navigation)
 	tmpl, err := templateParse()
 	if err != nil {
 		return err
@@ -330,27 +345,30 @@ func renderPages(output string, content siteContent, stationCount int) error {
 		StationCount: stationCount,
 		Navigation: navigation,
 	}
-	pages := map[string]pageData{
-		"index.html":    {Title: data.Title, Description: data.Description, Keywords: data.Keywords, ThemeColor: data.ThemeColor, OGImage: data.OGImage, StationCount: stationCount, Navigation: navigation, Version: content.Version, Coming: content.Coming["en"], IsHome: true},
-		"help.html":     data,
-		"contacts.html": data,
+	pages := []struct { output, template string; data pageData }{
+		{output:"index.html", template:"index.html", data:pageData{Title:data.Title, Description:data.Description, Keywords:data.Keywords, ThemeColor:data.ThemeColor, OGImage:data.OGImage, StationCount:stationCount, Navigation:navigation, Version:content.Version, Coming:content.Coming["en"], IsHome:true}},
+		{output:"help/index.html", template:"help.html", data:data},
+		{output:"contacts/index.html", template:"contacts.html", data:data},
+		{output:"help.html", template:"help.html", data:data},
+		{output:"contacts.html", template:"contacts.html", data:data},
 	}
-
-	for name, page := range pages {
-		file, err := os.Create(filepath.Join(output, name))
-		if err != nil {
-			return fmt.Errorf("create generated page %s: %w", name, err)
-		}
-		err = tmpl.ExecuteTemplate(file, name, page)
+	for _, item := range pages {
+		destination := filepath.Join(output, item.output)
+		if err := os.MkdirAll(filepath.Dir(destination), 0o755); err != nil { return fmt.Errorf("create page directory %s: %w", item.output, err) }
+		file, err := os.Create(destination)
+		if err != nil { return fmt.Errorf("create generated page %s: %w", item.output, err) }
+		err = tmpl.ExecuteTemplate(file, item.template, item.data)
 		closeErr := file.Close()
-		if err != nil {
-			return fmt.Errorf("render page %s: %w", name, err)
-		}
-		if closeErr != nil {
-			return fmt.Errorf("close generated page %s: %w", name, closeErr)
-		}
+		if err != nil { return fmt.Errorf("render page %s: %w", item.output, err) }
+		if closeErr != nil { return fmt.Errorf("close page %s: %w", item.output, closeErr) }
 	}
-	fmt.Println("Rendered pages with Go templates: index.html, help.html, contacts.html")
+	adminBytes, err := os.ReadFile(filepath.Join(output, "admin.html"))
+	if err != nil { return fmt.Errorf("read admin page: %w", err) }
+	adminHTML := strings.Replace(string(adminBytes), "<head>", "<head>\n<base href=\"/AmericanTruckRadio/\">", 1)
+	adminRoute := filepath.Join(output, "admin", "index.html")
+	if err := os.MkdirAll(filepath.Dir(adminRoute), 0o755); err != nil { return fmt.Errorf("create admin route: %w", err) }
+	if err := os.WriteFile(adminRoute, []byte(adminHTML), 0o644); err != nil { return fmt.Errorf("publish clean admin route: %w", err) }
+	fmt.Println("Rendered clean routes /, /help/, /contacts/, /admin/; legacy .html aliases retained")
 	return nil
 }
 
