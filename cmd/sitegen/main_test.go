@@ -73,7 +73,7 @@ func TestBuildRendersPagesAndCopiesAssets(t *testing.T) {
 	adminPage, err := os.ReadFile(filepath.Join(output, "admin", "index.html"))
 	if err != nil { t.Fatal(err) }
 	adminHTML := string(adminPage)
-	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"`, `src="./web/admin/admin.js`, `id="loginForm"`, `data-bs-navbar-position="horizontal"`, `navbar-expand-xl`, `data-tab="overview"`, `data-tab="content"`, `page-header`} {
+	for _, expected := range []string{`<base href="/AmericanTruckRadio/">`, `href="./web/admin/admin-theme.css`, `src="./web/admin/admin.js`, `id="loginForm"`, `id="adminSidebar"`, `id="mobileMenu"`, `data-tab="overview"`, `data-tab="content"`, `data-content-panel="translations"`, `class="sidebar"`} {
 		if !strings.Contains(adminHTML, expected) { t.Errorf("generated admin page missing %q", expected) }
 	}
 	if strings.Contains(adminHTML, "<style") || strings.Contains(adminHTML, "<script>") { t.Error("admin page still contains inline CSS or JavaScript") }
@@ -352,11 +352,11 @@ func TestPublicTemplatesUseConsistentStylesheetOrder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(admin), `href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css"`) {
-		t.Error("admin template must load the official Tabler Core stylesheet")
+	if !strings.Contains(string(admin), `href="./web/admin/admin-theme.css`) {
+		t.Error("admin template must load the standalone ATR admin stylesheet")
 	}
-	if strings.Contains(string(admin), "web/admin/admin.css") || strings.Contains(string(admin), "<style") {
-		t.Error("admin template must not load custom admin styles")
+	if strings.Contains(string(admin), "@tabler/core") || strings.Contains(string(admin), "bootstrap.min.css") || strings.Contains(string(admin), "<style") {
+		t.Error("admin template must not depend on legacy UI frameworks or inline styles")
 	}
 }
 
