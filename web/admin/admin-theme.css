@@ -363,3 +363,6 @@ input[type=file]{font-size:.78rem}
  .station-list>.card{align-items:stretch;flex-direction:column}
  .audit-detail-grid{grid-template-columns:1fr}
 }
+:focus-visible{outline:3px solid #e8793d;outline-offset:3px}
+.skip-link{position:fixed;top:.7rem;left:.7rem;z-index:1000;transform:translateY(-160%);padding:.7rem 1rem;border-radius:7px;background:var(--paper-card);color:var(--ink);font-weight:800;box-shadow:var(--shadow)}
+.skip-link:focus{transform:translateY(0)}
