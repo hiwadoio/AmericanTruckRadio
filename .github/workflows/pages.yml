@@ -39,6 +39,7 @@ jobs:
           node --check web/scripts/site-runtime.js
           node --check web/admin/admin.js
           node scripts/check-translations.mjs
+          node scripts/check-admin-ui.mjs
           node scripts/check-api-contracts.mjs
           node scripts/check-admin-operations.mjs
           node --check scripts/smoke-test-deployment.mjs
