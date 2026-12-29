@@ -1,0 +1,38 @@
+name: Validate standalone admin redesign
+
+on:
+  push:
+    branches: ["rebuild/admin-ui-from-scratch"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check browser JavaScript and admin UI contracts
+        run: |
+          node --check web/admin/admin.js
+          node --check web/scripts/translations.js
+          node scripts/check-admin-ui.mjs
+          node scripts/check-admin-operations.mjs
+          node scripts/check-translations.mjs
+          node scripts/check-api-contracts.mjs
+          node scripts/build-css.mjs --check
+          node scripts/check-css.mjs
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test and build static site
+        run: |
+          go test ./...
+          go vet ./...
+          go run ./cmd/sitegen --source . --output dist
