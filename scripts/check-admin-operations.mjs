@@ -23,7 +23,8 @@ for (const path of [
 ]) {
   assert.ok(health.includes(path), "Missing project-root health check: " + path);
 }
-assert.ok(health.includes("https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css?health="), "Tabler Core stylesheet must be checked from its official CDN");
+assert.ok(health.includes("./web/admin/admin-theme.css?health="), "Custom ATR admin stylesheet must be checked from GitHub Pages");
+assert.ok(!health.includes("@tabler/core"), "Admin monitoring must not depend on Tabler CDN");
 assert.ok(!health.includes("../"), "Health checks must respect the GitHub Pages project base path");
 
 for (const id of [
