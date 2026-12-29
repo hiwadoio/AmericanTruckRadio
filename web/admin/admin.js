@@ -14,6 +14,14 @@ function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.cl
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 document.querySelectorAll("[data-tab-jump]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tabJump)));
 $("overviewRefresh").addEventListener("click",loadOverview);
+const mobileMenu=$("mobileMenu"),adminSidebar=$("adminSidebar");
+if(mobileMenu&&adminSidebar){
+ mobileMenu.addEventListener("click",()=>adminSidebar.classList.toggle("is-open"));
+ document.addEventListener("click",event=>{
+  if(adminSidebar.classList.contains("is-open")&&!adminSidebar.contains(event.target)&&!mobileMenu.contains(event.target))adminSidebar.classList.remove("is-open");
+ });
+ document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>adminSidebar.classList.remove("is-open")));
+}
 $("monitorRefresh").addEventListener("click",loadHealth);
 let lastHealth=null,healthRequest=null;
 async function fetchJSON(url){
@@ -84,7 +92,7 @@ async function loadHealth(){
    role==="super_admin"?call("list_admins"):Promise.resolve(null),
    fetchAsset("./styles.css?health="+Date.now()),
    fetchAsset("./app.js?health="+Date.now()),
-   fetchAsset("https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css?health="+Date.now()),
+   fetchAsset("./web/admin/admin-theme.css?health="+Date.now()),
    fetchAsset("./web/admin/admin.js?health="+Date.now())
   ]);
   const value=index=>checks[index]?.status==="fulfilled"?checks[index].value:null;
@@ -105,7 +113,7 @@ async function loadHealth(){
    {id:"audit",name:"Журнал действий",status:checkStatus(checks,6,result=>Array.isArray(result.logs))?"online":"degraded",detail:checkStatus(checks,6,result=>Array.isArray(result.logs))?(audit.logs.length+" записей журнала доступны."):checkError(checks,6,"Не удалось загрузить журнал действий.")},
    {id:"public-css",name:"Стили сайта",status:checkStatus(checks,8,response=>response.ok)?"online":"offline",detail:checkStatus(checks,8,response=>response.ok)?"styles.css загружается с GitHub Pages.":checkError(checks,8,"Опубликованный CSS недоступен.")},
    {id:"public-js",name:"Скрипты сайта",status:checkStatus(checks,9,response=>response.ok)?"online":"offline",detail:checkStatus(checks,9,response=>response.ok)?"app.js загружается с GitHub Pages.":checkError(checks,9,"Опубликованный app.js недоступен.")},
-   {id:"admin-css",name:"Стили Tabler",status:checkStatus(checks,10,response=>response.ok)?"online":"offline",detail:checkStatus(checks,10,response=>response.ok)?"Официальные стили Tabler загружаются с CDN.":checkError(checks,10,"Tabler CSS недоступен.")},
+   {id:"admin-css",name:"Система оформления админки",status:checkStatus(checks,10,response=>response.ok)?"online":"offline",detail:checkStatus(checks,10,response=>response.ok)?"Собственные стили ATR загружаются с GitHub Pages.":checkError(checks,10,"Стили админки недоступны.")},
    {id:"admin-js",name:"Скрипт админки",status:checkStatus(checks,11,response=>response.ok)?"online":"offline",detail:checkStatus(checks,11,response=>response.ok)?"web/admin/admin.js загружается.":checkError(checks,11,"Скрипт админки недоступен.")}
   ];
   lastHealth={
