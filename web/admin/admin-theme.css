@@ -315,7 +315,7 @@ input[type=file]{font-size:.78rem}
  .station-savebar>div:last-child,.save-panel>div:last-child{align-items:stretch;flex-direction:column}
  .compact-field{width:100%}
  .auth-card{padding:1.45rem}
- .audit-detail-grid{grid-template-columns:1fr}
+
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
