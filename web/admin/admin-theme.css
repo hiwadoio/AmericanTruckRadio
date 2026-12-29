@@ -353,3 +353,13 @@ input[type=file]{font-size:.78rem}
 .audit-details>summary{cursor:pointer;color:var(--orange);font-size:.7rem;font-weight:800;letter-spacing:.06em}
 .audit-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
 .audit-detail-cell pre{max-width:100%;margin:.35rem 0 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font: .7rem ui-monospace,monospace;color:var(--muted-dark)}
+
+.seo-grid>.card{min-width:0;padding:1rem;border:1px solid var(--line);border-radius:8px;background:#fffdf7}
+.seo-grid>.mb-3{display:grid;align-content:start;gap:.4rem;min-width:0;margin:0}
+.seo-grid>.mb-3>label{font-size:.78rem;font-weight:750;color:var(--ink-soft)}
+.seo-grid>.card h4{margin:.2rem 0 .4rem}
+.audit-list>.list-group-item{display:block}
+@media(max-width:680px){
+ .station-list>.card{align-items:stretch;flex-direction:column}
+ .audit-detail-grid{grid-template-columns:1fr}
+}
