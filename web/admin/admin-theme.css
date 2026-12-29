@@ -210,3 +210,78 @@ h2,h3,h4,.card-title{color:var(--atr-ink);font-weight:750}
 #contentSection [data-content-view][aria-hidden="true"]{display:none!important}
 #contentSection [data-content-view][aria-hidden="false"]{display:block!important;visibility:visible!important;opacity:1!important}
 #contentSection .card-body{min-height:240px}
+
+
+/* Content workspace layout normalization — consistent Tabler form rhythm. */
+#contentSection .content-panel{padding:.25rem 0!important;min-width:0}
+#contentSection .content-panel-heading{display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1.35rem!important;padding-bottom:1rem}
+#contentSection .content-panel-heading>div{min-width:0}
+#contentSection .content-panel-heading h3{margin:.25rem 0 .45rem;line-height:1.25}
+#contentSection .content-panel-heading p{max-width:76ch;line-height:1.55}
+#contentSection .form-label{margin:0 0 .45rem;line-height:1.35}
+#contentSection .form-control,#contentSection .form-select{width:100%;min-width:0}
+#contentSection textarea.form-control{min-height:5.5rem;resize:vertical;line-height:1.5}
+#contentSection .content-locales-grid,#contentSection .seo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:0}
+#contentSection .content-locales-grid>[class*="col-"],#contentSection .seo-grid>[class*="col-"]{width:auto;max-width:none;min-width:0;padding:0}
+#contentSection .locale-editor{height:100%;margin:0}
+#contentSection .locale-editor>.card-body{display:flex;flex-direction:column;gap:1rem;padding:1.25rem}
+#contentSection .locale-editor-head{margin:0!important;align-items:flex-start}
+#contentSection .locale-editor-head h4{margin:.4rem 0 .15rem}
+#contentSection .locale-editor .mb-3{margin:0!important}
+#contentSection .items-heading{margin:1rem 0 .25rem!important;padding:0;align-items:center}
+#contentSection .content-items{display:grid;gap:.75rem!important}
+#contentSection .content-item{margin:0!important}
+#contentSection .content-item>.card-body{display:grid;gap:.85rem;padding:1rem}
+#contentSection .content-item .mb-3{margin:0!important}
+#contentSection .content-item .content-item-number{font-weight:800;letter-spacing:.08em}
+#contentSection .menu-guide{margin:0 0 1.1rem!important;border-radius:7px;line-height:1.5}
+#contentSection .menu-guide p{margin:.25rem 0 0}
+#contentSection .menu-editor{display:grid;gap:1rem!important}
+#contentSection .menu-item-card{display:grid;gap:1rem;margin:0!important;padding:1.15rem}
+#contentSection .menu-item-card>.d-flex{padding-bottom:.8rem;border-bottom:1px solid #e0dacb}
+#contentSection .menu-item-card>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0}
+#contentSection .menu-item-card>.row>[class*="col-"]{width:auto;max-width:none;padding:0}
+#contentSection .menu-item-card .form-check{margin:0}
+#contentSection .menu-item-card .alert{display:grid;gap:.3rem;margin:0;padding:.85rem 1rem}
+#contentSection .seo-card{padding:1.2rem;margin:0;min-width:0}
+#contentSection .seo-card .mb-3{margin-bottom:1rem!important}
+#contentSection .seo-full{min-width:0}
+#contentSection .page-editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap;margin:0 0 1rem!important;padding:.85rem}
+#contentSection .page-translations-editor{display:grid;gap:.75rem!important}
+#contentSection .page-translations-editor>.card{margin:0!important;padding:1rem;border:1px solid #d0cabb;border-radius:7px;background:#fbf8ef}
+#contentSection .page-translations-editor>.card .form-label{margin-bottom:.5rem}
+#contentSection .page-seo-card,#contentSection .page-links-card{margin:1rem 0 0!important}
+#contentSection .translation-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(170px,220px) auto;align-items:center;gap:.75rem;margin:0 0 1rem!important}
+#contentSection .translation-toolbar>.form-control,#contentSection .translation-toolbar>.form-select{min-width:0;height:42px}
+#contentSection .translation-tools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+#contentSection .translation-tools .btn{min-height:42px;white-space:nowrap}
+#contentSection .translation-editor{display:grid;gap:.85rem!important}
+#contentSection .translation-group{margin:0!important;overflow:hidden;border:1px solid #d0cabb;border-radius:8px;background:#fbf8ef}
+#contentSection .translation-group>.card-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1.1rem;background:#eee9dc;border:0;border-bottom:1px solid #d0cabb}
+#contentSection .translation-group-body{display:flex;flex-direction:column}
+#contentSection .translation-row{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:1rem;align-items:start;padding:1rem 1.1rem;border-bottom:1px solid #e5dfd1}
+#contentSection .translation-row:last-child{border-bottom:0}
+#contentSection .translation-key{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-width:0}
+#contentSection .translation-key code{color:#46564b;overflow-wrap:anywhere;white-space:normal;font-size:.78rem}
+#contentSection .translation-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;min-width:0}
+#contentSection .translation-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+#contentSection .translation-field .form-label{margin:0;font-size:.75rem}
+#contentSection .translation-field textarea{min-height:5.25rem}
+#contentSection .translation-empty{margin:0}
+#contentSection .content-panel>.card{margin-top:1rem}
+@media(max-width:1000px){
+ #contentSection .content-locales-grid,#contentSection .seo-grid{gap:.85rem}
+ #contentSection .translation-row{grid-template-columns:1fr;gap:.65rem}
+ #contentSection .translation-key{flex-direction:row;align-items:center;justify-content:space-between}
+}
+@media(max-width:760px){
+ #contentSection .content-locales-grid,#contentSection .seo-grid{grid-template-columns:1fr}
+ #contentSection .menu-item-card>.row{grid-template-columns:1fr}
+ #contentSection .translation-toolbar{grid-template-columns:1fr}
+ #contentSection .translation-tools .btn{flex:1 1 auto}
+ #contentSection .translation-fields{grid-template-columns:1fr}
+ #contentSection .content-panel-heading{flex-direction:column}
+ #contentSection .content-panel-heading>.badge{align-self:flex-start}
+ #contentSection .locale-editor>.card-body{padding:1rem}
+ #contentSection .page-editor-toolbar{align-items:stretch}
+}
