@@ -235,8 +235,8 @@ function translationEntries(){
 }
 function translationIssue(item){
  if(typeof item.en!=="string"||!item.en.trim()||typeof item.ru!=="string"||!item.ru.trim())return "missing";
- const tokens=value=>[...value.matchAll(/\\{[A-Za-z][A-Za-z0-9_]*\\}/g)].map(match=>match[0]).sort().join("|");
- const tags=value=>[...value.matchAll(/<\\/?([A-Za-z][A-Za-z0-9]*)\\b[^>]*>/g)].map(match=>match[0].replace(/\\s+/g," ").toLowerCase()).join("|");
+ const tokens=value=>[...value.matchAll(/\{[A-Za-z][A-Za-z0-9_]*\}/g)].map(match=>match[0]).sort().join("|");
+ const tags=value=>[...value.matchAll(/<\/?([A-Za-z][A-Za-z0-9]*)\b[^>]*>/g)].map(match=>match[0].replace(/\s+/g," ").toLowerCase()).join("|");
  return tokens(item.en)===tokens(item.ru)&&tags(item.en)===tags(item.ru)?"complete":"review";
 }
 function syncTranslationJson(){$("translationContent").value=JSON.stringify(translationState)}
@@ -300,7 +300,7 @@ function renderTranslationEditor(){
  }
 }
 function exportTranslations(){
- const blob=new Blob([JSON.stringify(translationState,null,2)+"\\n"],{type:"application/json"});
+ const blob=new Blob([JSON.stringify(translationState,null,2)+"\n"],{type:"application/json"});
  const url=URL.createObjectURL(blob),link=document.createElement("a");
  link.href=url;link.download="american-truck-radio-translations.json";link.click();URL.revokeObjectURL(url);
 }
