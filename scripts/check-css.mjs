@@ -302,12 +302,12 @@ for (const page of publicPages) {
 }
 
 const adminHTML = readFileSync(resolve(root, adminPage), "utf8");
-if (!adminHTML.includes("@tabler/core@1.8.6/dist/css/tabler.min.css")) {
-  fail(`${adminPage}: official Tabler Core stylesheet is missing`);
-}
 const adminStyles = stylesheetLinks(adminHTML);
-if (adminStyles.length !== 2 || !adminStyles.some((href) => href?.includes("@tabler/core@1.8.6/dist/css/tabler.min.css")) || !adminStyles.some((href) => href?.startsWith("./web/admin/admin-theme.css"))) {
-  fail(`${adminPage}: admin must load official Tabler Core followed by the ATR brand theme`);
+if (adminStyles.length !== 1 || !adminStyles[0]?.startsWith("./web/admin/admin-theme.css")) {
+  fail(`${adminPage}: admin must load only the standalone ATR admin stylesheet`);
+}
+if (adminHTML.includes("@tabler/core") || adminHTML.includes("bootstrap.min.css")) {
+  fail(`${adminPage}: legacy Tabler/Bootstrap stylesheet dependency must be removed`);
 }
 
 const publicCSS = readFileSync(resolve(root, "styles.css"), "utf8");
