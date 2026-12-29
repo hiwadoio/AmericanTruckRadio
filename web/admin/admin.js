@@ -168,22 +168,21 @@ let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTi
 const STATIONS_PER_PAGE=20;
 function setContentPanel(name){
  const root=$("contentSection");if(!root)return false;
- const buttons=Array.from(root.querySelectorAll("[data-content-panel]"));
  const panels=Array.from(root.querySelectorAll("[data-content-view]"));
- const target=panels.find(panel=>panel.getAttribute("data-content-view")===name);
- if(!target)return false;
- buttons.forEach(button=>{
-  const active=button.getAttribute("data-content-panel")===name;
+ const target=panels.find(panel=>panel.dataset.contentView===name);
+ if(!target){console.error("ATR admin: content panel not found:",name);return false;}
+ panels.forEach(panel=>{
+  const active=panel===target;
+  panel.classList.remove("d-none");
+  panel.hidden=!active;
+  panel.setAttribute("aria-hidden",active?"false":"true");
+  panel.style.setProperty("display",active?"block":"none","important");
+ });
+ root.querySelectorAll("[data-content-panel]").forEach(button=>{
+  const active=button.dataset.contentPanel===name;
   button.classList.toggle("active",active);
   button.setAttribute("aria-selected",active?"true":"false");
   button.tabIndex=active?0:-1;
- });
- panels.forEach(panel=>{
-  const active=panel===target;
-  panel.hidden=!active;
-  panel.classList.toggle("d-none",!active);
-  panel.classList.toggle("active",active);
-  panel.setAttribute("aria-hidden",active?"false":"true");
  });
  root.dataset.activeContentPanel=name;
  return true;
@@ -191,21 +190,19 @@ function setContentPanel(name){
 function bindContentPanelTabs(){
  const root=$("contentSection");if(!root||root.dataset.tabsBound==="true")return;
  root.dataset.tabsBound="true";
- const buttons=Array.from(root.querySelectorAll("[data-content-panel]"));
- buttons.forEach((button,index)=>{
-  button.addEventListener("click",event=>{
-   event.preventDefault();
-   setContentPanel(button.getAttribute("data-content-panel"));
-  });
-  button.addEventListener("keydown",event=>{
-   if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
-   event.preventDefault();
-   const current=buttons.indexOf(button);
-   const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(current+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
-   buttons[next].focus();
-   setContentPanel(buttons[next].getAttribute("data-content-panel"));
-  });
-  button.tabIndex=index===0?0:-1;
+ root.addEventListener("click",event=>{
+  const button=event.target.closest("[data-content-panel]");
+  if(!button||!root.contains(button))return;
+  event.preventDefault();
+  setContentPanel(button.dataset.contentPanel);
+ });
+ root.addEventListener("keydown",event=>{
+  const button=event.target.closest("[data-content-panel]");
+  if(!button||!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+  const buttons=Array.from(root.querySelectorAll("[data-content-panel]"));
+  const current=buttons.indexOf(button);
+  const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(current+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
+  event.preventDefault();buttons[next].focus();setContentPanel(buttons[next].dataset.contentPanel);
  });
 }
 bindContentPanelTabs();
