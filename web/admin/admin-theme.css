@@ -204,3 +204,9 @@ h2,h3,h4,.card-title{color:var(--atr-ink);font-weight:750}
  #overviewSection,#monitoringSection,#auditSection{padding:1rem}
 }
 @media(max-width:420px){#contentSection .nav-tabs{grid-template-columns:1fr}}
+
+/* Content editor panels: explicit visibility state, independent of Bootstrap utility cascade. */
+#contentSection [data-content-view]{min-width:0}
+#contentSection [data-content-view][aria-hidden="true"]{display:none!important}
+#contentSection [data-content-view][aria-hidden="false"]{display:block!important;visibility:visible!important;opacity:1!important}
+#contentSection .card-body{min-height:240px}
