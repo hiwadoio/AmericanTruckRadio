@@ -108,3 +108,43 @@ h2,h3,h4,.card-title{color:var(--atr-ink);font-weight:750}
  .translation-toolbar{grid-template-columns:1fr}
 }
 @media(max-width:420px){.content-workspace .nav-tabs{grid-template-columns:1fr}.content-workspace .nav-tabs .nav-link{min-height:0}}
+
+/* Navigation, page rhythm and operational lists */
+#dashboard>.navbar{padding:.7rem 0}
+#admin-navbar .navbar-nav{gap:.35rem;align-items:center}
+#admin-navbar .navbar-nav.me-auto{gap:.3rem;flex-wrap:wrap}
+#admin-navbar .navbar-nav .nav-item{margin:0}
+#admin-navbar .navbar-nav .nav-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:.55rem .78rem;border:1px solid transparent;border-radius:6px;font-size:.82rem;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+#admin-navbar .navbar-nav .nav-link:hover{background:#e8e2d4;border-color:#d0c8b7}
+#admin-navbar .navbar-nav .nav-link.active{background:#18231e;color:#fffdf6;border-color:#18231e;box-shadow:inset 0 -2px 0 #e8793d}
+#admin-navbar .navbar-nav.flex-row{gap:.65rem!important;padding-left:.8rem;border-left:1px solid var(--atr-line)}
+#admin-navbar .navbar-nav.flex-row .nav-link{background:#eee9dc;border-color:#d0cabb}
+#admin-navbar .navbar-nav.flex-row .nav-link:hover{background:#e2dac9;border-color:#bdb29e}
+#admin-navbar #logout{min-height:38px;padding:.5rem .9rem;border-color:#a9a18f;background:#fbf8ef;color:#31473b}
+#admin-navbar #logout:hover{background:#31473b;border-color:#31473b;color:#fff}
+.section.card{margin-bottom:1.35rem!important;padding:1.35rem}
+#overviewSection>.overview-grid{margin-top:.25rem}
+#overviewSection .metric-grid{margin-bottom:1.1rem}
+#overviewSection .surface-card{height:100%;border-radius:8px}
+#overviewSection .surface-card .card-body{padding:1.25rem}
+#overviewServices.list-group,#overviewActivity.list-group{gap:.55rem}
+#overviewServices .list-group-item,#overviewActivity .list-group-item{margin:0;padding:.9rem 1rem;border:1px solid #ded8c9;border-radius:6px;background:#fbf8ef}
+#overviewActivity .list-group-item{min-height:68px}
+#monitoringSection .health-grid{margin-top:.35rem;margin-bottom:1.2rem;--tblr-gutter-x:1rem;--tblr-gutter-y:1rem}
+#monitoringSection .health-grid>.col-12{display:flex}
+#monitoringSection .health-grid>.col-12>.card{width:100%;min-height:142px;padding:1.15rem;border:1px solid #d0cabb;border-radius:8px;background:#fbf8ef;box-shadow:0 2px 8px #18231e08}
+#monitoringSection .deploy-card{margin-top:1.25rem;padding:1.25rem;border:1px solid #d0cabb;border-radius:8px;background:#fbf8ef}
+#monitoringSection #healthMessage{margin-top:1rem}
+#auditSection .audit-toolbar{margin-bottom:1.1rem!important}
+#auditSection .audit-list{display:flex;flex-direction:column;gap:.65rem;border:0}
+#auditSection .audit-list>.list-group-item{margin:0;padding:1rem 1.15rem;border:1px solid #d8d1c1;border-radius:7px;background:#fbf8ef}
+#auditSection .audit-event-head{gap:1rem;flex-wrap:wrap}
+#auditSection .audit-details{padding:.75rem;background:#f0ebdf;border:1px solid #ddd5c5;border-radius:6px}
+.content-workspace .nav-tabs .nav-link{cursor:pointer}
+@media(max-width:767px){
+ #admin-navbar .navbar-nav{align-items:stretch}
+ #admin-navbar .navbar-nav .nav-link{width:100%;justify-content:flex-start}
+ #admin-navbar .navbar-nav.flex-row{border:0;border-top:1px solid var(--atr-line);padding:.7rem 0 0;margin-top:.5rem}
+ #admin-navbar .navbar-nav.flex-row .nav-link{width:auto}
+ .section.card{padding:1rem}
+}
