@@ -22,7 +22,7 @@ jobs:
           curl --fail --location --retry 3 \
             -H "Authorization: Bearer ${GH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
-            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/tarball/rebuild/admin-ui-from-scratch" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
             --output "${RUNNER_TEMP}/source.tar.gz"
           tar -xzf "${RUNNER_TEMP}/source.tar.gz" --strip-components=1 -C source
       - uses: actions/setup-node@v4
