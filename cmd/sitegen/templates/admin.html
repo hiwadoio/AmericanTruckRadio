@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>Admin · American Truck Radio</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.min.css">
-<link rel="stylesheet" href="./web/admin/admin-theme.css?v=atr-brand-20261228-1">
+<link rel="stylesheet" href="./web/admin/admin-theme.css?v=atr-layout-20261229-2">
 </head>
 <body>
 <div id="authView" class="page page-center">
@@ -37,13 +37,13 @@
  </div>
 </div>
 <div id="dashboard" class="page d-none">
-  <header class="navbar navbar-expand-md d-print-none">
+  <header class="navbar navbar-expand-xl d-print-none atr-admin-header">
    <a class="visually-hidden-focusable skip-link" href="#admin-content">Перейти к содержимому</a>
    <div class="container-xl">
     <a class="navbar-brand navbar-brand-autodark" href="./">American Truck Radio <span class="text-secondary fw-normal">/ Админ-панель</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#admin-navbar" aria-controls="admin-navbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="admin-navbar">
-     <div class="navbar-nav me-auto">
+     <nav class="navbar-nav me-auto atr-primary-nav" aria-label="Основная навигация">
       <div class="nav-item"><button type="button" class="nav-link active" data-tab="overview">Обзор</button></div>
       <div class="nav-item"><button type="button" class="nav-link" data-tab="monitoring">Мониторинг сервисов</button></div>
       <div class="nav-item"><button type="button" class="nav-link" data-tab="admins">Пользователи</button></div>
@@ -51,8 +51,8 @@
       <div class="nav-item"><button type="button" class="nav-link" data-tab="stations">Радиостанции</button></div>
       <div class="nav-item"><button type="button" class="nav-link" data-tab="audit">Журнал действий</button></div>
       <div class="nav-item"><button type="button" class="nav-link" data-tab="password">Безопасность</button></div>
-     </div>
-     <div class="navbar-nav flex-row align-items-center gap-3">
+     </nav>
+     <div class="navbar-nav flex-row align-items-center gap-2 atr-header-actions">
       <a class="nav-link" href="./">На сайт <span aria-hidden="true">↗</span></a>
       <button id="logout" class="btn btn-outline-secondary btn-sm" type="button">Выйти</button>
      </div>
@@ -101,14 +101,14 @@
 <section class="section card card-body mb-3 d-none" id="passwordSection"><h2>Изменить пароль</h2><form id="passwordForm"><div class="mb-3 "><label class="form-label" for="changePassword">Новый пароль</label><input class="form-control" id="changePassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><div class="mb-3 "><label class="form-label" for="changePassword2">Повтор пароля</label><input class="form-control" id="changePassword2" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div><button class="btn btn-primary" type="submit">ИЗМЕНИТЬ ПАРОЛЬ</button><p id="passwordMessage" class="message small" aria-live="polite"></p></form></section>
 <section class="section card mb-3 d-none content-workspace" id="contentSection"><div class="card-header d-block">
  <div class="content-heading d-flex justify-content-between align-items-start flex-wrap gap-3 w-100 mb-3"><div><div class="page-pretitle">НАСТРОЙКИ САЙТА / РЕДАКТОР СОДЕРЖИМОГО</div><h2>Содержимое сайта</h2><p class="text-secondary small">Тексты главной страницы, разделов «Помощь» и «Контакты», переводы, меню и SEO.</p></div><div class="content-version-box"><label class="form-label" for="contentVersion">ВЕРСИЯ МОДА</label><input class="form-control" id="contentVersion" maxlength="40" placeholder="v1.0.0"></div></div>
- <nav class="nav nav-tabs card-header-tabs flex-wrap gap-2" aria-label="Содержимое сайта sections">
-  <button type="button" class="nav-link active d-flex flex-column align-items-start gap-1 text-start px-3 py-2" data-content-panel="copy"><span class="badge bg-primary-lt text-primary">01</span><span class="fw-semibold">Тексты сайта</span><span class="text-secondary small">СКОРО В ЭФИРЕ</span></button>
-  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" data-content-panel="navigation"><span class="badge bg-secondary-lt text-secondary">02</span><span class="fw-semibold">Навигация</span><span class="text-secondary small">МЕНЮ ШАПКИ САЙТА</span></button>
-  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" data-content-panel="seo"><span class="badge bg-secondary-lt text-secondary">03</span><span class="fw-semibold">SEO и метаданные</span><span class="text-secondary small">ПОИСК / СОЦИАЛЬНЫЕ СЕТИ</span></button>
-  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" data-content-panel="pages"><span class="badge bg-secondary-lt text-secondary">04</span><span class="fw-semibold">Помощь и контакты</span><span class="text-secondary small">ТЕКСТЫ СТРАНИЦ / EN · RU</span></button>
-  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" data-content-panel="translations"><span class="badge bg-secondary-lt text-secondary">05</span><span class="fw-semibold">Интерфейс</span><span class="text-secondary small">СЛОВАРЬ ПЕРЕВОДОВ</span></button>
+ <nav class="nav nav-tabs card-header-tabs flex-wrap gap-2" aria-label="Разделы содержимого сайта" role="tablist">
+  <button type="button" class="nav-link active d-flex flex-column align-items-start gap-1 text-start px-3 py-2" role="tab" aria-selected="true" aria-controls="content-panel-copy" data-content-panel="copy"><span class="badge bg-primary-lt text-primary">01</span><span class="fw-semibold">Тексты сайта</span><span class="text-secondary small">СКОРО В ЭФИРЕ</span></button>
+  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" role="tab" aria-selected="false" aria-controls="content-panel-navigation" data-content-panel="navigation"><span class="badge bg-secondary-lt text-secondary">02</span><span class="fw-semibold">Навигация</span><span class="text-secondary small">МЕНЮ ШАПКИ САЙТА</span></button>
+  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" role="tab" aria-selected="false" aria-controls="content-panel-seo" data-content-panel="seo"><span class="badge bg-secondary-lt text-secondary">03</span><span class="fw-semibold">SEO и метаданные</span><span class="text-secondary small">ПОИСК / СОЦИАЛЬНЫЕ СЕТИ</span></button>
+  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" role="tab" aria-selected="false" aria-controls="content-panel-pages" data-content-panel="pages"><span class="badge bg-secondary-lt text-secondary">04</span><span class="fw-semibold">Помощь и контакты</span><span class="text-secondary small">ТЕКСТЫ СТРАНИЦ / EN · RU</span></button>
+  <button type="button" class="nav-link d-flex flex-column align-items-start gap-1 text-start px-3 py-2" role="tab" aria-selected="false" aria-controls="content-panel-translations" data-content-panel="translations"><span class="badge bg-secondary-lt text-secondary">05</span><span class="fw-semibold">Интерфейс</span><span class="text-secondary small">СЛОВАРЬ ПЕРЕВОДОВ</span></button>
  </nav></div><div class="card-body">
- <div class="content-panel" data-content-view="copy">
+ <div class="content-panel" role="tabpanel" aria-hidden="false" id="content-panel-copy" data-content-view="copy">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">СОДЕРЖИМОЕ ГЛАВНОЙ СТРАНИЦЫ</span><h3>Блок «Скоро в эфире»</h3><p>Заголовок, описание и список пунктов отдельно для каждого языка.</p></div><span class="badge bg-secondary-lt text-secondary">2 ЯЗЫКА</span></div>
   <div class="content-locales-grid row row-cards g-3">
    <div class="col-lg-6"><article class="locale-editor card h-100" data-locale="en"><div class="card-body"><div class="locale-editor-head d-flex justify-content-between align-items-center gap-3 mb-3"><div><span class="badge bg-green-lt text-green">EN</span><div><h4>Английский</h4><small>Английская версия сайта</small></div></div><span class="badge bg-secondary-lt text-secondary">ЯЗЫК 01</span></div>
@@ -121,11 +121,11 @@
    </div></article>
   </div>
  </div>
- <div class="content-panel d-none" data-content-view="navigation">
+ <div class="content-panel d-none" role="tabpanel" aria-hidden="true" id="content-panel-navigation" data-content-view="navigation">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">ГЛАВНОЕ МЕНЮ</span><h3>Меню сайта</h3><p>Порядок, названия, адреса и поведение пунктов навигации.</p></div><button id="addMenuItem" class="btn btn-primary" type="button">+ Новый пункт</button></div>
   <div class="menu-guide alert alert-info d-flex align-items-start gap-2"><span class="menu-guide-icon">↕</span><div><b>Порядок отображения</b><p>Стрелки перемещают пункт. Скрытые пункты сохраняются, но не показываются посетителям.</p></div></div><div id="menuEditor" class="menu-editor d-grid gap-3"></div>
  </div>
- <div class="content-panel d-none" data-content-view="seo">
+ <div class="content-panel d-none" role="tabpanel" aria-hidden="true" id="content-panel-seo" data-content-view="seo">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">ПОИСКОВАЯ ВЫДАЧА / СОЦИАЛЬНЫЕ СЕТИ</span><h3>SEO главной страницы</h3><p>Основные метаданные главной страницы. Для разделов «Помощь» и «Контакты» задаются отдельные настройки SEO.</p></div></div>
   <div class="seo-grid row row-cards g-3">
    <article class="seo-card card card-body col-lg-6"><span class="text-secondary small text-uppercase mb-2">01 / АНГЛИЙСКИЙ</span><h4>Метаданные на английском</h4><div class="mb-3 "><label class="form-label" for="metaTitleEn">Заголовок страницы · EN</label><input class="form-control" id="metaTitleEn" maxlength="180" placeholder="American Truck Radio — Radio stations for ATS"></div><div class="mb-3 "><label class="form-label" for="metaDescriptionEn">Описание для поисковиков · EN</label><textarea class="form-control" id="metaDescriptionEn" maxlength="320" rows="3" placeholder="Describe the website in search results…"></textarea><small class="form-hint text-end" data-counter-for="metaDescriptionEn">0 / 320</small></div></article>
@@ -137,7 +137,7 @@
    <div class="seo-full"><label class="form-label" for="metaKeywords">Ключевые слова</label><textarea class="form-control" id="metaKeywords" maxlength="500" rows="2" placeholder="american truck simulator, radio, stations…"></textarea><small>Ключевые слова почти не влияют на ранжирование Google; поле оставлено для совместимости.</small></div>
   </div></article>
  </div>
- <div class="content-panel d-none" data-content-view="pages">
+ <div class="content-panel d-none" role="tabpanel" aria-hidden="true" id="content-panel-pages" data-content-view="pages">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">СОДЕРЖИМОЕ СТРАНИЦ / ПЕРЕВОДЫ</span><h3>Тексты страниц «Помощь» и «Контакты»</h3><p>Изменения сразу попадают в обе языковые версии. HTML разрешён только в заголовках и ограничен тегом span.</p></div><span class="badge bg-secondary-lt text-secondary">2 СТРАНИЦЫ · EN / RU</span></div>
   <div class="page-editor-toolbar d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
    <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn btn-outline-primary active" data-page-select="help">ПОМОЩЬ</button><button type="button" class="btn btn-outline-secondary" data-page-select="contacts">КОНТАКТЫ</button></div>
@@ -147,7 +147,7 @@
   <article class="seo-card page-seo-card card card-body col-12 mt-3"><span class="text-secondary small text-uppercase mb-2">SEO СТРАНИЦЫ / ПОИСК И СОЦСЕТИ</span><h4>SEO выбранной страницы</h4><p class="seo-help">Эти значения переопределяют общие настройки SEO только для выбранной страницы.</p><div id="pageSeoEditor" class="seo-grid row row-cards g-3"></div></article>
   <article class="seo-card page-links-card card card-body col-12 mt-3"><span class="text-secondary small text-uppercase mb-2">КОНТАКТНЫЕ ССЫЛКИ</span><h4>Контактные ссылки</h4><div id="pageLinksEditor" class="seo-grid row row-cards g-3"></div></article>
  </div>
- <div class="content-panel d-none" data-content-view="translations">
+ <div class="content-panel d-none" role="tabpanel" aria-hidden="true" id="content-panel-translations" data-content-view="translations">
   <div class="content-panel-heading d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3"><div><span class="page-pretitle">ИНТЕРФЕЙС / ПЕРЕВОДЫ</span><h3>Переводы интерфейса</h3><p>Общие подписи, радиоплеер, каталог, кнопки и уведомления.</p></div><span id="translationStats" class="badge bg-secondary-lt text-secondary">—</span></div>
   <div class="translation-toolbar row g-2 align-items-center mb-3"><input class="form-control" id="translationSearch" type="search" placeholder="Поиск по ключу или тексту…" aria-label="Поиск переводов"><select class="form-select" id="translationFilter" aria-label="Фильтр переводов"><option value="all">Все строки</option><option value="missing">Отсутствуют</option><option value="review">Требуют проверки</option><option value="complete">Готовы</option></select><div class="translation-tools"><button id="translationImportButton" class="btn btn-outline-secondary" type="button">ИМПОРТ JSON</button><button id="translationExport" class="btn btn-outline-secondary" type="button">ЭКСПОРТ JSON</button><input id="translationImport" type="file" accept="application/json,.json" hidden></div></div><div id="translationEditor" class="translation-editor d-grid gap-3"></div><p id="translationMessage" class="message small" aria-live="polite"></p>
  </div>
@@ -194,6 +194,6 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/js/tabler.min.js"></script>
 <script src="./translations.js"></script>
-<script src="./web/admin/admin.js?v=atr-tabler-reference-20261228-1" defer></script>
+<script src="./web/admin/admin.js?v=atr-layout-20261229-2" defer></script>
 </body>
 </html>
