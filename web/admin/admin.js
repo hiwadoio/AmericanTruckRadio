@@ -10,7 +10,7 @@ async function call(action,data={},auth=true){const headers={"Content-Type":"app
 function message(id,text,ok=false){const node=$(id);node.textContent=text;node.classList.toggle("text-success",ok);node.classList.toggle("text-danger",Boolean(text)&&!ok)}
 function showAuth(which){$("authView").classList.remove("d-none");$("dashboard").classList.add("d-none");$("setupPanel").classList.toggle("d-none",which!=="setup");$("loginPanel").classList.toggle("d-none",which!=="login")}
 function showDashboard(user){$("authView").classList.add("d-none");$("dashboard").classList.remove("d-none");role=user.role;$("whoami").textContent=user.username+" · "+(user.role==="super_admin"?"SUPER ADMIN":"ADMIN");document.querySelectorAll("[data-tab]").forEach(b=>{const hidden=role!=="super_admin"&&b.dataset.tab==="admins";b.classList.toggle("d-none",hidden);b.parentElement?.classList.toggle("d-none",hidden)});$("adminsSection").classList.toggle("d-none",role!=="super_admin");loadEditor();if(role==="super_admin")loadAdmins();switchTab("overview")}
-function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["overview","monitoring","admins","password","content","stations","audit"].forEach(x=>$(x+"Section").classList.toggle("d-none",x!==name));const titles={overview:"Обзор",monitoring:"Мониторинг сервисов",admins:"Пользователи и доступ",password:"Безопасность",content:"Содержимое сайта",stations:"Радиостанции",audit:"Журнал действий"};if($("pageTitle"))$("pageTitle").textContent=titles[name]||"Обзор";if(name==="overview")loadOverview();if(name==="monitoring")loadHealth();if(name==="audit")loadAudit();if(name==="content"&&!document.querySelector("#contentSection [data-content-view]:not(.d-none)"))setContentPanel("copy");}
+function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["overview","monitoring","admins","password","content","stations","audit"].forEach(x=>$(x+"Section").classList.toggle("d-none",x!==name));const titles={overview:"Обзор",monitoring:"Мониторинг сервисов",admins:"Пользователи и доступ",password:"Безопасность",content:"Содержимое сайта",stations:"Радиостанции",audit:"Журнал действий"};if($("pageTitle"))$("pageTitle").textContent=titles[name]||"Обзор";if(name==="overview")loadOverview();if(name==="monitoring")loadHealth();if(name==="audit")loadAudit();if(name==="content"){bindContentPanelTabs();const active=$("contentSection")?.dataset.activeContentPanel;if(!active||!$("contentSection").querySelector(`[data-content-view="${active}"]`))setContentPanel("copy");}}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 document.querySelectorAll("[data-tab-jump]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tabJump)));
 $("overviewRefresh").addEventListener("click",loadOverview);
@@ -96,17 +96,17 @@ async function loadHealth(){
    :"GitHub API не вернул последний запуск workflow.";
   const catalog=value(4),content=value(5),audit=value(6),admins=value(7);
   const services=[
-   {id:"admin-api",name:"Admin API / database",status:checkStatus(checks,0)?"online":"offline",detail:checkStatus(checks,0)?"Авторизация и профиль администратора доступны.":checkError(checks,0,"Нет ответа от Admin API.")},
-   {id:"pages",name:"GitHub Pages",status:checkStatus(checks,1,response=>response.ok)?"online":"offline",detail:checkStatus(checks,1,response=>response.ok)?"Главная страница отвечает · HTTP "+value(1).status+".":checkError(checks,1,"Сайт недоступен.")},
-   {id:"github-api",name:"GitHub API",status:checkStatus(checks,2,result=>Boolean(result.full_name))?"online":"offline",detail:checkStatus(checks,2,result=>Boolean(result.full_name))?"Репозиторий "+value(2).full_name+" доступен.":checkError(checks,2,"GitHub API недоступен.")},
-   {id:"actions",name:"GitHub Actions",status:actionStatus,detail:actionDetail},
-   {id:"catalog",name:"Station catalog",status:checkStatus(checks,4,Array.isArray)?"online":"offline",detail:checkStatus(checks,4,Array.isArray)?catalog.length+" записей в опубликованном каталоге.":"Каталог не прочитан или имеет неверный формат."},
-   {id:"site-content",name:"Published site content",status:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?"online":"offline",detail:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?"Опубликованная версия "+content.version+".":"Опубликованный site-content.json недоступен или повреждён."},
-   {id:"audit",name:"Activity log",status:checkStatus(checks,6,result=>Array.isArray(result.logs))?"online":"degraded",detail:checkStatus(checks,6,result=>Array.isArray(result.logs))?(audit.logs.length+" записей журнала доступны."):checkError(checks,6,"Не удалось загрузить журнал действий.")},
-   {id:"public-css",name:"Public CSS",status:checkStatus(checks,8,response=>response.ok)?"online":"offline",detail:checkStatus(checks,8,response=>response.ok)?"styles.css загружается с GitHub Pages.":checkError(checks,8,"Опубликованный CSS недоступен.")},
-   {id:"public-js",name:"Public JavaScript",status:checkStatus(checks,9,response=>response.ok)?"online":"offline",detail:checkStatus(checks,9,response=>response.ok)?"app.js загружается с GitHub Pages.":checkError(checks,9,"Опубликованный app.js недоступен.")},
-   {id:"admin-css",name:"Tabler Core stylesheet",status:checkStatus(checks,10,response=>response.ok)?"online":"offline",detail:checkStatus(checks,10,response=>response.ok)?"Официальные стили Tabler загружаются с CDN.":checkError(checks,10,"Tabler CSS недоступен.")},
-   {id:"admin-js",name:"Admin JavaScript",status:checkStatus(checks,11,response=>response.ok)?"online":"offline",detail:checkStatus(checks,11,response=>response.ok)?"web/admin/admin.js загружается.":checkError(checks,11,"Скрипт админки недоступен.")}
+   {id:"admin-api",name:"API админки и база данных",status:checkStatus(checks,0)?"online":"offline",detail:checkStatus(checks,0)?"Авторизация и профиль администратора доступны.":checkError(checks,0,"Нет ответа от Admin API.")},
+   {id:"pages",name:"Сайт GitHub Pages",status:checkStatus(checks,1,response=>response.ok)?"online":"offline",detail:checkStatus(checks,1,response=>response.ok)?"Главная страница отвечает · HTTP "+value(1).status+".":checkError(checks,1,"Сайт недоступен.")},
+   {id:"github-api",name:"API GitHub",status:checkStatus(checks,2,result=>Boolean(result.full_name))?"online":"offline",detail:checkStatus(checks,2,result=>Boolean(result.full_name))?"Репозиторий "+value(2).full_name+" доступен.":checkError(checks,2,"GitHub API недоступен.")},
+   {id:"actions",name:"Публикация GitHub Actions",status:actionStatus,detail:actionDetail},
+   {id:"catalog",name:"Каталог радиостанций",status:checkStatus(checks,4,Array.isArray)?"online":"offline",detail:checkStatus(checks,4,Array.isArray)?catalog.length+" записей в опубликованном каталоге.":"Каталог не прочитан или имеет неверный формат."},
+   {id:"site-content",name:"Опубликованное содержимое сайта",status:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?"online":"offline",detail:checkStatus(checks,5,result=>Boolean(result&&typeof result.version==="string"))?"Опубликованная версия "+content.version+".":"Опубликованный site-content.json недоступен или повреждён."},
+   {id:"audit",name:"Журнал действий",status:checkStatus(checks,6,result=>Array.isArray(result.logs))?"online":"degraded",detail:checkStatus(checks,6,result=>Array.isArray(result.logs))?(audit.logs.length+" записей журнала доступны."):checkError(checks,6,"Не удалось загрузить журнал действий.")},
+   {id:"public-css",name:"Стили сайта",status:checkStatus(checks,8,response=>response.ok)?"online":"offline",detail:checkStatus(checks,8,response=>response.ok)?"styles.css загружается с GitHub Pages.":checkError(checks,8,"Опубликованный CSS недоступен.")},
+   {id:"public-js",name:"Скрипты сайта",status:checkStatus(checks,9,response=>response.ok)?"online":"offline",detail:checkStatus(checks,9,response=>response.ok)?"app.js загружается с GitHub Pages.":checkError(checks,9,"Опубликованный app.js недоступен.")},
+   {id:"admin-css",name:"Стили Tabler",status:checkStatus(checks,10,response=>response.ok)?"online":"offline",detail:checkStatus(checks,10,response=>response.ok)?"Официальные стили Tabler загружаются с CDN.":checkError(checks,10,"Tabler CSS недоступен.")},
+   {id:"admin-js",name:"Скрипт админки",status:checkStatus(checks,11,response=>response.ok)?"online":"offline",detail:checkStatus(checks,11,response=>response.ok)?"web/admin/admin.js загружается.":checkError(checks,11,"Скрипт админки недоступен.")}
   ];
   lastHealth={
    services,checkedAt:new Date().toISOString(),workflow:run,
@@ -166,10 +166,49 @@ async function loadAdmins(){try{const data=await call("list_admins");$("adminLis
 const DRAFT_KEY="atr-admin-draft-v2";
 let serverSnapshot="", editorHead="", stationRows=[], editingStation=-1, draftTimer=null, stationPage=0, activePage="help", activePageLocale="en", pageContentState={}, pageMetaState={}, editableExtras={navigation:[],meta:{},contactLinks:{}};
 const STATIONS_PER_PAGE=20;
-function setContentPanel(name){const root=$("contentSection");if(!root)return false;const buttons=[...root.querySelectorAll("[data-content-panel]")];const panels=[...root.querySelectorAll("[data-content-view]")];const target=panels.find(panel=>panel.dataset.contentView===name);if(!target)return false;buttons.forEach(button=>{const active=button.dataset.contentPanel===name;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));button.setAttribute("aria-controls","content-panel-"+button.dataset.contentPanel);button.tabIndex=active?0:-1});panels.forEach(panel=>{const active=panel===target;panel.id="content-panel-"+panel.dataset.contentView;panel.hidden=!active;panel.classList.toggle("d-none",!active);panel.classList.toggle("active",active);panel.setAttribute("aria-hidden",String(!active))});return true}
-function activateContentPanel(button){if(!button)return;const name=button.dataset.contentPanel;if(setContentPanel(name)){button.blur()}}
-document.addEventListener("click",event=>{const button=event.target.closest("#contentSection [data-content-panel]");if(!button)return;event.preventDefault();event.stopPropagation();setContentPanel(button.dataset.contentPanel)} ,true);
-document.addEventListener("keydown",event=>{const button=event.target.closest("#contentSection [data-content-panel]");if(!button||!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;const buttons=[...document.querySelectorAll("#contentSection [data-content-panel]")];const index=buttons.indexOf(button);const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(index+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;event.preventDefault();buttons[next].focus();setContentPanel(buttons[next].dataset.contentPanel)});
+function setContentPanel(name){
+ const root=$("contentSection");if(!root)return false;
+ const buttons=Array.from(root.querySelectorAll("[data-content-panel]"));
+ const panels=Array.from(root.querySelectorAll("[data-content-view]"));
+ const target=panels.find(panel=>panel.getAttribute("data-content-view")===name);
+ if(!target)return false;
+ buttons.forEach(button=>{
+  const active=button.getAttribute("data-content-panel")===name;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-selected",active?"true":"false");
+  button.tabIndex=active?0:-1;
+ });
+ panels.forEach(panel=>{
+  const active=panel===target;
+  panel.hidden=!active;
+  panel.classList.toggle("d-none",!active);
+  panel.classList.toggle("active",active);
+  panel.setAttribute("aria-hidden",active?"false":"true");
+ });
+ root.dataset.activeContentPanel=name;
+ return true;
+}
+function bindContentPanelTabs(){
+ const root=$("contentSection");if(!root||root.dataset.tabsBound==="true")return;
+ root.dataset.tabsBound="true";
+ const buttons=Array.from(root.querySelectorAll("[data-content-panel]"));
+ buttons.forEach((button,index)=>{
+  button.addEventListener("click",event=>{
+   event.preventDefault();
+   setContentPanel(button.getAttribute("data-content-panel"));
+  });
+  button.addEventListener("keydown",event=>{
+   if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+   event.preventDefault();
+   const current=buttons.indexOf(button);
+   const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(current+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
+   buttons[next].focus();
+   setContentPanel(buttons[next].getAttribute("data-content-panel"));
+  });
+  button.tabIndex=index===0?0:-1;
+ });
+}
+bindContentPanelTabs();
 setContentPanel("copy");
 
 let translationState=JSON.parse(JSON.stringify(window.ATR_I18N||{}));
