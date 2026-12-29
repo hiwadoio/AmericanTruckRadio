@@ -13,14 +13,22 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: rebuild/admin-ui-from-scratch
-          fetch-depth: 0
+      - name: Download repository archive
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          mkdir -p source
+          curl --fail --location --retry 3 \
+            -H "Authorization: Bearer \${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "\${GITHUB_API_URL}/repos/\${GITHUB_REPOSITORY}/tarball/rebuild/admin-ui-from-scratch" \
+            --output "\${RUNNER_TEMP}/source.tar.gz"
+          tar -xzf "\${RUNNER_TEMP}/source.tar.gz" --strip-components=1 -C source
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Check browser JavaScript and admin UI contracts
+        working-directory: source
         run: |
           node --check web/admin/admin.js
           node --check web/scripts/translations.js
@@ -33,8 +41,9 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version-file: source/go.mod
       - name: Test and build static site
+        working-directory: source
         run: |
           go test ./...
           go vet ./...
