@@ -211,10 +211,15 @@ setContentPanel("copy");
 let translationState=JSON.parse(JSON.stringify(window.ATR_I18N||{}));
 const editableTranslationNamespaces=["issueModal","issueForm","contactForm"];
 function getNested(root,path){return path.reduce((value,key)=>value?.[key],root)}
-function setNested(root,path,value){let node=root;for(const key of path.slice(0,-1))node=node[key];node[path.at(-1)]=value}
+function setNested(root,path,value){
+ let node=root;
+ for(const key of path.slice(0,-1)){if(!node[key]||typeof node[key]!=="object")node[key]={};node=node[key]}
+ node[path.at(-1)]=value;
+}
 function collectTranslationPairs(left,right,leftPath,rightPath,label,out=[]){
  const keys=[...new Set([...Object.keys(left||{}),...Object.keys(right||{})])].sort();
- for(const key of keys){const a=left?.[key],b=right?.[key],lp=[...leftPath,key],rp=[...rightPath,key];
+ for(const key of keys){
+  const a=left?.[key],b=right?.[key],lp=[...leftPath,key],rp=[...rightPath,key];
   if(typeof a==="string"||typeof b==="string")out.push({leftPath:lp,rightPath:rp,key:label+"."+[...leftPath.slice(1),key].join("."),en:a,ru:b});
   else if((a&&typeof a==="object"&&!Array.isArray(a))||(b&&typeof b==="object"&&!Array.isArray(b)))collectTranslationPairs(a||{},b||{},lp,rp,label,out);
  }
@@ -230,37 +235,82 @@ function translationEntries(){
 }
 function translationIssue(item){
  if(typeof item.en!=="string"||!item.en.trim()||typeof item.ru!=="string"||!item.ru.trim())return "missing";
- const tokens=value=>[...value.matchAll(/\{[A-Za-z][A-Za-z0-9_]*\}/g)].map(match=>match[0]).sort().join("|");
- const tags=value=>[...value.matchAll(/<\/?([A-Za-z][A-Za-z0-9]*)\b[^>]*>/g)].map(match=>match[0].replace(/\s+/g," ").toLowerCase()).join("|");
+ const tokens=value=>[...value.matchAll(/\\{[A-Za-z][A-Za-z0-9_]*\\}/g)].map(match=>match[0]).sort().join("|");
+ const tags=value=>[...value.matchAll(/<\\/?([A-Za-z][A-Za-z0-9]*)\\b[^>]*>/g)].map(match=>match[0].replace(/\\s+/g," ").toLowerCase()).join("|");
  return tokens(item.en)===tokens(item.ru)&&tags(item.en)===tags(item.ru)?"complete":"review";
 }
 function syncTranslationJson(){$("translationContent").value=JSON.stringify(translationState)}
 function renderTranslationEditor(){
- const root=$("translationEditor"),query=$("translationSearch").value.trim().toLowerCase(),filter=$("translationFilter").value;
- root.replaceChildren();const entries=translationEntries(),groups=new Map();let complete=0,missing=0,review=0;
- for(const item of entries){const issue=translationIssue(item);if(issue==="complete")complete++;else if(issue==="missing")missing++;else review++;
+ const root=$("translationEditor");
+ const query=$("translationSearch").value.trim().toLocaleLowerCase();
+ const filter=$("translationFilter").value;
+ root.replaceChildren();
+ const entries=translationEntries(),groups=new Map();
+ let complete=0,missing=0,review=0,visible=0;
+ for(const item of entries){
+  const issue=translationIssue(item);
+  if(issue==="complete")complete++;else if(issue==="missing")missing++;else review++;
   if(filter!=="all"&&filter!==issue)continue;
-  if(query&&!(item.key+" "+(item.en||"")+" "+(item.ru||"")).toLowerCase().includes(query))continue;
-  const group=item.key.split(".")[0];if(!groups.has(group))groups.set(group,[]);groups.get(group).push({...item,issue});
+  if(query&&!(item.key+" "+(item.en||"")+" "+(item.ru||"")).toLocaleLowerCase().includes(query))continue;
+  const namespace=item.key.split(".")[0];
+  if(!groups.has(namespace))groups.set(namespace,[]);
+  groups.get(namespace).push({...item,issue});visible++;
  }
- for(const [namespace,items] of groups){const section=document.createElement("section");section.className="card mb-3";const heading=document.createElement("div");heading.className="card-header fw-semibold";heading.textContent=namespace+" · "+items.length+" keys";const body=document.createElement("div");body.className="card-body p-0";section.append(heading,body);
-  for(const item of items){const row=document.createElement("div");row.className="translation-row list-group-item px-3 py-3";row.dataset.translationStatus=item.issue;
-   const key=document.createElement("div");key.className="translation-key fw-semibold small";key.textContent=item.key;const status=document.createElement("span");status.className="badge "+(item.issue==="complete"?"bg-success-lt text-success":item.issue==="missing"?"bg-danger-lt text-danger":"bg-warning-lt text-warning");status.textContent=item.issue==="complete"?"ГОТОВО":item.issue==="missing"?"НЕТ ПЕРЕВОДА":"ПРОВЕРИТЬ";key.append(document.createElement("br"),status);row.append(key);
-   const fields=document.createElement("div");fields.className="row g-3 mt-2";
-   for(const [locale,path] of [["EN",item.leftPath],["RU",item.rightPath]]){const wrap=document.createElement("div");wrap.className="col-md-6";const label=document.createElement("label");label.className="form-label d-block";label.textContent=locale;const area=document.createElement("textarea");area.className="form-control";area.value=locale==="EN"?(item.en||""):(item.ru||"");area.maxLength=4000;area.setAttribute("aria-label",locale+" "+item.key);area.addEventListener("input",()=>{setNested(translationState, path, area.value);syncTranslationJson();updateDirty();const preview=row.querySelector("[data-translation-preview]");if(preview)preview.textContent="EN: "+(getNested(translationState,item.leftPath)||"—")+"\\nRU: "+(getNested(translationState,item.rightPath)||"—");status.textContent=translationIssue({...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)})==="complete"?"OK":"CHECK"});label.append(area);wrap.append(label);fields.append(wrap)}
-   row.append(fields);const preview=document.createElement("div");preview.className="alert alert-secondary mt-3 d-flex flex-column gap-1";const previewTitle=document.createElement("span");previewTitle.textContent="ПРЕДПРОСМОТР ПЕРЕВОДА";const previewText=document.createElement("p");previewText.dataset.translationPreview="true";previewText.textContent="EN: "+(item.en||"—")+"\\nRU: "+(item.ru||"—");preview.append(previewTitle,previewText);row.append(preview);body.append(row);
+ for(const [namespace,items] of groups){
+  const section=document.createElement("section");section.className="translation-group card";
+  const heading=document.createElement("div");heading.className="card-header d-flex justify-content-between align-items-center gap-2";
+  const title=document.createElement("strong");title.textContent=({common:"Основной интерфейс",issueModal:"Окно обращения",issueForm:"Форма предложения станции",contactForm:"Форма контактов"})[namespace]||namespace;
+  const count=document.createElement("span");count.className="badge bg-secondary-lt text-secondary";count.textContent=items.length+" строк";
+  heading.append(title,count);
+  const body=document.createElement("div");body.className="translation-group-body";
+  for(const item of items){
+   const row=document.createElement("article");row.className="translation-row";row.dataset.translationStatus=item.issue;
+   const key=document.createElement("div");key.className="translation-key";
+   const code=document.createElement("code");code.textContent=item.key;
+   const status=document.createElement("span");status.className="badge "+(item.issue==="complete"?"bg-success-lt text-success":item.issue==="missing"?"bg-danger-lt text-danger":"bg-warning-lt text-warning");
+   status.textContent=item.issue==="complete"?"ГОТОВО":item.issue==="missing"?"НЕТ ПЕРЕВОДА":"ПРОВЕРИТЬ";
+   key.append(code,status);
+   const fields=document.createElement("div");fields.className="translation-fields";
+   for(const [locale,path,value] of [["EN",item.leftPath,item.en],["RU",item.rightPath,item.ru]]){
+    const wrap=document.createElement("label");wrap.className="translation-field";
+    const label=document.createElement("span");label.className="form-label";label.textContent=locale==="EN"?"Английский":"Русский";
+    const area=document.createElement("textarea");area.className="form-control";area.rows=2;area.maxLength=4000;area.value=value||"";area.setAttribute("aria-label",locale+" "+item.key);
+    area.addEventListener("input",()=>{
+     setNested(translationState,path,area.value);syncTranslationJson();updateDirty();
+     const current={...item,en:getNested(translationState,item.leftPath),ru:getNested(translationState,item.rightPath)};
+     const state=translationIssue(current);
+     status.className="badge "+(state==="complete"?"bg-success-lt text-success":state==="missing"?"bg-danger-lt text-danger":"bg-warning-lt text-warning");
+     status.textContent=state==="complete"?"ГОТОВО":state==="missing"?"НЕТ ПЕРЕВОДА":"ПРОВЕРИТЬ";
+    });
+    wrap.append(label,area);fields.append(wrap);
+   }
+   row.append(key,fields);body.append(row);
   }
+  section.append(heading,body);root.append(section);
  }
  $("translationStats").textContent=complete+" / "+entries.length+" ГОТОВО · "+missing+" НЕТ ПЕРЕВОДА · "+review+" ПРОВЕРИТЬ";
- if(!root.children.length){const empty=document.createElement("div");empty.className="text-secondary p-3";empty.textContent="По выбранному фильтру ничего не найдено.";root.append(empty)}
+ if(!entries.length){
+  const empty=document.createElement("div");empty.className="translation-empty alert alert-warning";
+  empty.textContent="Словарь интерфейса не загружен или не содержит строк. Проверь загрузку translations.js; редактирование пока недоступно.";
+  root.append(empty);
+ }else if(!visible){
+  const empty=document.createElement("div");empty.className="translation-empty alert alert-secondary";
+  empty.textContent="По заданным условиям ничего не найдено. Очисти поиск или выбери фильтр «Все строки».";
+  root.append(empty);
+ }
 }
-function exportTranslations(){const blob=new Blob([JSON.stringify(translationState,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="american-truck-radio-translations.json";link.click();URL.revokeObjectURL(url)}
+function exportTranslations(){
+ const blob=new Blob([JSON.stringify(translationState,null,2)+"\\n"],{type:"application/json"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="american-truck-radio-translations.json";link.click();URL.revokeObjectURL(url);
+}
 function validateImportedTranslations(value){
  if(!value||typeof value!=="object"||!value.en||!value.ru)throw new Error("Файл не похож на словарь ATR.");
  const merged={...translationState,en:value.en,ru:value.ru};
  for(const namespace of editableTranslationNamespaces){if(!value[namespace])throw new Error("В файле отсутствует раздел "+namespace);merged[namespace]=value[namespace]}
- const count=translationEntriesFrom(merged);if(!count.length)throw new Error("В словаре нет переводов.");
- for(const item of count)if(translationIssue(item)!=="complete")throw new Error("Найдены пустые или несогласованные переводы: "+item.key);
+ const entries=translationEntriesFrom(merged);
+ if(!entries.length)throw new Error("В словаре нет переводов.");
+ for(const item of entries)if(translationIssue(item)!=="complete")throw new Error("Найдены пустые или несогласованные переводы: "+item.key);
  return merged;
 }
 function translationEntriesFrom(state){
@@ -272,7 +322,15 @@ $("translationSearch").addEventListener("input",renderTranslationEditor);
 $("translationFilter").addEventListener("change",renderTranslationEditor);
 $("translationExport").addEventListener("click",exportTranslations);
 $("translationImportButton").addEventListener("click",()=>$("translationImport").click());
-$("translationImport").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;try{if(file.size>1024*1024)throw new Error("Файл превышает 1 МБ.");const imported=JSON.parse(await file.text());translationState=validateImportedTranslations(imported);syncTranslationJson();renderTranslationEditor();updateDirty();message("translationMessage","Словарь импортирован. Проверь изменения и нажми SAVE ALL CHANGES.",true)}catch(error){message("translationMessage",error.message)}finally{event.target.value=""}});
+$("translationImport").addEventListener("change",async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>1024*1024)throw new Error("Файл превышает 1 МБ.");
+  const imported=JSON.parse(await file.text());translationState=validateImportedTranslations(imported);
+  syncTranslationJson();renderTranslationEditor();updateDirty();
+  message("translationMessage","Словарь импортирован. Для публикации используй общее сохранение.",true);
+ }catch(error){message("translationMessage",error.message)}finally{event.target.value=""}
+});
 syncTranslationJson();
 const pageTranslationLabels={
  help:{heroTitle:"Заголовок страницы",heroDescription:"Описание страницы",aboutTitle:"Заголовок «О моде»",aboutDescription:"Описание мода",aboutOpenMod:"Кнопка Steam Workshop",aboutOpenRadio:"Кнопка перехода к радио",installationTitle:"Заголовок «Установка»",installationStep1:"Шаг установки 1",installationStep2:"Шаг установки 2",installationStep3:"Шаг установки 3",installationNote:"Примечание по установке",reportTitle:"Заголовок «Сообщить о проблеме»",reportDescription:"Инструкция по сообщению о проблеме",reportStations:"Кнопка каталога станций",requestTitle:"Заголовок «Предложить станцию»",requestDescription:"Инструкция по добавлению станции",requestNote:"Примечание по заявкам",troubleshootingTitle:"Заголовок «Решение проблем»",troubleshootingStep1:"Совет 1",troubleshootingStep2:"Совет 2",troubleshootingStep3:"Совет 3",troubleshootingStep4:"Совет 4",contactTitle:"Заголовок блока контактов",contactDescription:"Описание блока контактов",contactButton:"Кнопка контактов",footerDisclaimer:"Текст в подвале"},
@@ -481,7 +539,9 @@ $("auditFilter").addEventListener("change",renderAudit);
 $("setupForm").addEventListener("submit",async e=>{e.preventDefault();message("setupMessage","");if($("setupPassword").value!==$("setupPassword2").value)return message("setupMessage","Пароли не совпадают.");const btn=e.submitter;btn.disabled=true;try{const out=await call("bootstrap",{token:$("setupToken").value,username:$("setupUsername").value,password:$("setupPassword").value},false);if(out.access_token){token=out.access_token;persistAdminToken(token);showDashboard(out.user)}else{message("setupMessage",out.message||"Администратор создан. Теперь войди.",true);showAuth("login")}}catch(err){message("setupMessage",err.message)}finally{btn.disabled=false}});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();message("loginMessage","");const btn=e.submitter;if(btn)btn.disabled=true;try{const out=await call("login",{username:$("loginUsername").value.trim(),password:$("loginPassword").value},false);if(!out?.access_token||!out?.user)throw new Error(out?.error||"Сервер не вернул данные авторизации.");token=out.access_token;persistAdminToken(token);showDashboard(out.user)}catch(err){token="";clearAdminToken();message("loginMessage",err.message||"Не удалось выполнить вход.")}finally{if(btn)btn.disabled=false}});
 $("logout").addEventListener("click",()=>{token="";clearAdminToken();showAuth("login")});
-async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");editorHead=data.head||"";$("stationsSource").value=data.live_streams_sii;renderContentForm(data.site_content);translationState=JSON.parse(JSON.stringify(window.ATR_I18N||{}));syncTranslationJson();renderTranslationEditor();serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
+async function loadEditor(){if(editorDirty()&&!confirm("Есть несохранённые изменения. Загрузить данные из GitHub и потерять их?"))return;message("editorMessage","Загружаю данные из GitHub…");try{const data=await call("editor_get");editorHead=data.head||"";$("stationsSource").value=data.live_streams_sii;renderContentForm(data.site_content);translationState=JSON.parse(JSON.stringify(window.ATR_I18N||{}));
+  $("translationSearch").value="";$("translationFilter").value="all";
+  syncTranslationJson();renderTranslationEditor();serverSnapshot=currentEditorState();stationRows=parseStations(data.live_streams_sii);renderStationFilters();recoverDraft();stationRows=parseStations($("stationsSource").value);renderStationFilters();updateDirty();message("editorMessage","Данные загружены.",true)}catch(e){message("editorMessage",e.message)}}
 $("reloadEditor").addEventListener("click",loadEditor);
 
 $("validateCatalog").addEventListener("click",async()=>{
