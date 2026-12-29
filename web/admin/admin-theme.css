@@ -318,3 +318,38 @@ input[type=file]{font-size:.78rem}
  .audit-detail-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Small compatibility primitives used by the existing DOM renderers.
+   These are local ATR utilities, not a Bootstrap/Tabler dependency. */
+.small{font-size:.76rem}
+.fw-semibold{font-weight:700}
+.d-block{display:block}
+.d-flex{display:flex}
+.flex-fill{flex:1 1 auto;min-width:0}
+.flex-wrap{flex-wrap:wrap}
+.align-items-center{align-items:center}
+.align-items-start{align-items:flex-start}
+.justify-content-between{justify-content:space-between}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.text-center{text-align:center}
+.text-end{text-align:right}
+.text-uppercase{text-transform:uppercase}
+.text-break{overflow-wrap:anywhere}
+.p-3{padding:.8rem}
+.mb-1{margin-bottom:.25rem}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mt-3{margin-top:1rem}
+.ps-4{padding-left:1rem}
+.border-danger{border-color:#d9a49b!important}
+#catalogValidation{margin:0 0 .8rem;padding:.1rem 0}
+#catalogValidation.ok{color:#287a4b}
+#catalogValidation ul{margin:.2rem 0 .5rem}
+.station-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.station-list>.card{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.audit-details{margin-top:.6rem}
+.audit-details>summary{cursor:pointer;color:var(--orange);font-size:.7rem;font-weight:800;letter-spacing:.06em}
+.audit-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+.audit-detail-cell pre{max-width:100%;margin:.35rem 0 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font: .7rem ui-monospace,monospace;color:var(--muted-dark)}
