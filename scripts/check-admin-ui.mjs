@@ -35,4 +35,4 @@ assert.ok(css.includes(".sidebar") && css.includes(".content-tabs") && css.inclu
 assert.ok(css.includes("@media(max-width:900px)") && css.includes("prefers-reduced-motion"), "Responsive and reduced-motion rules are required");
 assert.ok(!css.includes("@import") && !css.includes("tabler.min.css"), "Admin stylesheet must not import a legacy framework");
 
-console.log(\`Admin UI contract passed: \${htmlIds.length} unique IDs, \${jsIds.length} JS bindings, five content panels and standalone responsive styling.\`);
+console.log("Admin UI contract passed: " + htmlIds.length + " unique IDs, " + jsIds.length + " JS bindings, five content panels and standalone responsive styling.");
